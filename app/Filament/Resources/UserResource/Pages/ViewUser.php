@@ -19,6 +19,7 @@ use Filament\Infolists\Components\TextEntry;
 use Filament\Infolists\Components\ImageEntry;
 use Filament\Infolists\Components\Actions\Action;
 use Filament\Infolists\Components\RepeatableEntry;
+use Filament\Infolists\Components\TextEntry\TextEntrySize;
 
 class ViewUser extends ViewRecord
 {
@@ -136,9 +137,9 @@ class ViewUser extends ViewRecord
                                                 ->icon('iconsax-bro-close-circle')
                                                 ->requiresConfirmation()
                                                 ->hidden(fn() => !auth()->user()->hasAdminRoles() || ($this->record->isSuper() && !auth()->user()->isSuper()))
-                                                ->action(fn(Role $role, User $record) => $record->removeRole($role))
+                                                ->action(fn (Role $record, User $user) => $user->removeRole($record))
                                         )
-                                        ->size(TextEntry\TextEntrySize::Large)
+                                        ->size(TextEntrySize::Large)
                                         ->extraAttributes([
                                             'class' => 'font-bold',
                                         ]),

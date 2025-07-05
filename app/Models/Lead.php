@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\UserRole;
 use App\Enums\LeadStatus;
 use App\Traits\GlobalActions;
 use Illuminate\Database\Eloquent\Model;
@@ -34,14 +35,9 @@ class Lead extends Model
             $lead->actions()->create([
                 'to_status' => LeadStatus::New,
                 'comment' => __('app.status.lead_created'),
-                'agent_id' => $lead->customer?->id,
+                'agent_id' => User::role(UserRole::User->value)->first()->id,
             ]);
         });
-    }
-
-    public function customer(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'customer_id');
     }
 
     // public function course(): BelongsTo

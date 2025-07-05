@@ -94,18 +94,18 @@ class EditPost extends EditRecord
                                     ->action(fn(Post $record) => $record->hideNow()),
                             ])
                             ->schema([
-                                Select::make('author_id')
-                                    ->native(false)
-                                    ->relationship('author', 'name', fn($query) => $query->role('author'))
-                                    ->label(__('app.input.author'))
-                                    ->placeholder(__('app.input.author')),
-
                                 FileUpload::make('image')
                                     ->image()
                                     ->imageEditor()
                                     ->directory('posts')
                                     ->label(__('app.input.image'))
                                     ->imageCropAspectRatio('2:1'),
+
+                                Select::make('author_id')
+                                    ->native(false)
+                                    ->relationship('author', 'name', fn($query) => $query->role('author'))
+                                    ->label(__('app.input.author'))
+                                    ->placeholder(__('app.input.author')),
                             ]),
                     ]),
             ]);

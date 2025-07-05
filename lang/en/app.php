@@ -145,5 +145,6 @@ return [
         'summary' => 'Summary',
         'published_at' => 'Published At',
         'author' => 'Author',
+        'agent_name' => 'Agent',
     ],
 ];

@@ -48,7 +48,7 @@ class ListUsers extends ListRecords
                     ->circular()
                     ->size(36)
                     ->grow(false)
-                    ->getStateUsing(fn($record) => $record->avatar ? asset($record->avatar) : url(config('app.fallback.anonymous'))),
+                    ->getStateUsing(fn($record) => asset($record->avatar) ?? url(config('app.fallback.anonymous'))),
 
                 TextColumn::make('name')
                     ->label(__('app.input.name'))

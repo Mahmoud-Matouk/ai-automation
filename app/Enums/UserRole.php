@@ -25,6 +25,17 @@ enum UserRole: string implements HasLabel, HasDescription
         };
     }
 
+    public function getColor(): string
+    {
+        return match ($this) {
+            self::SuperAdmin => 'red',
+            self::Admin => 'red',
+            self::Agent => 'yellow',
+            self::Author => 'purple',
+            self::User => 'default',
+        };
+    }
+
     public function getDescription(): string
     {
         return match ($this) {
@@ -36,16 +47,6 @@ enum UserRole: string implements HasLabel, HasDescription
         };
     }
 
-    public function getColor(): string
-    {
-        return match ($this) {
-            self::SuperAdmin => 'red',
-            self::Admin => 'red',
-            self::Agent => 'yellow',
-            self::Author => 'purple',
-            self::User => 'default',
-        };
-    }
 
     public static function getAdminPanelRole(): array
     {

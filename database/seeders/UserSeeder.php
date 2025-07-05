@@ -18,6 +18,7 @@ class UserSeeder extends Seeder
         $admin = 'admin';
         $user = 'user';
         $agent = 'agent';
+        $author = 'author';
 
         User::create([
             'name' => ucfirst($super),

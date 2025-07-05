@@ -18,34 +18,10 @@ use Illuminate\Database\Eloquent\Builder;
 use Filament\Tables\Actions\BulkActionGroup;
 use Filament\Tables\Actions\DeleteBulkAction;
 use Filament\Resources\RelationManagers\RelationManager;
-use Filament\Resources\RelationManagers\Concerns\Translatable;
 
 class ActionsRelationManager extends RelationManager
 {
-    // use Translatable;
     protected static string $relationship = 'actions';
-
-    public function form(Form $form): Form
-    {
-        return $form
-            ->schema([
-                Select::make('from_status')
-                    ->options(
-                        LeadStatus::toSelectArray()
-                    ),
-                Select::make('to_status')
-                    ->options(
-                        LeadStatus::toSelectArray()
-                    ),
-                TextInput::make('action')
-                    ->required()
-                    ->maxLength(255),
-                TextInput::make('type')
-                    ->required()
-                    ->maxLength(255),
-                Textarea::make('comment'),
-            ]);
-    }
 
     public function table(Table $table): Table
     {
@@ -58,15 +34,11 @@ class ActionsRelationManager extends RelationManager
                     ->circular()
                     ->size(36)
                     ->grow(false)
-                    ->getStateUsing(fn($record) => $record->agent?->avatar ? asset($record->agent->avatar) : url(config('app.fallback.anonymous'))),
+                    ->getStateUsing(fn($record) => asset($record->agent?->avatar) ?? url(config('app.fallback.anonymous'))),
 
                 TextColumn::make('agent')
                     ->label(__('app.input.agent'))
                     ->state(fn($record) => $record->agent?->name ?? '--'),
-
-                // TextColumn::make('service.name')
-                //     ->label(__('lead.input.service'))
-                //     ->state(fn($record) => $record->service->name ?? '--'),
 
                 TextColumn::make('to_status')
                     ->label(__('app.status.status'))

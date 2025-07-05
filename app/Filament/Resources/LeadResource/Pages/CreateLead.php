@@ -3,6 +3,8 @@
 namespace App\Filament\Resources\LeadResource\Pages;
 
 use App\Models\Lead;
+use App\Models\User;
+use App\Enums\UserRole;
 use App\Models\Country;
 use App\Models\Service;
 use App\Models\Category;
@@ -96,5 +98,11 @@ class CreateLead extends CreateRecord
                             ->columnSpanFull(),
                     ]),
             ]);
+    }
+
+    protected function mutateFormDataBeforeCreate(array $data): array
+    {
+        $data['agent_id'] = User::role(UserRole::User->value)->first()->id;
+        return $data;
     }
 }

@@ -145,5 +145,6 @@ return [
         'summary' => 'الملخص',
         'published_at' => 'تاريخ النشر',
         'author' => 'الكاتب',
+        'agent_name' => 'اسم العميل',
     ],
 ];

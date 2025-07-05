@@ -83,12 +83,12 @@ class ListLeads extends ListRecords
                     ->circular()
                     ->size(36)
                     ->grow(false)
-                    ->defaultImageUrl(fn($record) => $record->agent?->name ? url('/app/avatars/0.svg') : url('/app/fallback/anonymous.png')),
+                    ->getStateUsing(fn($record) => asset($record->actions?->last()->agent->avatar) ?? url(config('app.fallback.anonymous'))),
 
                 TextColumn::make('agent.name')
-                    ->label(__('lead.agent'))
-                    ->state(fn(Lead $record) => $record->agent?->name ?? '--')
-                    ->description(fn(Lead $record) => $record->agent?->email)
+                    ->label(__('app.input.agent_name'))
+                    ->state(fn(Lead $record) => $record->actions?->last()->agent->name ?? '--')
+                    ->description(fn(Lead $record) => $record?->actions->last()->agent->email)
                     ->searchable([
                         'agent.name',
                         'agent.mobile',

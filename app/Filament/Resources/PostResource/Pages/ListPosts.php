@@ -80,7 +80,7 @@ class ListPosts extends ListRecords
                 ImageColumn::make('author.avatar')
                     ->label(__('app.input.avatar'))
                     ->circular()
-                    ->defaultImageUrl(url(config('app.fallback.anonymous'))),
+                    ->getStateUsing(fn($record) => asset($record->author?->avatar) ?? url(config('app.fallback.anonymous'))),
 
                 TextColumn::make('author.name')
                     ->label(__('app.input.author'))
