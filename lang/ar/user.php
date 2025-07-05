@@ -8,9 +8,6 @@ return [
         'admin' => 'مدير',
         'admin_description' => 'يمكنه إدارة كل شيء',
 
-        'support' => 'دعم',
-        'support_description' => 'يمكنه إدارة العملاء',
-
         'agent' => 'عميل',
         'agent_description' => 'يمكنه إدارة العملاء',
 

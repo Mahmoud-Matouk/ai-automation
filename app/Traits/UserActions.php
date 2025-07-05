@@ -10,6 +10,7 @@ use App\Models\Country;
 use Illuminate\Support\Str;
 use Random\RandomException;
 use Illuminate\Http\UploadedFile;
+use Spatie\Permission\Models\Role;
 use Filament\Forms\Components\Grid;
 use Illuminate\Support\Facades\Log;
 use Filament\Forms\Components\Radio;
@@ -21,8 +22,8 @@ use Filament\Forms\Components\TextInput;
 use pxlrbt\FilamentExcel\Columns\Column;
 use Filament\Forms\Components\FileUpload;
 use Illuminate\Database\Eloquent\Builder;
-// use Ysfkaya\FilamentPhoneInput\Forms\PhoneInput;
 use Illuminate\Validation\Rules\Password;
+// use Ysfkaya\FilamentPhoneInput\Forms\PhoneInput;
 use Ysfkaya\FilamentPhoneInput\PhoneInputNumberType;
 use Marvinosswald\FilamentInputSelectAffix\TextInputSelectAffix;
 
@@ -44,13 +45,22 @@ trait UserActions
             $data['email'] = null;
         }
 
+        $data['gender'] = Gender::from($data['gender']);
         $data['username'] = self::setUsername($data['name']);
-        $data['avatar'] = self::setAvatar($data['gender'] ?? null);
+        $role = null;
+        if (isset($data['roles']) && is_array($data['roles']) && !empty($data['roles'])) {
+            $roleName = $data['roles'][0];
+            $role = Role::where('name', $roleName)->first();
+        }
+
+        $data['avatar'] = self::setAvatar($data['gender'] ?? null, $role);
         $data['password'] = self::setPassword($data['password'] ?? null);
 
-        $lastOrder = static::getModel()::max('order');
-        $data['order'] = ($lastOrder ?? 0) + 1;
-
+        return $data;
+    }
+    public static function mutateEditFormData(array $data, User $user): array
+    {
+        $data['avatar'] = self::setAvatar($data['gender'], $user->roles->latest());
         return $data;
     }
 
@@ -81,13 +91,24 @@ trait UserActions
         return $username;
     }
 
-    public static function setAvatar($gender = null): string
+    public static function setAvatar($gender = null, $role = null): string
     {
-        $avatar = 'user.png';
+        if ($role instanceof Role) {
+            $roleAvatar = Str::slug($role->name) . '.png';
+            if (file_exists(public_path("app/avatar/$roleAvatar"))) {
+                $avatar = $roleAvatar;
+            }
+        } elseif ($gender === Gender::Male) {
+            $avatar = 'maleUser.png';
+        } elseif ($gender === Gender::Female) {
+            $avatar = 'femaleUser.png';
+        } else {
+            $avatar = 'user.png';
+        }
 
         Storage::put(
-            path: $path = "app/fallback/$avatar",
-            contents: file_get_contents(filename: public_path(path: "app/fallback/$avatar"))
+            path: $path = "app/avatar/$avatar",
+            contents: file_get_contents(filename: public_path(path: "app/avatar/$avatar"))
         );
 
         return $path;

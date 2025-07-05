@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\Gender;
 use App\Enums\UserRole;
 use App\Models\User;
 use App\Models\Country;
@@ -16,6 +17,7 @@ class UserSeeder extends Seeder
         $super = 'matouk';
         $admin = 'admin';
         $user = 'user';
+        $agent = 'agent';
 
         User::create([
             'name' => ucfirst($super),
@@ -24,10 +26,9 @@ class UserSeeder extends Seeder
             'country_id' => Country::where('iso2', 'EG')->first()->id,
             'mobile' => '01146263393',
             'username' => Str::slug($super),
-            'avatar' => "app/fallback/super_admin.png",
+            'avatar' => "app/avatar/super_admin.png",
             'active' => true,
-            'gender' => 1,
-            'order' => 1,
+            'gender' => Gender::Male->value,
             'created_at' => now(),
             'updated_at' => now(),
             'deleted_at' => null,
@@ -38,31 +39,44 @@ class UserSeeder extends Seeder
             'email' => "$admin@$admin.com",
             'password' => Hash::make('Password123'),
             'country_id' => Country::where('iso2', 'EG')->first()->id,
-            'mobile' => '01012345678',
+            'mobile' => '01046263393',
             'username' => Str::slug($admin),
-            'avatar' => "app/fallback/$admin.png",
+            'avatar' => "app/avatar/$admin.png",
             'active' => true,
-            'gender' => 1,
-            'order' => 2,
+            'gender' => Gender::Male->value,
             'created_at' => now(),
             'updated_at' => now(),
             'deleted_at' => null,
         ])->assignRole(UserRole::Admin->value);
 
         User::create([
+            'name' => ucfirst($agent),
+            'email' => "$agent@$agent.com",
+            'password' => Hash::make('Password123'),
+            'country_id' => Country::where('iso2', 'EG')->first()->id,
+            'mobile' => '01212345678',
+            'username' => Str::slug($agent),
+            'avatar' => "app/avatar/$agent.png",
+            'active' => true,
+            'gender' => Gender::Male->value,
+            'created_at' => now(),
+            'updated_at' => now(),
+            'deleted_at' => null,
+        ])->assignRole(UserRole::Agent->value);
+
+        User::create([
             'name' => ucfirst($user),
             'email' => "$user@$user.com",
             'password' => Hash::make('Password123'),
             'country_id' => Country::where('iso2', 'EG')->first()->id,
-            'mobile' => '01212345678',
+            'mobile' => '01512345678',
             'username' => Str::slug($user),
-            'avatar' => "app/fallback/$user.png",
+            'avatar' => "app/avatar/$user.png",
             'active' => true,
-            'gender' => 1,
-            'order' => 3,
+            'gender' => Gender::Male->value,
             'created_at' => now(),
             'updated_at' => now(),
             'deleted_at' => null,
-        ])->assignRole(UserRole::User->value);
+        ])->assignRole([UserRole::SuperAdmin->value, UserRole::User->value]);
     }
 }

@@ -91,6 +91,7 @@ class CreateUser extends CreateRecord
                             ->placeholder(__('app.input.password'))
                             ->password()
                             ->revealable()
+                            ->required()
                             ->disabled(fn() => ! auth()->user()->hasAdminRoles())
                             ->dehydrateStateUsing(function ($state, $record) {
                                 return $state !== null ? bcrypt($state) : ($record ? $record->password : null);
@@ -133,6 +134,6 @@ class CreateUser extends CreateRecord
 
     public function afterCreate(): void
     {
-        $this->record->assignRole(UserRole::User);
+        $this->record->assignRole(UserRole::User->value);
     }
 }

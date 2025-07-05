@@ -40,7 +40,7 @@ class ListUsers extends ListRecords
     {
         return $table
             ->modifyQueryUsing(
-                fn(Builder $query) => $query->withTrashed()->orderBy('order', 'asc')
+                fn(Builder $query) => $query->withTrashed()->sortByRole()
             )
             ->columns([
                 ImageColumn::make('avatar')
@@ -106,6 +106,7 @@ class ListUsers extends ListRecords
                     ->icon('iconoir-page-edit')
                     ->tooltip(__('app.action.edit'))
                     ->form(User::getEditUserForm())
+                    ->mutateFormDataUsing(fn(array $data, User $user) => User::mutateEditFormData($data, $user))
                     ->hidden(fn(User $record) => $record->isSuper()),
 
                 DeleteAction::make()

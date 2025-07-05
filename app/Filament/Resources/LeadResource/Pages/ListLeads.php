@@ -77,6 +77,23 @@ class ListLeads extends ListRecords
                 TextColumn::make('created_at')
                     ->label(__('app.input.time'))
                     ->since(),
+
+                ImageColumn::make('agent.avatar')
+                    ->label('')
+                    ->circular()
+                    ->size(36)
+                    ->grow(false)
+                    ->defaultImageUrl(fn($record) => $record->agent?->name ? url('/app/avatars/0.svg') : url('/app/fallback/anonymous.png')),
+
+                TextColumn::make('agent.name')
+                    ->label(__('lead.agent'))
+                    ->state(fn(Lead $record) => $record->agent?->name ?? '--')
+                    ->description(fn(Lead $record) => $record->agent?->email)
+                    ->searchable([
+                        'agent.name',
+                        'agent.mobile',
+                        'agent.email',
+                    ]),
             ])
             ->filters([
                 SelectFilter::make('status')

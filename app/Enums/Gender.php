@@ -2,14 +2,14 @@
 
 namespace App\Enums;
 
-use Filament\Support\Contracts\HasColor;
 use Filament\Support\Contracts\HasIcon;
+use Filament\Support\Contracts\HasColor;
 use Filament\Support\Contracts\HasLabel;
 
-enum Gender: int implements HasIcon, HasLabel, HasColor
+enum Gender: string implements HasIcon, HasLabel, HasColor
 {
-    case Male = 1;
-    case Female = 2;
+    case Male = 'Male';
+    case Female = 'Female';
 
     public function getLabel(): ?string
     {

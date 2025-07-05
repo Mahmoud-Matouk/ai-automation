@@ -37,8 +37,7 @@ class ListPosts extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
-            Post::createAction()
-                ->visible(fn () => auth()->user()->isAuthor()),
+            Post::createAction(),
         ];
     }
 

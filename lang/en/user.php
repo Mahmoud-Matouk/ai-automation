@@ -8,9 +8,6 @@ return [
         'admin' => 'Admin',
         'admin_description' => 'Can manage everything',
 
-        'support' => 'Support',
-        'support_description' => 'Can manage customers',
-
         'agent' => 'Agent',
         'agent_description' => 'Can manage customers',
 

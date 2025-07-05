@@ -12,15 +12,10 @@ trait UserAccess
         return $this->hasAnyRole([
             UserRole::SuperAdmin,
             UserRole::Admin,
-            UserRole::Support,
             UserRole::Author,
+            UserRole::Agent,
         ]);
     }
-
-    // public function canImpersonate(): bool
-    // {
-    //     return $this->isSuper();
-    // }
 
     public function isSuper(): bool
     {
@@ -30,11 +25,6 @@ trait UserAccess
     public function isAdmin(): bool
     {
         return $this->hasRole(UserRole::Admin->value);
-    }
-
-    public function isSupport(): bool
-    {
-        return $this->hasRole(UserRole::Support->value);
     }
 
     public function isAgent(): bool
@@ -77,11 +67,16 @@ trait UserAccess
 
     public function canAccessLeads(): bool
     {
-        return $this->isSuper() || $this->isAdmin() || $this->isSupport();
+        return $this->isSuper() || $this->isAdmin() || $this->isAgent();
     }
 
     public function canAccessPosts(): bool
     {
         return $this->isSuper() || $this->isAdmin() || $this->isAuthor();
+    }
+
+    public function canAccessLogs(): bool
+    {
+        return $this->isSuper() || $this->isAdmin();
     }
 }

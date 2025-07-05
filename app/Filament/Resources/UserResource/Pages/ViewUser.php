@@ -33,7 +33,8 @@ class ViewUser extends ViewRecord
     {
         return [
             User::editAction()
-            ->modalWidth('xl')
+                ->modalWidth('xl')
+                ->hidden(fn(User $record) => $record->isSuper())
                 ->form(User::getEditUserForm()),
         ];
     }
@@ -108,6 +109,7 @@ class ViewUser extends ViewRecord
                                         ->icon('iconsax-bro-add-circle')
                                         ->label(__('app.action.add_role'))
                                         ->modalWidth('md')
+                                        ->hidden(fn(User $record) => !auth()->user()->hasAdminRoles() || ($record->isSuper() && !auth()->user()->isSuper()))
                                         ->modalSubmitActionLabel(__('app.action.save'))
                                         ->form(
                                             fn(User $record) => [
@@ -133,7 +135,8 @@ class ViewUser extends ViewRecord
                                                 ->iconButton()
                                                 ->icon('iconsax-bro-close-circle')
                                                 ->requiresConfirmation()
-                                                ->action(fn(Role $record, User $user) => $user->removeRole($record))
+                                                ->hidden(fn() => !auth()->user()->hasAdminRoles() || ($this->record->isSuper() && !auth()->user()->isSuper()))
+                                                ->action(fn(Role $role, User $record) => $record->removeRole($role))
                                         )
                                         ->size(TextEntry\TextEntrySize::Large)
                                         ->extraAttributes([
