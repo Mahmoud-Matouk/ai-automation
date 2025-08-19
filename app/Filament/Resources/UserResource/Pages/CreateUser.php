@@ -7,33 +7,20 @@ use App\Enums\Gender;
 use App\Enums\UserRole;
 use App\Models\Country;
 use Filament\Forms\Form;
-use App\Models\RoleModel;
-use Illuminate\Support\Str;
 use App\Traits\GlobalActions;
-use Spatie\Permission\Models\Role;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\Select;
-use Illuminate\Validation\Rules\File;
 use Filament\Forms\Components\Section;
 use App\Filament\Resources\UserResource;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\FileUpload;
 use Illuminate\Validation\Rules\Password;
 use Filament\Resources\Pages\CreateRecord;
-use Filament\Tables\Columns\Summarizers\Count;
-use Ysfkaya\FilamentPhoneInput\Forms\PhoneInput;
-use Ysfkaya\FilamentPhoneInput\PhoneInputNumberType;
 use Marvinosswald\FilamentInputSelectAffix\TextInputSelectAffix;
 
 class CreateUser extends CreateRecord
 {
     use GlobalActions;
     protected static string $resource = UserResource::class;
-
-    public function getTitle(): string
-    {
-        return __('app.action.create');
-    }
 
     protected function getFormActions(): array
     {
@@ -72,10 +59,10 @@ class CreateUser extends CreateRecord
                             ->unique(ignoreRecord: true)
                             ->position('prefix')
                             ->select(fn() => Select::make('country_id')
-                                ->placeholder('Code')
-                                ->position('prefix')
-                                ->required()
-                                ->options(Country::getCountriesDialCodes())),
+                                    ->placeholder('Code')
+                                    ->position('prefix')
+                                    ->required()
+                                    ->options(Country::getCountriesDialCodes())),
 
                         TextInput::make('email')
                             ->label(__('app.input.email'))
@@ -92,7 +79,7 @@ class CreateUser extends CreateRecord
                             ->password()
                             ->revealable()
                             ->required()
-                            ->disabled(fn() => ! auth()->user()->hasAdminRoles())
+                            ->disabled(fn() => !auth()->user()->hasAdminRoles())
                             ->dehydrateStateUsing(function ($state, $record) {
                                 return $state !== null ? bcrypt($state) : ($record ? $record->password : null);
                             })

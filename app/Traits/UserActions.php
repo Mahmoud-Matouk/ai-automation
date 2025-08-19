@@ -2,35 +2,26 @@
 
 namespace App\Traits;
 
-use Filament\Panel;
 use App\Models\User;
 use App\Enums\Gender;
 use App\Enums\UserRole;
 use App\Models\Country;
+use App\Models\RoleModel;
 use Illuminate\Support\Str;
-use Random\RandomException;
-use Illuminate\Http\UploadedFile;
 use Spatie\Permission\Models\Role;
 use Filament\Forms\Components\Grid;
-use Illuminate\Support\Facades\Log;
 use Filament\Forms\Components\Radio;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Auth;
 use Filament\Forms\Components\Select;
-use Illuminate\Validation\Rules\File;
-use Illuminate\Support\Facades\Storage;
 use Filament\Forms\Components\TextInput;
-use pxlrbt\FilamentExcel\Columns\Column;
-use Filament\Forms\Components\FileUpload;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Validation\Rules\Password;
-// use Ysfkaya\FilamentPhoneInput\Forms\PhoneInput;
-use Ysfkaya\FilamentPhoneInput\PhoneInputNumberType;
 use Marvinosswald\FilamentInputSelectAffix\TextInputSelectAffix;
 
 trait UserActions
 {
     public static function mutateFormDataBeforeCreate(array $data): array
     {
+        // dd($data);
         if (isset($data['country_code'])) {
             $country = Country::firstWhere('iso2', $data['country_code']);
             $data['country_id'] = $country?->id;
@@ -53,22 +44,23 @@ trait UserActions
             $role = Role::where('name', $roleName)->first();
         }
 
-        $data['avatar'] = self::setAvatar($data['gender'] ?? null, $role);
-        $data['password'] = self::setPassword($data['password'] ?? null);
+        $data['avatar'] = self::setAvatar($data['gender'] ?? null, $role ?? null);
+        // $data['password'] = self::setPassword($data['password'] ?? null);
 
         return $data;
     }
     public static function mutateEditFormData(array $data, User $user): array
     {
-        $data['avatar'] = self::setAvatar($data['gender'], $user->roles->latest());
+        $data['gender'] = Gender::from($data['gender']);
+        $role = $user->roles->first()->name ?? null;
+        $data['avatar'] = self::setAvatar($data['gender'], $role);
         return $data;
     }
 
     public static function uniqueUsername(string $username): bool
     {
         $user = User::where('username', $username)->first(['id']);
-
-        return ! isset($user);
+        return !isset($user);
     }
 
     public static function setUsername(string $name): string
@@ -91,32 +83,40 @@ trait UserActions
         return $username;
     }
 
-    public static function setAvatar($gender = null, $role = null): string
+    public static function setAvatar($gender = null, $roleName = null): string
     {
-        if ($role instanceof Role) {
-            $roleAvatar = Str::slug($role->name) . '.png';
+        $avatar = 'user.png';
+
+        if ($roleName === UserRole::User->value || !$roleName) {
+            $avatar = match ($gender->value) {
+                Gender::Male->value => 'maleUser.png',
+                Gender::Female->value => 'femaleUser.png',
+                default => 'user.png',
+            };
+        } else {
+            $roleAvatar = Str::slug($roleName) . '.png';
             if (file_exists(public_path("app/avatar/$roleAvatar"))) {
                 $avatar = $roleAvatar;
             }
-        } elseif ($gender === Gender::Male) {
-            $avatar = 'maleUser.png';
-        } elseif ($gender === Gender::Female) {
-            $avatar = 'femaleUser.png';
-        } else {
-            $avatar = 'user.png';
         }
+        // dd($avatar);
 
-        Storage::put(
-            path: $path = "app/avatar/$avatar",
-            contents: file_get_contents(filename: public_path(path: "app/avatar/$avatar"))
-        );
+        $path = "app/avatar/$avatar";
 
         return $path;
     }
 
     public static function setPassword(?string $password = null): ?string
     {
-        return $password ? bcrypt(value: $password) : null;
+        return $password ? bcrypt(value : $password): null;
+    }
+
+    public static function getRolesForForm()
+    {
+        return RoleModel::whereNotIn('name', [])
+            ->orderBy('id', 'asc')
+            ->get()
+            ->mapWithKeys(fn(RoleModel $role) => [$role->name => UserRole::from($role->name)->getLabel()]);
     }
 
     public static function getEditUserForm(): array
@@ -147,10 +147,10 @@ trait UserActions
                         ->unique(ignoreRecord: true)
                         ->position('prefix')
                         ->select(fn() => Select::make('country_id')
-                            ->placeholder('Code')
-                            ->position('prefix')
-                            ->required()
-                            ->options(Country::getCountriesDialCodes())),
+                                ->placeholder('Code')
+                                ->position('prefix')
+                                ->required()
+                                ->options(Country::getCountriesDialCodes())),
 
                     TextInput::make('email')
                         ->label(__('app.input.email'))
@@ -166,7 +166,7 @@ trait UserActions
                         ->placeholder(__('app.input.password'))
                         ->password()
                         ->revealable()
-                        ->disabled(fn() =>  request()->segment(1) === 'admin' ? false : !auth()->user()->isSuper())
+                        ->disabled(fn() => request()->segment(1) === 'admin' ? false : !auth()->user()->isSuper())
                         ->dehydrateStateUsing(function ($state, $record) {
                             return $state !== null ? bcrypt($state) : ($record ? $record->password : null);
                         })

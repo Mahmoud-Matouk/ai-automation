@@ -5,34 +5,28 @@ namespace App\Filament\Resources\UserResource\Pages;
 use App\Models\User;
 use App\Enums\UserRole;
 use Filament\Tables\Table;
+use App\Traits\GlobalActions;
 use Spatie\Permission\Models\Role;
-use Filament\Tables\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
 use App\Filament\Resources\UserResource;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Resources\Pages\ListRecords;
-use Filament\Tables\Actions\DeleteAction;
 use Filament\Tables\Filters\SelectFilter;
 use Illuminate\Database\Eloquent\Builder;
-use Filament\Tables\Actions\RestoreAction;
 use Filament\Tables\Filters\TrashedFilter;
-use Filament\Tables\Actions\DeleteBulkAction;
-use pxlrbt\FilamentExcel\Exports\ExcelExport;
-use Filament\Tables\Actions\ForceDeleteAction;
-use Filament\Tables\Actions\RestoreBulkAction;
+use Illuminate\Database\Eloquent\Collection;
 use Archilex\ToggleIconColumn\Columns\ToggleIconColumn;
-use STS\FilamentImpersonate\Tables\Actions\Impersonate;
-use pxlrbt\FilamentExcel\Actions\Tables\ExportBulkAction;
 use Malzariey\FilamentDaterangepickerFilter\Filters\DateRangeFilter;
 
 class ListUsers extends ListRecords
 {
+    use GlobalActions;
     protected static string $resource = UserResource::class;
 
     protected function getHeaderActions(): array
     {
         return [
-            User::createAction(),
+            $this->createAction(),
         ];
     }
 
@@ -48,7 +42,7 @@ class ListUsers extends ListRecords
                     ->circular()
                     ->size(36)
                     ->grow(false)
-                    ->getStateUsing(fn($record) => asset($record->avatar) ?? url(config('app.fallback.anonymous'))),
+                    ->getStateUsing(fn($record) => $record->avatar ? asset($record->avatar) : url(config('app.default.user'))),
 
                 TextColumn::make('name')
                     ->label(__('app.input.name'))
@@ -65,6 +59,7 @@ class ListUsers extends ListRecords
                 TextColumn::make('roles')
                     ->badge()
                     ->state(fn(User $record) => $record->roles->map(fn(Role $role) => UserRole::from($role->name)?->getLabel())->toArray())
+                    ->color(fn(User $record) => $record->roles->map(fn(Role $role) => UserRole::from($role->name)?->getColor())->first())
                     ->limitList(1)
                     ->separator(),
 
@@ -78,17 +73,9 @@ class ListUsers extends ListRecords
                     ->disabled(fn(User $record) => $record->isSuper())
                     ->alignCenter(),
             ])
-            ->filtersTriggerAction(
-                fn($action) => $action
-                    ->button()
-                    ->label('Filter'),
-            )
+            ->filtersTriggerAction($this->filtersTriggerAction())
             ->filters([
-                DateRangeFilter::make('created_at')
-                    ->label(__('app.action.date_range'))
-                    ->withIndicator()
-                    ->placeholder(__('app.action.date_range'))
-                    ->useRangeLabels(),
+                $this->dateRangeFilter('created_at'),
 
                 SelectFilter::make('roles')
                     ->multiple()
@@ -97,36 +84,30 @@ class ListUsers extends ListRecords
                     ->relationship('roles', 'name')
                     ->getOptionLabelFromRecordUsing(fn(Role $role) => UserRole::from($role->name)->getLabel()),
 
-                TrashedFilter::make()->native(false),
+                $this->trashedFilter(),
             ])
             ->actions([
-                EditAction::make()
+                $this->tableEditAction()
                     ->modalWidth('lg')
-                    ->iconButton()
-                    ->icon('iconoir-page-edit')
-                    ->tooltip(__('app.action.edit'))
                     ->form(User::getEditUserForm())
                     ->mutateFormDataUsing(fn(array $data, User $user) => User::mutateEditFormData($data, $user))
-                    ->hidden(fn(User $record) => $record->isSuper()),
+                    ->hidden(fn(User $record) => $record->isSuper() || $record->trashed()),
 
-                DeleteAction::make()
-                    ->iconButton()
-                    ->icon('iconoir-trash')
-                    ->hidden(fn(User $record) => $record->isSuper() || ! auth()->user()->hasAdminRoles() || $record->trashed())
-                    ->tooltip(__('app.action.delete')),
+                $this->tableDeleteAction()
+                    ->hidden(fn(User $record) => $record->isSuper() || $record->trashed()),
 
-                RestoreAction::make()
-                    ->visible(fn(User $record) => auth()->user()->hasAdminRoles() && $record->trashed()),
+                $this->tableRestoreAction()
+                    ->visible(fn(User $record) => $record->trashed()),
 
-                ForceDeleteAction::make()
-                    ->visible(fn(User $record) => auth()->user()->isSuper() && $record->trashed()),
+                $this->tableForceDeleteAction()
+                    ->visible(fn(User $record) => $record->trashed()),
             ])
             ->bulkActions([
-                RestoreBulkAction::make()
-                    ->visible(fn(User $record) => auth()->user()->isSuper() && ! $record->trashed()),
-
-                DeleteBulkAction::make()
-                    ->visible(fn(User $record) => auth()->user()->isSuper() && ! $record->trashed()),
+                $this->tableRestoreBulkAction(),
+                $this->tableDeleteBulkAction()
+                    ->action(function (Collection $records) {
+                        $records->filter(fn(User $record) => !$record->isSuper())->each->delete();
+                    }),
             ]);
     }
 }

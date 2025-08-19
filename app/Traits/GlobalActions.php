@@ -2,16 +2,26 @@
 
 namespace App\Traits;
 
-use App\Models\Lead;
-use App\Enums\UserRole;
+use Closure;
 use Filament\Actions\Action;
-use Filament\Actions\EditAction;
-use Filament\Actions\CreateAction;
-use Filament\Actions\DeleteAction;
+use Filament\Tables\Actions\EditAction;
+use Filament\Tables\Actions\ViewAction;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Actions\DeleteAction;
 use Illuminate\Database\Eloquent\Builder;
+use Filament\Tables\Actions\RestoreAction;
+use Filament\Tables\Filters\TrashedFilter;
+use Filament\Tables\Actions\DeleteBulkAction;
+use Filament\Tables\Actions\ForceDeleteAction;
+use Filament\Tables\Actions\RestoreBulkAction;
+use Filament\Actions\EditAction as HeaderEditAction;
+use Filament\Actions\CreateAction as HeaderCreateAction;
+use Filament\Actions\DeleteAction as HeaderDeleteAction;
+use Malzariey\FilamentDaterangepickerFilter\Filters\DateRangeFilter;
 
 trait GlobalActions
 {
+    // ! fill action
     protected function getFillAction(array $data = []): Action
     {
         return Action::make('fill')
@@ -24,30 +34,120 @@ trait GlobalActions
             ->hidden(app()->environment('production'));
     }
 
-    protected function createAction(): CreateAction
+    // ! header actions
+    protected function createAction(): HeaderCreateAction
     {
-        return CreateAction::make()
+        return HeaderCreateAction::make()
             ->label(__('app.action.create'))
             ->icon('iconsax-bro-add')
             ->outlined();
     }
 
-    protected function editAction(): EditAction
+    protected function editAction(): HeaderEditAction
     {
-        return EditAction::make('edit')
+        return HeaderEditAction::make('edit')
             ->label(__('app.action.edit'))
             ->icon('iconoir-page-edit')
             ->outlined();
     }
 
-    protected function deleteAction(): DeleteAction
+    protected function deleteAction(): HeaderDeleteAction
     {
-        return DeleteAction::make()
+        return HeaderDeleteAction::make()
             ->label(__('app.action.delete'))
             ->icon('iconsax-bro-trash')
             ->outlined();
     }
 
+    // ! filters
+    protected function filtersTriggerAction(): Closure
+    {
+        return fn($action) => $action
+            ->button()
+            ->label(__('app.action.filter'));
+    }
+
+    protected function dateRangeFilter(string $column): DateRangeFilter
+    {
+        return DateRangeFilter::make($column)
+            ->label(__('app.action.date_range'))
+            ->withIndicator()
+            ->placeholder(__('app.action.date_range'))
+            ->useRangeLabels();
+    }
+
+    protected function trashedFilter(): TrashedFilter
+    {
+        return TrashedFilter::make()
+            ->native(false);
+    }
+
+    // !table columns
+    protected function tableDateColumn(string $column): TextColumn
+    {
+        return TextColumn::make($column)
+            ->label(__("app.input.$column"))
+            ->description(fn($record) => $record->{$column}->format('h:i:s A'))
+            ->dateTime('d F Y')
+            ->icon('heroicon-o-calendar')
+            ->sortable()
+            ->toggleable();
+    }
+
+    // ! table actions
+    protected function tableDeleteAction(): DeleteAction
+    {
+        return DeleteAction::make()
+            ->icon('iconsax-bro-trash')
+            ->iconButton()
+            ->outlined()
+            ->tooltip(__('app.action.delete'));
+    }
+
+    protected function tableRestoreAction(): RestoreAction
+    {
+        return RestoreAction::make();
+    }
+
+    protected function tableForceDeleteAction(): ForceDeleteAction
+    {
+        return ForceDeleteAction::make()
+            ->icon('iconsax-bro-trash');
+    }
+
+    protected function tableEditAction(): EditAction
+    {
+        return EditAction::make()
+            ->iconButton()
+            ->icon('iconoir-page-edit')
+            ->tooltip(__('app.action.edit'));
+    }
+
+    protected function tableViewAction(): ViewAction
+    {
+        return ViewAction::make()
+            ->iconButton()
+            ->icon('iconsax-bro-eye')
+            ->color('primary')
+            ->tooltip(__('app.action.view'));
+    }
+
+    // ! table bulk actions
+    protected function tableRestoreBulkAction(): RestoreBulkAction
+    {
+        return RestoreBulkAction::make()
+            ->outlined();
+    }
+
+    protected function tableDeleteBulkAction(): DeleteBulkAction
+    {
+        return DeleteBulkAction::make()
+            ->color('danger')
+            ->outlined()
+            ->icon('iconsax-bro-trash');
+    }
+
+    // ! scope
     public function scopeActive(Builder $builder, $active = true): Builder
     {
         return $builder->where(column: 'active', value: $active);

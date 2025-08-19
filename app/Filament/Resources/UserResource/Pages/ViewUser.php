@@ -4,13 +4,11 @@ namespace App\Filament\Resources\UserResource\Pages;
 
 use App\Models\User;
 use App\Enums\UserRole;
-use App\Models\RoleModel;
-use Filament\Actions\EditAction;
+use App\Traits\UserActions;
 use Filament\Infolists\Infolist;
 use Spatie\Permission\Models\Role;
 use Filament\Forms\Components\Select;
 use Filament\Infolists\Components\Grid;
-use Illuminate\Support\Facades\Storage;
 use App\Filament\Resources\UserResource;
 use Filament\Resources\Pages\ViewRecord;
 use Filament\Infolists\Components\Section;
@@ -23,21 +21,12 @@ use Filament\Infolists\Components\TextEntry\TextEntrySize;
 
 class ViewUser extends ViewRecord
 {
+    use UserActions;
     protected static string $resource = UserResource::class;
 
     public function getTitle(): Htmlable|string
     {
         return $this->record->name;
-    }
-
-    protected function getHeaderActions(): array
-    {
-        return [
-            User::editAction()
-                ->modalWidth('xl')
-                ->hidden(fn(User $record) => $record->isSuper())
-                ->form(User::getEditUserForm()),
-        ];
     }
 
     public function infolist(Infolist $infolist): Infolist
@@ -53,8 +42,7 @@ class ViewUser extends ViewRecord
                         ImageEntry::make('avatar')
                             ->hiddenLabel()
                             ->circular()
-                            ->defaultImageUrl(url(config('app.fallback.anonymous')))
-                            ->getStateUsing(fn($record) => asset($record->avatar))
+                            ->getStateUsing(fn($record) => $record->avatar ? asset($record->avatar) : url(config('app.default.user')))
                             ->size(66),
 
                         TextEntry::make('name')
@@ -118,11 +106,15 @@ class ViewUser extends ViewRecord
                                                     ->hiddenLabel()
                                                     ->multiple()
                                                     ->native(false)
-                                                    ->options(RoleModel::all()->mapWithKeys(fn(RoleModel $role) => [$role->name => UserRole::from($role->name)->getLabel()]))
+                                                    ->options($this->getRolesForForm())
                                                     ->disableOptionWhen(fn($value) => $record->hasRole($value) || ($value === UserRole::SuperAdmin->value && !auth()->user()->hasRole(UserRole::SuperAdmin->value))),
                                             ]
                                         )
-                                        ->action(fn(User $record, array $data) => $record->assignRole($data['roles']))
+                                        ->action(function (User $record, array $data) {
+                                            $record->assignRole($data['roles']);
+                                            $avatar = $this->setAvatar($record->gender, $record->roles->first()->name ?? null);
+                                            $record->update(['avatar' => $avatar]);
+                                        })
                                 )
                                 ->schema([
                                     TextEntry::make('name')
@@ -137,7 +129,11 @@ class ViewUser extends ViewRecord
                                                 ->icon('iconsax-bro-close-circle')
                                                 ->requiresConfirmation()
                                                 ->hidden(fn() => !auth()->user()->hasAdminRoles() || ($this->record->isSuper() && !auth()->user()->isSuper()))
-                                                ->action(fn (Role $record, User $user) => $user->removeRole($record))
+                                                ->action(function (Role $record, User $user) {
+                                                    $user->removeRole($record);
+                                                    $avatar = $this->setAvatar($user->gender, $user->roles->first()->name ?? null);
+                                                    $user->update(['avatar' => $avatar]);
+                                                })
                                         )
                                         ->size(TextEntrySize::Large)
                                         ->extraAttributes([
@@ -147,12 +143,5 @@ class ViewUser extends ViewRecord
                         ]),
                 ]),
             ]);
-    }
-
-    public function getRelationManagers(): array
-    {
-        return [
-            //
-        ];
     }
 }

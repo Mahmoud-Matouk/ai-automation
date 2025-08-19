@@ -27,7 +27,7 @@ class UserSeeder extends Seeder
             'country_id' => Country::where('iso2', 'EG')->first()->id,
             'mobile' => '01146263393',
             'username' => Str::slug($super),
-            'avatar' => "app/avatar/super_admin.png",
+            'avatar' => "app/avatar/super-admin.png",
             'active' => true,
             'gender' => Gender::Male->value,
             'created_at' => now(),
