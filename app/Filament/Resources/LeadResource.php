@@ -2,11 +2,10 @@
 
 namespace App\Filament\Resources;
 
-use App\Models\Lead;
-use Filament\Resources\Resource;
-use Illuminate\Database\Eloquent\Builder;
 use App\Filament\Resources\LeadResource\Pages;
 use App\Filament\Resources\LeadResource\RelationManagers\ActionsRelationManager;
+use App\Models\Lead;
+use Filament\Resources\Resource;
 
 class LeadResource extends Resource
 {
@@ -29,7 +28,7 @@ class LeadResource extends Resource
         return Lead::count();
     }
 
-    public static function getNavigationBadgeColor(): string|array|null
+    public static function getNavigationBadgeColor(): string | array | null
     {
         return 'primary';
     }
@@ -42,11 +41,6 @@ class LeadResource extends Resource
     public static function getPluralModelLabel(): string
     {
         return __('dashboardTitle.lead.title');
-    }
-
-    public static function getEloquentQuery(): Builder
-    {
-        return parent::getEloquentQuery()->latest();
     }
 
     public static function getRelations(): array

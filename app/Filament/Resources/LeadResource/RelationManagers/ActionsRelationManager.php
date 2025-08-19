@@ -2,15 +2,9 @@
 
 namespace App\Filament\Resources\LeadResource\RelationManagers;
 
-use Filament\Forms;
-use Filament\Tables;
-use Filament\Forms\Form;
 use App\Enums\LeadStatus;
 use Filament\Tables\Table;
-use App\Enums\LeadActionStatus;
 use Filament\Tables\Actions\Action;
-use Filament\Forms\Components\Select;
-use Filament\Forms\Components\Textarea;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Forms\Components\TextInput;
 use Filament\Tables\Columns\ImageColumn;
@@ -55,6 +49,7 @@ class ActionsRelationManager extends RelationManager
             ->headerActions([
                 Action::make('follow')
                     ->label(__('app.action.follow'))
+                    ->outlined()
                     ->form([
                         TextInput::make('comment')
                             ->autofocus()
@@ -82,6 +77,7 @@ class ActionsRelationManager extends RelationManager
                 Action::make('done')
                     ->disabled(fn() => $this->ownerRecord->status === LeadStatus::Done)
                     ->label(__('app.action.done'))
+                    ->outlined()
                     ->form([
                         TextInput::make('comment')
                             ->autofocus()
@@ -108,6 +104,7 @@ class ActionsRelationManager extends RelationManager
                 Action::make('close')
                     ->disabled(fn() => $this->ownerRecord->status === LeadStatus::Closed)
                     ->label(__('app.action.close'))
+                    ->outlined()
                     ->form([
                         TextInput::make('comment')
                             ->autofocus()

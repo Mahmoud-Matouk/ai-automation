@@ -4,7 +4,6 @@ namespace App\Filament\Resources;
 
 use App\Models\User;
 use Filament\Resources\Resource;
-use Illuminate\Database\Eloquent\Model;
 use App\Filament\Resources\UserResource\Pages;
 
 class UserResource extends Resource

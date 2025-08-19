@@ -3,10 +3,9 @@
 namespace App\Filament\Resources\LeadResource\Pages;
 
 use App\Models\Lead;
-use Filament\Actions;
 use App\Enums\LeadStatus;
+use App\Traits\GlobalActions;
 use Filament\Tables\Table;
-use Filament\Actions\LocaleSwitcher;
 use Filament\Tables\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
 use App\Filament\Resources\LeadResource;
@@ -22,12 +21,13 @@ use Filament\Tables\Actions\RestoreBulkAction;
 
 class ListLeads extends ListRecords
 {
+    use GlobalActions;
     protected static string $resource = LeadResource::class;
 
     protected function getHeaderActions(): array
     {
         return [
-            Lead::createAction(),
+            $this->createAction(),
         ];
     }
 
@@ -49,7 +49,7 @@ class ListLeads extends ListRecords
 
                 TextColumn::make('email')
                     ->label(__('app.input.email'))
-                    ->description(fn($record) => $record->mobile)
+                    ->description(fn($record) => '+' . $record->country->dial_code . ' ' . $record->mobile)
                     ->searchable([
                         'email',
                     ]),

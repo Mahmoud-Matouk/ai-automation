@@ -2,22 +2,17 @@
 
 namespace App\Filament\Resources\LeadResource\Pages;
 
+use App\Enums\UserRole;
+use App\Filament\Resources\LeadResource;
+use App\Models\Country;
 use App\Models\Lead;
 use App\Models\User;
-use App\Enums\UserRole;
-use App\Models\Country;
-use App\Models\Service;
-use App\Models\Category;
-use Filament\Forms\Form;
-use Random\RandomException;
-use Filament\Actions\Action;
 use App\Traits\GlobalActions;
-use Filament\Actions\LocaleSwitcher;
-use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Section;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
-use App\Filament\Resources\LeadResource;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Form;
 use Filament\Resources\Pages\CreateRecord;
 use Marvinosswald\FilamentInputSelectAffix\TextInputSelectAffix;
 
@@ -25,11 +20,6 @@ class CreateLead extends CreateRecord
 {
     use GlobalActions;
     protected static string $resource = LeadResource::class;
-
-    public function getTitle(): string
-    {
-        return __('app.action.create');
-    }
 
     protected function getFormActions(): array
     {
@@ -67,10 +57,10 @@ class CreateLead extends CreateRecord
                             ->minLength(8)
                             ->position('prefix')
                             ->select(fn() => Select::make('country_id')
-                                ->placeholder('Code')
-                                ->position('prefix')
-                                ->required()
-                                ->options(Country::getCountriesDialCodes())),
+                                    ->placeholder('Code')
+                                    ->position('prefix')
+                                    ->required()
+                                    ->options(Country::getCountriesDialCodes())),
 
                         TextInput::make('email')
                             ->label(__('app.input.email'))

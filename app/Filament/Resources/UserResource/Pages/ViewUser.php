@@ -12,7 +12,6 @@ use Filament\Infolists\Components\Grid;
 use App\Filament\Resources\UserResource;
 use Filament\Resources\Pages\ViewRecord;
 use Filament\Infolists\Components\Section;
-use Illuminate\Contracts\Support\Htmlable;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Infolists\Components\ImageEntry;
 use Filament\Infolists\Components\Actions\Action;
@@ -23,11 +22,6 @@ class ViewUser extends ViewRecord
 {
     use UserActions;
     protected static string $resource = UserResource::class;
-
-    public function getTitle(): Htmlable|string
-    {
-        return $this->record->name;
-    }
 
     public function infolist(Infolist $infolist): Infolist
     {

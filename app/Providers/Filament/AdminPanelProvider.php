@@ -46,7 +46,6 @@ class AdminPanelProvider extends PanelProvider
                 'gray' => Color::Slate,
                 'success' => Color::Green,
                 'danger' => Color::Red,
-                'warning' => Color::Orange,
                 'info' => Color::Sky,
             ])
             ->font(

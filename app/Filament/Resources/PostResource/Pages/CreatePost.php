@@ -4,7 +4,6 @@ namespace App\Filament\Resources\PostResource\Pages;
 
 use App\Models\Post;
 use Filament\Forms\Form;
-use Filament\Actions\Action;
 use App\Traits\GlobalActions;
 use Filament\Forms\Components\Section;
 use App\Filament\Resources\PostResource;
@@ -17,11 +16,6 @@ class CreatePost extends CreateRecord
 {
     use GlobalActions;
     protected static string $resource = PostResource::class;
-
-    public function getTitle(): string
-    {
-        return __('app.action.create');
-    }
 
     protected function getFormActions(): array
     {
@@ -43,7 +37,7 @@ class CreatePost extends CreateRecord
                             ->placeholder(__('app.input.title'))
                             ->autofocus()
                             ->required()
-                            ->maxLength(50),
+                            ->maxLength(191),
 
                         TextInput::make('summary')
                             ->label(__('app.input.summary'))

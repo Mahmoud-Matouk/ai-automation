@@ -2,10 +2,7 @@
 
 namespace App\Filament\Resources\PostResource\Pages;
 
-use App\Models\Tag;
-use Filament\Forms;
 use App\Models\Post;
-use Filament\Actions;
 use Filament\Forms\Form;
 use App\Enums\PostStatus;
 use Filament\Forms\Components\Grid;
@@ -17,22 +14,16 @@ use Filament\Forms\Components\TextInput;
 use Filament\Resources\Pages\EditRecord;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\RichEditor;
-use Illuminate\Contracts\Support\Htmlable;
 use Filament\Forms\Components\Actions\Action;
 
 class EditPost extends EditRecord
 {
     protected static string $resource = PostResource::class;
 
-    public function getTitle(): Htmlable|string
-    {
-        return $this->record->title;
-    }
-
     protected function getHeaderActions(): array
     {
         return [
-            Post::deleteAction()
+            Post::deleteAction(),
         ];
     }
 
@@ -55,7 +46,7 @@ class EditPost extends EditRecord
                                         'label' => $record->slug,
                                         'color' => 'gray',
                                     ])->render())->toHtmlString() : null)
-                                    ->maxLength(50),
+                                    ->maxLength(191),
 
                                 Textarea::make('summary')
                                     ->label(__('app.input.summary'))

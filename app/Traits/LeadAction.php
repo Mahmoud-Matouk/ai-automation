@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models;
+namespace App\Traits;
 
 use App\Enums\LeadStatus;
 use Illuminate\Database\Eloquent\Model;

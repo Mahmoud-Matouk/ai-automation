@@ -2,18 +2,14 @@
 
 namespace App\Filament\Resources\PostResource\Pages;
 
-use Carbon\Carbon;
 use App\Models\Post;
-use Filament\Actions;
 use App\Enums\PostStatus;
 use Filament\Tables\Table;
-use Filament\Forms\Components\Grid;
+use App\Traits\GlobalActions;
 use Filament\Tables\Actions\Action;
-use Filament\Tables\Filters\Filter;
 use Filament\Tables\Columns\TextColumn;
 use App\Filament\Resources\PostResource;
 use Filament\Tables\Columns\ImageColumn;
-use Filament\Forms\Components\DatePicker;
 use Filament\Resources\Pages\ListRecords;
 use Filament\Tables\Actions\DeleteAction;
 use Filament\Tables\Filters\SelectFilter;
@@ -30,14 +26,14 @@ use Malzariey\FilamentDaterangepickerFilter\Filters\DateRangeFilter;
 
 class ListPosts extends ListRecords
 {
-    use ExposesTableToWidgets;
+    use ExposesTableToWidgets, GlobalActions;
 
     protected static string $resource = PostResource::class;
 
     protected function getHeaderActions(): array
     {
         return [
-            Post::createAction(),
+            $this->createAction(),
         ];
     }
 

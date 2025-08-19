@@ -2,14 +2,14 @@
 
 namespace App\Traits;
 
-use Filament\Forms\Set;
+use App\Filament\Resources\BranchResource;
+use Filament\Forms\Components\Actions;
+use Filament\Forms\Components\Actions\Action;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Grid;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\Actions;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\FileUpload;
-use App\Filament\Resources\BranchResource;
-use Filament\Forms\Components\Actions\Action;
+use Filament\Forms\Set;
 
 trait LeadActions
 {
@@ -24,7 +24,7 @@ trait LeadActions
                         ->placeholder(__('branch.branch_name'))
                         ->autofocus()
                         ->required()
-                        ->maxLength(50)
+                        ->maxLength(191)
                         ->unique(BranchResource::getModel(), 'name', ignoreRecord: $edit),
 
                     TextInput::make('mobile')
@@ -38,7 +38,7 @@ trait LeadActions
                         ->label(__('app.input.address'))
                         ->placeholder(__('app.input.address'))
                         ->required()
-                        ->maxLength(50)
+                        ->maxLength(191)
                         ->columnSpan($edit ? 2 : 1),
 
                     Select::make('city_id')
