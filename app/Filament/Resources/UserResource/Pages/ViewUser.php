@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\UserResource\Pages;
 
 use App\Models\User;
+use App\Enums\Gender;
 use App\Enums\UserRole;
 use App\Traits\UserActions;
 use Filament\Infolists\Infolist;
@@ -56,7 +57,14 @@ class ViewUser extends ViewRecord
                             ->size(TextEntry\TextEntrySize::Large)
                             ->getStateUsing(fn($record) => '+' . $record->country->dial_code . ' ' . $record->mobile)
                             ->helperText(fn($record) => $record->country->name)
-                            ->copyable()
+                            ->extraAttributes([
+                                'class' => 'font-bold',
+                            ]),
+
+                        TextEntry::make('gender')
+                            ->hiddenLabel()
+                            ->color('primary')
+                            ->size(TextEntry\TextEntrySize::Large)
                             ->extraAttributes([
                                 'class' => 'font-bold',
                             ]),

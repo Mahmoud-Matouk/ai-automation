@@ -61,7 +61,6 @@ class ViewLead extends ViewRecord
 
                         TextEntry::make('mobile')
                             ->hiddenLabel()
-                            ->copyable()
                             ->color('primary')
                             ->icon('iconsax-bro-mobile')
                             ->size(TextEntry\TextEntrySize::Large)

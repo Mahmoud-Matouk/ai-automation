@@ -86,11 +86,9 @@ return [
 
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
 
-    'super' =>  ['Matouk'],
+    'currency' =>  'EGP',
 
-    'currency' =>  'KWD',
-
-    'mobile_code' =>  '+965',
+    'mobile_code' =>  '+20',
 
     'countries' => ['KW','EG','OM','AE','QA','BH','SA','YE'],
 
@@ -105,11 +103,11 @@ return [
         'YE' => '+967',
     ],
 
-    'fallback' => [
-        'anonymous' => 'app/fallback/anonymous.png',
-        'image' => 'app/fallback/image.png',
-        'favicon' => 'favicon.svg',
-        'logo' => 'favicon.svg',
+    'default' => [
+        'anonymous' => 'app/avatar/anonymous.png',
+        'image' => 'app/default/image.png',
+        'favicon' => 'favicon.png',
+        'logo' => 'logo.png',
     ],
 
     /*
@@ -150,5 +148,4 @@ return [
         'driver' => env('APP_MAINTENANCE_DRIVER', 'file'),
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
-
 ];

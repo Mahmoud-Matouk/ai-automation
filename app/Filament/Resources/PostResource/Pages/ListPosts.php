@@ -54,7 +54,7 @@ class ListPosts extends ListRecords
             ->columns([
                 ImageColumn::make('image')
                     ->label(__('app.input.image'))
-                    ->defaultImageUrl(url(config('app.fallback.image'))),
+                    ->defaultImageUrl(asset(config('app.default.logo'))),
 
                 TextColumn::make('title')
                     ->label(__('app.input.title'))
