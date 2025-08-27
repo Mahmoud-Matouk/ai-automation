@@ -13,10 +13,8 @@ use Filament\Tables\Columns\ImageColumn;
 use Filament\Resources\Pages\ListRecords;
 use Filament\Tables\Filters\SelectFilter;
 use Illuminate\Database\Eloquent\Builder;
-use Filament\Tables\Filters\TrashedFilter;
 use Illuminate\Database\Eloquent\Collection;
 use Archilex\ToggleIconColumn\Columns\ToggleIconColumn;
-use Malzariey\FilamentDaterangepickerFilter\Filters\DateRangeFilter;
 
 class ListUsers extends ListRecords
 {
@@ -67,10 +65,11 @@ class ListUsers extends ListRecords
                     ->label(__('app.input.active'))
                     ->onIcon('iconsax-bro-verify')
                     ->offIcon('iconsax-bro-close-circle')
-                    ->onColor('success')
+                    ->onColor('primary')
                     ->offColor('secondary')
-                    ->hoverColor('primary')
-                    ->disabled(fn(User $record) => $record->isSuper())
+                    ->hoverColor('success')
+                    ->tooltip(fn($record) => $record->active ? __('app.action.deactivate') : __('app.action.activate'))
+                    ->disabled(fn($record) => $record->isFirstUser() || ($record->isSuper() && !auth()->user()->isSuper()))
                     ->alignCenter(),
             ])
             ->filtersTriggerAction($this->filtersTriggerAction())
@@ -91,10 +90,10 @@ class ListUsers extends ListRecords
                     ->modalWidth('lg')
                     ->form(User::getEditUserForm())
                     ->mutateFormDataUsing(fn(array $data, User $user) => User::mutateEditFormData($data, $user))
-                    ->hidden(fn(User $record) => $record->isSuper() || $record->trashed()),
+                    ->hidden(fn (User $record) => ($record->isFirstUser() && !auth()->user()->isFirstUser()) || ($record->isSuper() && !auth()->user()->isSuper()) || $record->trashed()),
 
                 $this->tableDeleteAction()
-                    ->hidden(fn(User $record) => $record->isSuper() || $record->trashed()),
+                    ->hidden(fn (User $record)=> $record->isFirstUser() || ($record->isSuper() && !auth()->user()->isSuper()) || $record->trashed()),
 
                 $this->tableRestoreAction()
                     ->visible(fn(User $record) => $record->trashed()),

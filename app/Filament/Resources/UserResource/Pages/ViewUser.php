@@ -3,7 +3,6 @@
 namespace App\Filament\Resources\UserResource\Pages;
 
 use App\Models\User;
-use App\Enums\Gender;
 use App\Enums\UserRole;
 use App\Traits\UserActions;
 use Filament\Infolists\Infolist;
@@ -57,6 +56,7 @@ class ViewUser extends ViewRecord
                             ->size(TextEntry\TextEntrySize::Large)
                             ->getStateUsing(fn($record) => '+' . $record->country->dial_code . ' ' . $record->mobile)
                             ->helperText(fn($record) => $record->country->name)
+                            ->copyable()
                             ->extraAttributes([
                                 'class' => 'font-bold',
                             ]),
@@ -100,7 +100,7 @@ class ViewUser extends ViewRecord
                                         ->icon('iconsax-bro-add-circle')
                                         ->label(__('app.action.add_role'))
                                         ->modalWidth('md')
-                                        ->hidden(fn(User $record) => !auth()->user()->hasAdminRoles() || ($record->isSuper() && !auth()->user()->isSuper()))
+                                        ->hidden(fn(User $record) => !auth()->user()->hasAdminRoles() || ($this->record->isFirstUser() && !auth()->user()->isFirstUser()) || ($record->isSuper() && !auth()->user()->isSuper()))
                                         ->modalSubmitActionLabel(__('app.action.save'))
                                         ->form(
                                             fn(User $record) => [
@@ -130,7 +130,7 @@ class ViewUser extends ViewRecord
                                                 ->iconButton()
                                                 ->icon('iconsax-bro-close-circle')
                                                 ->requiresConfirmation()
-                                                ->hidden(fn() => !auth()->user()->hasAdminRoles() || ($this->record->isSuper() && !auth()->user()->isSuper()))
+                                                ->hidden(fn() => !auth()->user()->hasAdminRoles() || ($this->record->isFirstUser() && !auth()->user()->isFirstUser()) || ($this->record->isSuper() && !auth()->user()->isSuper()))
                                                 ->action(function (Role $record, User $user) {
                                                     $user->removeRole($record);
                                                     $avatar = $this->setAvatar($user->gender, $user->roles->first()->name ?? null);

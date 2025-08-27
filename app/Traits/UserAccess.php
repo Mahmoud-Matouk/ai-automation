@@ -3,6 +3,7 @@
 namespace App\Traits;
 
 use Filament\Panel;
+use App\Models\User;
 use App\Enums\UserRole;
 
 trait UserAccess
@@ -40,6 +41,11 @@ trait UserAccess
     public function isUser(): bool
     {
         return $this->hasRole(UserRole::User->value);
+    }
+
+    public function isFirstUser (): bool
+    {
+        return $this->id === User::first()->id;
     }
 
     public function hasAdminRoles(): bool

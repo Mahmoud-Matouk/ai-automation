@@ -80,6 +80,8 @@ return [
         'publish_now' => 'Publish Now',
         'hide_now' => 'Hide Now',
         'register' => 'Register',
+        'activate' => 'Activate',
+        'deactivate' => 'Deactivate'
     ],
     'status' => [
         'status' => 'Status',

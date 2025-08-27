@@ -80,6 +80,8 @@ return [
         'publish_now' => 'نشر الآن',
         'hide_now' => 'إخفاء الآن',
         'register' => 'تسجيل',
+        'activate' => 'تنشيط',
+        'deactivate' => 'إلغاء التنشيط'
     ],
     'status' => [
         'status' => 'الحاله',
