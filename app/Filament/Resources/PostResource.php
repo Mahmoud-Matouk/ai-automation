@@ -2,11 +2,11 @@
 
 namespace App\Filament\Resources;
 
+use App\Models\Post;
+use Filament\Resources\Resource;
 use App\Filament\Resources\PostResource\Pages;
 use App\Filament\Resources\PostResource\Widgets\PostChartWidget;
 use App\Filament\Resources\PostResource\Widgets\PostStatsWidget;
-use App\Models\Post;
-use Filament\Resources\Resource;
 
 class PostResource extends Resource
 {
@@ -31,7 +31,7 @@ class PostResource extends Resource
         return Post::count();
     }
 
-    public static function getNavigationBadgeColor(): string | array | null
+    public static function getNavigationBadgeColor(): string|array|null
     {
         return 'primary';
     }

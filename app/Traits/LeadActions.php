@@ -2,14 +2,14 @@
 
 namespace App\Traits;
 
-use App\Filament\Resources\BranchResource;
-use Filament\Forms\Components\Actions;
-use Filament\Forms\Components\Actions\Action;
-use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Set;
 use Filament\Forms\Components\Grid;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Actions;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Set;
+use Filament\Forms\Components\FileUpload;
+use App\Filament\Resources\BranchResource;
+use Filament\Forms\Components\Actions\Action;
 
 trait LeadActions
 {

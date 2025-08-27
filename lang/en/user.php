@@ -2,8 +2,8 @@
 
 return [
     'role' => [
-        'super_admin'=> 'Super Admin',
-        'super_admin_description'=> 'Can manage everything',
+        'super_admin' => 'Super Admin',
+        'super_admin_description' => 'Can manage everything',
 
         'admin' => 'Admin',
         'admin_description' => 'Can manage everything',

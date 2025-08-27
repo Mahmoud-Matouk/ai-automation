@@ -2,11 +2,10 @@
 
 namespace App\Enums;
 
-use Filament\Support\Colors\Color;
 use Filament\Support\Contracts\HasLabel;
 use Filament\Support\Contracts\HasDescription;
 
-enum UserRole: string implements HasLabel, HasDescription
+enum UserRole: string implements HasDescription, HasLabel
 {
     case SuperAdmin = 'super_admin';
     case Admin = 'admin';
@@ -46,7 +45,6 @@ enum UserRole: string implements HasLabel, HasDescription
             self::User => __('user.role.user_description'),
         };
     }
-
 
     public static function getAdminPanelRole(): array
     {

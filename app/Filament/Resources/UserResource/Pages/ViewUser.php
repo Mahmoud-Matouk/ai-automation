@@ -21,6 +21,7 @@ use Filament\Infolists\Components\TextEntry\TextEntrySize;
 class ViewUser extends ViewRecord
 {
     use UserActions;
+
     protected static string $resource = UserResource::class;
 
     public function infolist(Infolist $infolist): Infolist
@@ -36,7 +37,7 @@ class ViewUser extends ViewRecord
                         ImageEntry::make('avatar')
                             ->hiddenLabel()
                             ->circular()
-                            ->getStateUsing(fn($record) => $record->avatar ? asset($record->avatar) : url(config('app.default.user')))
+                            ->getStateUsing(fn ($record) => $record->avatar ? asset($record->avatar) : url(config('app.default.user')))
                             ->size(66),
 
                         TextEntry::make('name')
@@ -44,7 +45,7 @@ class ViewUser extends ViewRecord
                             ->color('primary')
                             ->icon('iconsax-bro-user')
                             ->size(TextEntry\TextEntrySize::Large)
-                            ->helperText(fn($record) => $record->email)
+                            ->helperText(fn ($record) => $record->email)
                             ->extraAttributes([
                                 'class' => 'font-bold',
                             ]),
@@ -54,8 +55,8 @@ class ViewUser extends ViewRecord
                             ->color('primary')
                             ->icon('iconsax-bro-mobile')
                             ->size(TextEntry\TextEntrySize::Large)
-                            ->getStateUsing(fn($record) => '+' . $record->country->dial_code . ' ' . $record->mobile)
-                            ->helperText(fn($record) => $record->country->name)
+                            ->getStateUsing(fn ($record) => '+'.$record->country->dial_code.' '.$record->mobile)
+                            ->helperText(fn ($record) => $record->country->name)
                             ->copyable()
                             ->extraAttributes([
                                 'class' => 'font-bold',
@@ -100,16 +101,16 @@ class ViewUser extends ViewRecord
                                         ->icon('iconsax-bro-add-circle')
                                         ->label(__('app.action.add_role'))
                                         ->modalWidth('md')
-                                        ->hidden(fn(User $record) => !auth()->user()->hasAdminRoles() || ($this->record->isFirstUser() && !auth()->user()->isFirstUser()) || ($record->isSuper() && !auth()->user()->isSuper()))
+                                        ->hidden(fn (User $record) => ! auth()->user()->hasAdminRoles() || ($this->record->isFirstUser() && ! auth()->user()->isFirstUser()) || ($record->isSuper() && ! auth()->user()->isSuper()))
                                         ->modalSubmitActionLabel(__('app.action.save'))
                                         ->form(
-                                            fn(User $record) => [
+                                            fn (User $record) => [
                                                 Select::make('roles')
                                                     ->hiddenLabel()
                                                     ->multiple()
                                                     ->native(false)
                                                     ->options($this->getRolesForForm())
-                                                    ->disableOptionWhen(fn($value) => $record->hasRole($value) || ($value === UserRole::SuperAdmin->value && !auth()->user()->hasRole(UserRole::SuperAdmin->value))),
+                                                    ->disableOptionWhen(fn ($value) => $record->hasRole($value) || ($value === UserRole::SuperAdmin->value && ! auth()->user()->hasRole(UserRole::SuperAdmin->value))),
                                             ]
                                         )
                                         ->action(function (User $record, array $data) {
@@ -122,15 +123,15 @@ class ViewUser extends ViewRecord
                                     TextEntry::make('name')
                                         ->hiddenLabel()
                                         ->color('primary')
-                                        ->formatStateUsing(fn($state) => UserRole::from($state)->getLabel())
-                                        ->helperText(fn($state) => UserRole::from($state)->getDescription())
+                                        ->formatStateUsing(fn ($state) => UserRole::from($state)->getLabel())
+                                        ->helperText(fn ($state) => UserRole::from($state)->getDescription())
                                         ->suffixAction(
                                             Action::make('toggleRole')
                                                 ->color('danger')
                                                 ->iconButton()
                                                 ->icon('iconsax-bro-close-circle')
                                                 ->requiresConfirmation()
-                                                ->hidden(fn() => !auth()->user()->hasAdminRoles() || ($this->record->isFirstUser() && !auth()->user()->isFirstUser()) || ($this->record->isSuper() && !auth()->user()->isSuper()))
+                                                ->hidden(fn () => ! auth()->user()->hasAdminRoles() || ($this->record->isFirstUser() && ! auth()->user()->isFirstUser()) || ($this->record->isSuper() && ! auth()->user()->isSuper()))
                                                 ->action(function (Role $record, User $user) {
                                                     $user->removeRole($record);
                                                     $avatar = $this->setAvatar($user->gender, $user->roles->first()->name ?? null);

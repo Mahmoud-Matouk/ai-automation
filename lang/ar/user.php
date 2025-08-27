@@ -2,8 +2,8 @@
 
 return [
     'role' => [
-        'super_admin'=> 'مدير النظام',
-        'super_admin_description'=> 'يمكنه إدارة اي شيء',
+        'super_admin' => 'مدير النظام',
+        'super_admin_description' => 'يمكنه إدارة اي شيء',
 
         'admin' => 'مدير',
         'admin_description' => 'يمكنه إدارة كل شيء',

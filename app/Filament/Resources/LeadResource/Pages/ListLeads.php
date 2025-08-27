@@ -4,8 +4,8 @@ namespace App\Filament\Resources\LeadResource\Pages;
 
 use App\Models\Lead;
 use App\Enums\LeadStatus;
-use App\Traits\GlobalActions;
 use Filament\Tables\Table;
+use App\Traits\GlobalActions;
 use Filament\Tables\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
 use App\Filament\Resources\LeadResource;
@@ -22,6 +22,7 @@ use Filament\Tables\Actions\RestoreBulkAction;
 class ListLeads extends ListRecords
 {
     use GlobalActions;
+
     protected static string $resource = LeadResource::class;
 
     protected function getHeaderActions(): array
@@ -34,7 +35,7 @@ class ListLeads extends ListRecords
     public function table(Table $table): Table
     {
         return $table
-            ->recordUrl(fn(Lead $record) => route(
+            ->recordUrl(fn (Lead $record) => route(
                 'filament.admin.resources.leads.view',
                 ['record' => $record]
             ))
@@ -49,7 +50,7 @@ class ListLeads extends ListRecords
 
                 TextColumn::make('email')
                     ->label(__('app.input.email'))
-                    ->description(fn($record) => '+' . $record->country->dial_code . ' ' . $record->mobile)
+                    ->description(fn ($record) => '+'.$record->country->dial_code.' '.$record->mobile)
                     ->searchable([
                         'email',
                     ]),
@@ -70,9 +71,9 @@ class ListLeads extends ListRecords
 
                 TextColumn::make('status')
                     ->label(__('app.input.status'))
-                    ->badge(fn(Lead $record) => $record->status->getLabel())
-                    ->icon(fn(Lead $record) => $record->status->getIcon())
-                    ->color(fn(Lead $record) => $record->status->getColor()),
+                    ->badge(fn (Lead $record) => $record->status->getLabel())
+                    ->icon(fn (Lead $record) => $record->status->getIcon())
+                    ->color(fn (Lead $record) => $record->status->getColor()),
 
                 TextColumn::make('created_at')
                     ->label(__('app.input.time'))
@@ -83,12 +84,12 @@ class ListLeads extends ListRecords
                     ->circular()
                     ->size(36)
                     ->grow(false)
-                    ->getStateUsing(fn($record) => asset($record->actions?->last()->agent->avatar) ?? url(config('app.fallback.anonymous'))),
+                    ->getStateUsing(fn ($record) => asset($record->actions?->last()->agent->avatar) ?? url(config('app.fallback.anonymous'))),
 
                 TextColumn::make('agent.name')
                     ->label(__('app.input.agent_name'))
-                    ->state(fn(Lead $record) => $record->actions?->last()->agent->name ?? '--')
-                    ->description(fn(Lead $record) => $record?->actions->last()->agent->email)
+                    ->state(fn (Lead $record) => $record->actions?->last()->agent->name ?? '--')
+                    ->description(fn (Lead $record) => $record?->actions->last()->agent->email)
                     ->searchable([
                         'agent.name',
                         'agent.mobile',

@@ -16,12 +16,12 @@ class ViewLead extends ViewRecord
 {
     protected static string $resource = LeadResource::class;
 
-    public function mount(int | string $record): void
+    public function mount(int|string $record): void
     {
         parent::mount($record);
 
         if (auth()->user()?->isAgent()) {
-            if (!$this->record->agent_id) {
+            if (! $this->record->agent_id) {
                 $this->record->update([
                     'agent_id' => auth()->id(),
                     'status' => LeadStatus::Follow,
@@ -30,7 +30,7 @@ class ViewLead extends ViewRecord
                 ]);
 
                 $this->record->actions()->create([
-                    'from_status' => LeadStatus::New ,
+                    'from_status' => LeadStatus::New,
                     'to_status' => LeadStatus::Follow,
                     'agent_id' => auth()->id(),
                     'comment' => 'تم الإستحواذ على العميل',
@@ -54,7 +54,7 @@ class ViewLead extends ViewRecord
                             ->color('primary')
                             ->icon('iconsax-bro-user')
                             ->size(TextEntry\TextEntrySize::Large)
-                            ->helperText(fn(Lead $record) => $record->email)
+                            ->helperText(fn (Lead $record) => $record->email)
                             ->extraAttributes([
                                 'class' => 'font-bold',
                             ]),
@@ -64,8 +64,8 @@ class ViewLead extends ViewRecord
                             ->color('primary')
                             ->icon('iconsax-bro-mobile')
                             ->size(TextEntry\TextEntrySize::Large)
-                            ->getStateUsing(fn($record) => '+' . $record->country->dial_code . ' ' . $record->mobile)
-                            ->helperText(fn($record) => $record->country->name)
+                            ->getStateUsing(fn ($record) => '+'.$record->country->dial_code.' '.$record->mobile)
+                            ->helperText(fn ($record) => $record->country->name)
                             ->extraAttributes([
                                 'class' => 'font-bold',
                             ]),
@@ -83,7 +83,7 @@ class ViewLead extends ViewRecord
                                 ->color('primary')
                                 ->icon('iconsax-bro-message')
                                 ->size(TextEntry\TextEntrySize::Large)
-                                ->state(fn(Lead $record) => $record->message ?? '--')
+                                ->state(fn (Lead $record) => $record->message ?? '--')
                                 ->extraAttributes([
                                     'class' => 'font-bold',
                                 ]),

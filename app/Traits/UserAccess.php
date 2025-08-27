@@ -43,7 +43,7 @@ trait UserAccess
         return $this->hasRole(UserRole::User->value);
     }
 
-    public function isFirstUser (): bool
+    public function isFirstUser(): bool
     {
         return $this->id === User::first()->id;
     }

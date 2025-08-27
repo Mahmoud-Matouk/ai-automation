@@ -2,10 +2,10 @@
 
 namespace App\Filament\Resources;
 
-use App\Filament\Resources\LeadResource\Pages;
-use App\Filament\Resources\LeadResource\RelationManagers\ActionsRelationManager;
 use App\Models\Lead;
 use Filament\Resources\Resource;
+use App\Filament\Resources\LeadResource\Pages;
+use App\Filament\Resources\LeadResource\RelationManagers\ActionsRelationManager;
 
 class LeadResource extends Resource
 {
@@ -28,7 +28,7 @@ class LeadResource extends Resource
         return Lead::count();
     }
 
-    public static function getNavigationBadgeColor(): string | array | null
+    public static function getNavigationBadgeColor(): string|array|null
     {
         return 'primary';
     }

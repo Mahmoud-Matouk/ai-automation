@@ -13,20 +13,17 @@ use Filament\Forms\Components\Grid;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\Select;
 use Illuminate\Validation\Rules\File;
-use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\FileUpload;
 use Illuminate\Validation\Rules\Password;
-use Illuminate\Validation\ValidationException;
 use Filament\Pages\Auth\Register as BaseRegister;
-use Filament\Http\Responses\Auth\Contracts\RegistrationResponse;
 use Marvinosswald\FilamentInputSelectAffix\TextInputSelectAffix;
-
 
 class CustomRegister extends BaseRegister
 {
     use GlobalActions;
-    Private array $userData = [];
+
+    private array $userData = [];
 
     public function form(Form $form): Form
     {
@@ -53,7 +50,7 @@ class CustomRegister extends BaseRegister
                             ->unique($this->getUserModel())
                             ->columnSpanFull()
                             ->position('prefix')
-                            ->select(fn() => Select::make('country_id')
+                            ->select(fn () => Select::make('country_id')
                                 ->placeholder('Code')
                                 ->position('prefix')
                                 ->required()
@@ -66,7 +63,7 @@ class CustomRegister extends BaseRegister
                             ->rules(['required', 'email:rfc,dns'])
                             ->unique($this->getUserModel())
                             ->columnSpanFull()
-                            ->dehydrateStateUsing(fn($state) => strtolower($state))
+                            ->dehydrateStateUsing(fn ($state) => strtolower($state))
                             ->required(),
 
                         TextInput::make('password')
@@ -126,6 +123,7 @@ class CustomRegister extends BaseRegister
     protected function mutateFormDataBeforeRegister(array $data): array
     {
         $this->userData = $data;
+
         return User::mutateFormDataBeforeCreate($data);
     }
 

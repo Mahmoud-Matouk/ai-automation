@@ -2,8 +2,8 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\ServiceProvider;
 use Livewire\Volt\Volt;
+use Illuminate\Support\ServiceProvider;
 
 class VoltServiceProvider extends ServiceProvider
 {
@@ -11,6 +11,7 @@ class VoltServiceProvider extends ServiceProvider
     {
         //
     }
+
     public function boot(): void
     {
         Volt::mount([

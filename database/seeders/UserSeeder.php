@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
+use App\Models\User;
 use App\Enums\Gender;
 use App\Enums\UserRole;
-use App\Models\User;
 use App\Models\Country;
 use Illuminate\Support\Str;
 use Illuminate\Database\Seeder;
@@ -27,7 +27,7 @@ class UserSeeder extends Seeder
             'country_id' => Country::where('iso2', 'EG')->first()->id,
             'mobile' => '01146263393',
             'username' => Str::slug($super),
-            'avatar' => "app/avatar/super-admin.png",
+            'avatar' => 'app/avatar/super-admin.png',
             'active' => true,
             'gender' => Gender::Male->value,
             'created_at' => now(),

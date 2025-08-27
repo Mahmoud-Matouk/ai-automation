@@ -2,7 +2,7 @@
 
 return [
     'user' => [
-        'title'=> 'Users',
+        'title' => 'Users',
     ],
     'lead' => [
         'title' => 'Leads',

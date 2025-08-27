@@ -2,23 +2,24 @@
 
 namespace App\Filament\Resources\LeadResource\Pages;
 
-use App\Enums\UserRole;
-use App\Filament\Resources\LeadResource;
-use App\Models\Country;
 use App\Models\Lead;
 use App\Models\User;
-use App\Traits\GlobalActions;
-use Filament\Forms\Components\Section;
-use Filament\Forms\Components\Select;
-use Filament\Forms\Components\Textarea;
-use Filament\Forms\Components\TextInput;
+use App\Enums\UserRole;
+use App\Models\Country;
 use Filament\Forms\Form;
+use App\Traits\GlobalActions;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Section;
+use Filament\Forms\Components\Textarea;
+use App\Filament\Resources\LeadResource;
+use Filament\Forms\Components\TextInput;
 use Filament\Resources\Pages\CreateRecord;
 use Marvinosswald\FilamentInputSelectAffix\TextInputSelectAffix;
 
 class CreateLead extends CreateRecord
 {
     use GlobalActions;
+
     protected static string $resource = LeadResource::class;
 
     protected function getFormActions(): array
@@ -56,11 +57,11 @@ class CreateLead extends CreateRecord
                             ->maxLength(11)
                             ->minLength(8)
                             ->position('prefix')
-                            ->select(fn() => Select::make('country_id')
-                                    ->placeholder('Code')
-                                    ->position('prefix')
-                                    ->required()
-                                    ->options(Country::getCountriesDialCodes())),
+                            ->select(fn () => Select::make('country_id')
+                                ->placeholder('Code')
+                                ->position('prefix')
+                                ->required()
+                                ->options(Country::getCountriesDialCodes())),
 
                         TextInput::make('email')
                             ->label(__('app.input.email'))
@@ -93,6 +94,7 @@ class CreateLead extends CreateRecord
     protected function mutateFormDataBeforeCreate(array $data): array
     {
         $data['agent_id'] = User::role(UserRole::User->value)->first()->id;
+
         return $data;
     }
 }

@@ -81,7 +81,7 @@ return [
         'hide_now' => 'إخفاء الآن',
         'register' => 'تسجيل',
         'activate' => 'تنشيط',
-        'deactivate' => 'إلغاء التنشيط'
+        'deactivate' => 'إلغاء التنشيط',
     ],
     'status' => [
         'status' => 'الحاله',

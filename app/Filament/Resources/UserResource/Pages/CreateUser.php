@@ -20,6 +20,7 @@ use Marvinosswald\FilamentInputSelectAffix\TextInputSelectAffix;
 class CreateUser extends CreateRecord
 {
     use GlobalActions;
+
     protected static string $resource = UserResource::class;
 
     protected function getFormActions(): array
@@ -58,11 +59,11 @@ class CreateUser extends CreateRecord
                             ->minLength(8)
                             ->unique(ignoreRecord: true)
                             ->position('prefix')
-                            ->select(fn() => Select::make('country_id')
-                                    ->placeholder('Code')
-                                    ->position('prefix')
-                                    ->required()
-                                    ->options(Country::getCountriesDialCodes())),
+                            ->select(fn () => Select::make('country_id')
+                                ->placeholder('Code')
+                                ->position('prefix')
+                                ->required()
+                                ->options(Country::getCountriesDialCodes())),
 
                         TextInput::make('email')
                             ->label(__('app.input.email'))
@@ -70,7 +71,7 @@ class CreateUser extends CreateRecord
                             ->email()
                             ->rules(['required', 'email:rfc,dns'])
                             ->unique(ignoreRecord: true)
-                            ->dehydrateStateUsing(fn($state) => strtolower($state))
+                            ->dehydrateStateUsing(fn ($state) => strtolower($state))
                             ->required(),
 
                         TextInput::make('password')
@@ -79,7 +80,7 @@ class CreateUser extends CreateRecord
                             ->password()
                             ->revealable()
                             ->required()
-                            ->disabled(fn() => !auth()->user()->hasAdminRoles())
+                            ->disabled(fn () => ! auth()->user()->hasAdminRoles())
                             ->dehydrateStateUsing(function ($state, $record) {
                                 return $state !== null ? bcrypt($state) : ($record ? $record->password : null);
                             })

@@ -62,7 +62,7 @@ trait GlobalActions
     // ! filters
     protected function filtersTriggerAction(): Closure
     {
-        return fn($action) => $action
+        return fn ($action) => $action
             ->button()
             ->label(__('app.action.filter'));
     }
@@ -87,7 +87,7 @@ trait GlobalActions
     {
         return TextColumn::make($column)
             ->label(__("app.input.$column"))
-            ->description(fn($record) => $record->{$column}->format('h:i:s A'))
+            ->description(fn ($record) => $record->{$column}->format('h:i:s A'))
             ->dateTime('d F Y')
             ->icon('heroicon-o-calendar')
             ->sortable()

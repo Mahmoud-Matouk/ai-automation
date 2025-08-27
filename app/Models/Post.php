@@ -13,11 +13,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Post extends Model
 {
-    use HasFactory, HasSlug, HasUlids, PostActions, SoftDeletes, GlobalActions;
+    use GlobalActions, HasFactory, HasSlug, HasUlids, PostActions, SoftDeletes;
 
     public $casts = [
         'status' => PostStatus::class,

@@ -42,7 +42,7 @@ class EditPost extends EditRecord
                                     ->placeholder(__('app.input.title'))
                                     ->autofocus()
                                     ->required()
-                                    ->suffix(fn(Post $record) => $record->slug ? str(view('components.filament.badge', [
+                                    ->suffix(fn (Post $record) => $record->slug ? str(view('components.filament.badge', [
                                         'label' => $record->slug,
                                         'color' => 'gray',
                                     ])->render())->toHtmlString() : null)
@@ -63,7 +63,7 @@ class EditPost extends EditRecord
                         Section::make()
                             ->columnSpan(4)
                             ->heading(
-                                fn(Post $record) => str(view('components.filament.badge', [
+                                fn (Post $record) => str(view('components.filament.badge', [
                                     'label' => $record->status->getLabel(),
                                     'color' => $record->status->getColor(),
                                     'icon' => $record->status->getIcon(),
@@ -74,15 +74,15 @@ class EditPost extends EditRecord
                                     ->color('success')
                                     ->label(__('app.action.publish_now'))
                                     ->requiresConfirmation()
-                                    ->visible(fn(Post $record) => $record->status !== PostStatus::Published)
-                                    ->action(fn(Post $record) => $record->publishNow()),
+                                    ->visible(fn (Post $record) => $record->status !== PostStatus::Published)
+                                    ->action(fn (Post $record) => $record->publishNow()),
 
                                 Action::make('hide')
                                     ->color('danger')
                                     ->label(__('app.action.hide_now'))
                                     ->requiresConfirmation()
-                                    ->visible(fn(Post $record) => $record->status === PostStatus::Published)
-                                    ->action(fn(Post $record) => $record->hideNow()),
+                                    ->visible(fn (Post $record) => $record->status === PostStatus::Published)
+                                    ->action(fn (Post $record) => $record->hideNow()),
                             ])
                             ->schema([
                                 FileUpload::make('image')
@@ -94,7 +94,7 @@ class EditPost extends EditRecord
 
                                 Select::make('author_id')
                                     ->native(false)
-                                    ->relationship('author', 'name', fn($query) => $query->role('author'))
+                                    ->relationship('author', 'name', fn ($query) => $query->role('author'))
                                     ->label(__('app.input.author'))
                                     ->placeholder(__('app.input.author')),
                             ]),

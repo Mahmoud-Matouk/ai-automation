@@ -11,7 +11,6 @@ use Illuminate\Support\Str;
 use Spatie\Permission\Models\Role;
 use Filament\Forms\Components\Grid;
 use Filament\Forms\Components\Radio;
-use Illuminate\Support\Facades\Auth;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Illuminate\Validation\Rules\Password;
@@ -39,7 +38,7 @@ trait UserActions
         $data['gender'] = Gender::from($data['gender']);
         $data['username'] = self::setUsername($data['name']);
         $role = null;
-        if (isset($data['roles']) && is_array($data['roles']) && !empty($data['roles'])) {
+        if (isset($data['roles']) && is_array($data['roles']) && ! empty($data['roles'])) {
             $roleName = $data['roles'][0];
             $role = Role::where('name', $roleName)->first();
         }
@@ -49,18 +48,21 @@ trait UserActions
 
         return $data;
     }
+
     public static function mutateEditFormData(array $data, User $user): array
     {
         $data['gender'] = Gender::from($data['gender']);
         $role = $user->roles->first()->name ?? null;
         $data['avatar'] = self::setAvatar($data['gender'], $role);
+
         return $data;
     }
 
     public static function uniqueUsername(string $username): bool
     {
         $user = User::where('username', $username)->first(['id']);
-        return !isset($user);
+
+        return ! isset($user);
     }
 
     public static function setUsername(string $name): string
@@ -72,7 +74,7 @@ trait UserActions
         }
 
         for ($i = 1; $i <= 1000000; $i++) {
-            $try = $username . '-' . $i;
+            $try = $username.'-'.$i;
 
             if (self::uniqueUsername($try)) {
                 $username = $try;
@@ -87,14 +89,14 @@ trait UserActions
     {
         $avatar = 'user.png';
 
-        if ($roleName === UserRole::User->value || !$roleName) {
+        if ($roleName === UserRole::User->value || ! $roleName) {
             $avatar = match ($gender->value) {
                 Gender::Male->value => 'maleUser.png',
                 Gender::Female->value => 'femaleUser.png',
                 default => 'user.png',
             };
         } else {
-            $roleAvatar = Str::slug($roleName) . '.png';
+            $roleAvatar = Str::slug($roleName).'.png';
             if (file_exists(public_path("app/avatar/$roleAvatar"))) {
                 $avatar = $roleAvatar;
             }
@@ -108,7 +110,7 @@ trait UserActions
 
     public static function setPassword(?string $password = null): ?string
     {
-        return $password ? bcrypt(value : $password): null;
+        return $password ? bcrypt(value : $password) : null;
     }
 
     public static function getRolesForForm()
@@ -116,7 +118,7 @@ trait UserActions
         return RoleModel::whereNotIn('name', [])
             ->orderBy('id', 'asc')
             ->get()
-            ->mapWithKeys(fn(RoleModel $role) => [$role->name => UserRole::from($role->name)->getLabel()]);
+            ->mapWithKeys(fn (RoleModel $role) => [$role->name => UserRole::from($role->name)->getLabel()]);
     }
 
     public static function getEditUserForm(): array
@@ -130,7 +132,7 @@ trait UserActions
                         ->placeholder(__('app.input.name'))
                         ->autofocus()
                         ->required()
-                        ->suffix(fn(User $record) => $record->username ? str(view('components.filament.badge', [
+                        ->suffix(fn (User $record) => $record->username ? str(view('components.filament.badge', [
                             'label' => Str::limit($record->username, 10),
                             'color' => 'gray',
                         ])->render())->toHtmlString() : null)
@@ -146,11 +148,11 @@ trait UserActions
                         ->minLength(8)
                         ->unique(ignoreRecord: true)
                         ->position('prefix')
-                        ->select(fn() => Select::make('country_id')
-                                ->placeholder('Code')
-                                ->position('prefix')
-                                ->required()
-                                ->options(Country::getCountriesDialCodes())),
+                        ->select(fn () => Select::make('country_id')
+                            ->placeholder('Code')
+                            ->position('prefix')
+                            ->required()
+                            ->options(Country::getCountriesDialCodes())),
 
                     TextInput::make('email')
                         ->label(__('app.input.email'))
@@ -158,7 +160,7 @@ trait UserActions
                         ->email()
                         ->rules(['required', 'email:rfc,dns'])
                         ->unique(ignoreRecord: true)
-                        ->dehydrateStateUsing(fn($state) => strtolower($state))
+                        ->dehydrateStateUsing(fn ($state) => strtolower($state))
                         ->required(),
 
                     TextInput::make('password')
@@ -166,7 +168,7 @@ trait UserActions
                         ->placeholder(__('app.input.password'))
                         ->password()
                         ->revealable()
-                        ->disabled(fn() => request()->segment(1) === 'admin' ? false : !auth()->user()->isSuper())
+                        ->disabled(fn () => request()->segment(1) === 'admin' ? false : ! auth()->user()->isSuper())
                         ->dehydrateStateUsing(function ($state, $record) {
                             return $state !== null ? bcrypt($state) : ($record ? $record->password : null);
                         })

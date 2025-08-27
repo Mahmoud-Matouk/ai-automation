@@ -2,10 +2,7 @@
 
 namespace App\Models;
 
-use Filament\Panel;
 use App\Enums\Gender;
-use App\Enums\UserRole;
-use App\Models\Country;
 use App\Traits\UserAccess;
 use App\Traits\UserActions;
 use Illuminate\Support\Str;
@@ -28,19 +25,19 @@ use TomatoPHP\FilamentLanguageSwitcher\Traits\InteractsWithLanguages;
 
 class User extends Authenticatable implements FilamentUser, HasAvatar
 {
-    use HasUlids,
+    use AuthenticationLoggable,
+        GlobalActions,
         HasFactory,
-        Notifiable,
-        SoftDeletes,
-        InteractsWithLanguages,
         HasRoles,
         HasSuperAdmin,
-        UserActions,
-        GlobalActions,
+        HasUlids,
+        InteractsWithLanguages,
+        Notifiable,
+        SoftDeletes,
         UserAccess,
-        AuthenticationLoggable;
+        UserActions;
 
-    protected $hidden = ['password', 'remember_token',];
+    protected $hidden = ['password', 'remember_token'];
 
     protected function casts(): array
     {
@@ -62,7 +59,7 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
     {
         return Str::of($this->name)
             ->explode(' ')
-            ->map(fn(string $name) => Str::of($name)->substr(0, 1))
+            ->map(fn (string $name) => Str::of($name)->substr(0, 1))
             ->implode('');
     }
 

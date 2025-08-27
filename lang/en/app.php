@@ -81,7 +81,7 @@ return [
         'hide_now' => 'Hide Now',
         'register' => 'Register',
         'activate' => 'Activate',
-        'deactivate' => 'Deactivate'
+        'deactivate' => 'Deactivate',
     ],
     'status' => [
         'status' => 'Status',

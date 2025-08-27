@@ -1,8 +1,8 @@
 <?php
 
 use App\Models\User;
-use Illuminate\Support\Facades\Hash;
 use Livewire\Volt\Volt;
+use Illuminate\Support\Facades\Hash;
 
 // test('password can be updated', function () {
 //     $user = User::factory()->create([

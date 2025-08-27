@@ -6,7 +6,7 @@ use Filament\Support\Contracts\HasIcon;
 use Filament\Support\Contracts\HasColor;
 use Filament\Support\Contracts\HasLabel;
 
-enum Gender: string implements HasIcon, HasLabel, HasColor
+enum Gender: string implements HasColor, HasIcon, HasLabel
 {
     case Male = 'Male';
     case Female = 'Female';

@@ -49,7 +49,7 @@ class ListPosts extends ListRecords
     {
         return $table
             ->modifyQueryUsing(
-                fn(Builder $query) => $query->withTrashed()->latest()
+                fn (Builder $query) => $query->withTrashed()->latest()
             )
             ->columns([
                 ImageColumn::make('image')
@@ -58,33 +58,33 @@ class ListPosts extends ListRecords
 
                 TextColumn::make('title')
                     ->label(__('app.input.title'))
-                    ->description(fn(Post $record) => str($record->summary)->limit(50))
+                    ->description(fn (Post $record) => str($record->summary)->limit(50))
                     ->limit(50)
                     ->searchable(),
 
                 TextColumn::make('status')
                     ->label(__('app.input.status'))
-                    ->badge(fn(Post $record) => $record->status->getLabel())
-                    ->icon(fn(Post $record) => $record->status->getIcon())
-                    ->color(fn(Post $record) => $record->status->getColor()),
+                    ->badge(fn (Post $record) => $record->status->getLabel())
+                    ->icon(fn (Post $record) => $record->status->getIcon())
+                    ->color(fn (Post $record) => $record->status->getColor()),
 
                 TextColumn::make('published_at')
                     ->label(__('app.input.published_at'))
-                    ->getStateUsing(fn(Post $record) => $record->published_at?->ago() ?? __('app.status.not_published'))
-                    ->description(fn(Post $record) => $record->published_at?->format('Y-m-d H:i') ?? ''),
+                    ->getStateUsing(fn (Post $record) => $record->published_at?->ago() ?? __('app.status.not_published'))
+                    ->description(fn (Post $record) => $record->published_at?->format('Y-m-d H:i') ?? ''),
 
                 ImageColumn::make('author.avatar')
                     ->label(__('app.input.avatar'))
                     ->circular()
-                    ->getStateUsing(fn($record) => asset($record->author?->avatar) ?? url(config('app.fallback.anonymous'))),
+                    ->getStateUsing(fn ($record) => asset($record->author?->avatar) ?? url(config('app.fallback.anonymous'))),
 
                 TextColumn::make('author.name')
                     ->label(__('app.input.author'))
-                    ->getStateUsing(fn(Post $record) => $record->author?->name ?? __('app.status.no_author'))
-                    ->description(fn(Post $record) => $record->author?->email ?? '' )
+                    ->getStateUsing(fn (Post $record) => $record->author?->name ?? __('app.status.no_author'))
+                    ->description(fn (Post $record) => $record->author?->email ?? '')
                     ->searchable(),
             ])
-            ->filtersTriggerAction(fn($action) => $action->button()->label('Filter'))
+            ->filtersTriggerAction(fn ($action) => $action->button()->label('Filter'))
             ->filters([
                 DateRangeFilter::make('created_at')
                     ->label(__('app.action.date_range'))
@@ -106,8 +106,8 @@ class ListPosts extends ListRecords
                     ->requiresConfirmation()
                     ->icon('iconsax-bro-wifi')
                     ->tooltip(__('app.action.publish_now'))
-                    ->visible(fn(Post $record) => $record->status !== PostStatus::Published)
-                    ->action(fn(Post $record) => $record->publishNow()),
+                    ->visible(fn (Post $record) => $record->status !== PostStatus::Published)
+                    ->action(fn (Post $record) => $record->publishNow()),
 
                 Action::make('hide')
                     ->iconButton()
@@ -115,8 +115,8 @@ class ListPosts extends ListRecords
                     ->requiresConfirmation()
                     ->icon('iconsax-bro-eye-slash')
                     ->tooltip(__('app.action.hide_now'))
-                    ->visible(fn(Post $record) => $record->status === PostStatus::Published)
-                    ->action(fn(Post $record) => $record->hideNow()),
+                    ->visible(fn (Post $record) => $record->status === PostStatus::Published)
+                    ->action(fn (Post $record) => $record->hideNow()),
 
                 DeleteAction::make()
                     ->iconButton()

@@ -86,11 +86,11 @@ return [
 
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
 
-    'currency' =>  'EGP',
+    'currency' => 'EGP',
 
-    'mobile_code' =>  '+20',
+    'mobile_code' => '+20',
 
-    'countries' => ['KW','EG','OM','AE','QA','BH','SA','YE'],
+    'countries' => ['KW', 'EG', 'OM', 'AE', 'QA', 'BH', 'SA', 'YE'],
 
     'countries_dial_codes' => [
         'KW' => '+965',
