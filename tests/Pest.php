@@ -13,7 +13,7 @@
 
 pest()->extend(Tests\TestCase::class)
     ->use(Illuminate\Foundation\Testing\RefreshDatabase::class)
-    ->in('Feature', 'Feature', 'Unit', 'Commands', 'Integration', 'Browser');
+    ->in('Feature', 'Browser', 'Unit');
 
 pest()->browser()->inChrome();
 
