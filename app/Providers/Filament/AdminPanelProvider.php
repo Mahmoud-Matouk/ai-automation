@@ -17,6 +17,7 @@ use Filament\FontProviders\GoogleFontProvider;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Filament\Http\Middleware\AuthenticateSession;
+use Agencetwogether\HooksHelper\HooksHelperPlugin;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -103,6 +104,8 @@ class AdminPanelProvider extends PanelProvider
                 FilamentDeveloperLoginsPlugin::make()
                     ->enabled(! app()->environment('production'))
                     ->users(fn () => User::pluck('email', 'name')->toArray()),
+
+                HooksHelperPlugin::make(),
             ]);
     }
 }

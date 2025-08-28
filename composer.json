@@ -7,6 +7,7 @@
     "license": "MIT",
     "require": {
         "php": "^8.2",
+        "agencetwogether/hookshelper": "^0.0.2",
         "althinect/filament-spatie-roles-permissions": "^2.3",
         "andreiio/blade-iconoir": "^4.7",
         "archilex/filament-toggle-icon-column": "^3.2",
