@@ -82,6 +82,7 @@ return [
         'register' => 'تسجيل',
         'activate' => 'تنشيط',
         'deactivate' => 'إلغاء التنشيط',
+        'impersonate' => 'انتحال',
     ],
     'status' => [
         'status' => 'الحاله',

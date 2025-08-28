@@ -87,6 +87,8 @@ class ListUsers extends ListRecords
                 $this->trashedFilter(),
             ])
             ->actions([
+                $this->tableImpersonateAction(),
+
                 $this->tableEditAction()
                     ->modalWidth('lg')
                     ->form(User::getEditUserForm())

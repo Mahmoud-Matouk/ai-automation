@@ -4,6 +4,7 @@ namespace App\Traits;
 
 use Closure;
 use Filament\Actions\Action;
+use Illuminate\Support\Facades\Route;
 use Filament\Tables\Actions\EditAction;
 use Filament\Tables\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
@@ -15,6 +16,7 @@ use Filament\Tables\Actions\DeleteBulkAction;
 use Filament\Tables\Actions\ForceDeleteAction;
 use Filament\Tables\Actions\RestoreBulkAction;
 use Filament\Actions\EditAction as HeaderEditAction;
+use STS\FilamentImpersonate\Tables\Actions\Impersonate;
 use Filament\Actions\CreateAction as HeaderCreateAction;
 use Filament\Actions\DeleteAction as HeaderDeleteAction;
 use Malzariey\FilamentDaterangepickerFilter\Filters\DateRangeFilter;
@@ -82,7 +84,7 @@ trait GlobalActions
             ->native(false);
     }
 
-    // !table columns
+    // ! table columns
     protected function tableDateColumn(string $column): TextColumn
     {
         return TextColumn::make($column)
@@ -130,6 +132,19 @@ trait GlobalActions
             ->icon('iconsax-bro-eye')
             ->color('primary')
             ->tooltip(__('app.action.view'));
+    }
+
+    protected function tableImpersonateAction(): Impersonate
+    {
+        $currentRoute = Route::currentRouteName();
+        $redirectRoute = str_starts_with($currentRoute, 'livewire.')
+            ? route('filament.admin.resources.users.index')
+            : route($currentRoute);
+
+        return Impersonate::make()
+            ->tooltip(__('app.action.impersonate'))
+            ->icon('iconsax-bro-profile-circle')
+            ->redirectTo($redirectRoute);
     }
 
     // ! table bulk actions

@@ -25,6 +25,7 @@ use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use pxlrbt\FilamentEnvironmentIndicator\EnvironmentIndicatorPlugin;
 use Tapp\FilamentAuthenticationLog\FilamentAuthenticationLogPlugin;
 use TomatoPHP\FilamentLanguageSwitcher\FilamentLanguageSwitcherPlugin;
+use DutchCodingCompany\FilamentDeveloperLogins\FilamentDeveloperLoginsPlugin;
 use Althinect\FilamentSpatieRolesPermissions\FilamentSpatieRolesPermissionsPlugin;
 
 class AdminPanelProvider extends PanelProvider
@@ -97,6 +98,15 @@ class AdminPanelProvider extends PanelProvider
                 EnvironmentIndicatorPlugin::make()
                     ->showBorder(false)
                     ->visible(fn () => auth()->user()?->isSuper()),
+
+                FilamentDeveloperLoginsPlugin::make()
+                    ->enabled(! app()->environment('production'))
+                    ->users([
+                        'Matouk' => 'matouk@admin.com',
+                        'Admin' => 'admin@admin.com',
+                        'Agent' => 'agent@agent.com',
+                        'User' => 'user@user.com',
+                    ]),
             ]);
     }
 }

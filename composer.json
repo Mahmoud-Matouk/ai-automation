@@ -11,6 +11,7 @@
         "andreiio/blade-iconoir": "^4.7",
         "archilex/filament-toggle-icon-column": "^3.2",
         "blade-ui-kit/blade-heroicons": "^2.6",
+        "dutchcodingcompany/filament-developer-logins": "^1.10",
         "eightynine/filament-advanced-widgets": "^3.0",
         "filament/filament": "^3.3",
         "flowframe/laravel-trend": "^0.4.0",
@@ -29,6 +30,7 @@
         "rappasoft/laravel-authentication-log": "^5.0",
         "saade/blade-iconsax": "^1.2",
         "spatie/laravel-sluggable": "^3.7",
+        "stechstudio/filament-impersonate": "^3.16",
         "tapp/filament-authentication-log": "^4.0",
         "tomatophp/filament-language-switcher": "^1.0",
         "webbingbrasil/filament-copyactions": "^3.0"

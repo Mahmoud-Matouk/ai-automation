@@ -82,6 +82,7 @@ return [
         'register' => 'Register',
         'activate' => 'Activate',
         'deactivate' => 'Deactivate',
+        'impersonate' => 'Impersonate',
     ],
     'status' => [
         'status' => 'Status',

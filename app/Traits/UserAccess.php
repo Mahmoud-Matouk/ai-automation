@@ -18,6 +18,11 @@ trait UserAccess
         ]);
     }
 
+    public function canImpersonate()
+    {
+        return $this->hasAdminRoles();
+    }
+
     public function isSuper(): bool
     {
         return $this->hasRole(UserRole::SuperAdmin->value);
