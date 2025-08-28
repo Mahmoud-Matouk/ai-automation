@@ -2,9 +2,9 @@
 
 namespace App\Filament\Resources\PostResource\Pages;
 
-use App\Models\Post;
 use Filament\Forms\Form;
 use App\Enums\PostStatus;
+use App\Traits\GlobalActions;
 use Filament\Forms\Components\Grid;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Section;
@@ -18,12 +18,14 @@ use Filament\Forms\Components\Actions\Action;
 
 class EditPost extends EditRecord
 {
+    use GlobalActions;
+
     protected static string $resource = PostResource::class;
 
     protected function getHeaderActions(): array
     {
         return [
-            Post::deleteAction(),
+            $this->deleteAction(),
         ];
     }
 
@@ -42,7 +44,7 @@ class EditPost extends EditRecord
                                     ->placeholder(__('app.input.title'))
                                     ->autofocus()
                                     ->required()
-                                    ->suffix(fn (Post $record) => $record->slug ? str(view('components.filament.badge', [
+                                    ->suffix(fn ($record) => $record->slug ? str(view('components.filament.badge', [
                                         'label' => $record->slug,
                                         'color' => 'gray',
                                     ])->render())->toHtmlString() : null)
@@ -63,7 +65,7 @@ class EditPost extends EditRecord
                         Section::make()
                             ->columnSpan(4)
                             ->heading(
-                                fn (Post $record) => str(view('components.filament.badge', [
+                                fn ($record) => str(view('components.filament.badge', [
                                     'label' => $record->status->getLabel(),
                                     'color' => $record->status->getColor(),
                                     'icon' => $record->status->getIcon(),
@@ -74,15 +76,15 @@ class EditPost extends EditRecord
                                     ->color('success')
                                     ->label(__('app.action.publish_now'))
                                     ->requiresConfirmation()
-                                    ->visible(fn (Post $record) => $record->status !== PostStatus::Published)
-                                    ->action(fn (Post $record) => $record->publishNow()),
+                                    ->visible(fn ($record) => $record->status !== PostStatus::Published)
+                                    ->action(fn ($record) => $record->publishNow()),
 
                                 Action::make('hide')
                                     ->color('danger')
                                     ->label(__('app.action.hide_now'))
                                     ->requiresConfirmation()
-                                    ->visible(fn (Post $record) => $record->status === PostStatus::Published)
-                                    ->action(fn (Post $record) => $record->hideNow()),
+                                    ->visible(fn ($record) => $record->status === PostStatus::Published)
+                                    ->action(fn ($record) => $record->hideNow()),
                             ])
                             ->schema([
                                 FileUpload::make('image')

@@ -2,7 +2,6 @@
 
 namespace App\Filament\Resources\PostResource\Pages;
 
-use App\Models\Post;
 use App\Enums\PostStatus;
 use Filament\Tables\Table;
 use App\Traits\GlobalActions;
@@ -58,20 +57,20 @@ class ListPosts extends ListRecords
 
                 TextColumn::make('title')
                     ->label(__('app.input.title'))
-                    ->description(fn (Post $record) => str($record->summary)->limit(50))
+                    ->description(fn ($record) => str($record->summary)->limit(50))
                     ->limit(50)
                     ->searchable(),
 
                 TextColumn::make('status')
                     ->label(__('app.input.status'))
-                    ->badge(fn (Post $record) => $record->status->getLabel())
-                    ->icon(fn (Post $record) => $record->status->getIcon())
-                    ->color(fn (Post $record) => $record->status->getColor()),
+                    ->badge(fn ($record) => $record->status->getLabel())
+                    ->icon(fn ($record) => $record->status->getIcon())
+                    ->color(fn ($record) => $record->status->getColor()),
 
                 TextColumn::make('published_at')
                     ->label(__('app.input.published_at'))
-                    ->getStateUsing(fn (Post $record) => $record->published_at?->ago() ?? __('app.status.not_published'))
-                    ->description(fn (Post $record) => $record->published_at?->format('Y-m-d H:i') ?? ''),
+                    ->getStateUsing(fn ($record) => $record->published_at?->ago() ?? __('app.status.not_published'))
+                    ->description(fn ($record) => $record->published_at?->format('Y-m-d H:i') ?? ''),
 
                 ImageColumn::make('author.avatar')
                     ->label(__('app.input.avatar'))
@@ -80,8 +79,8 @@ class ListPosts extends ListRecords
 
                 TextColumn::make('author.name')
                     ->label(__('app.input.author'))
-                    ->getStateUsing(fn (Post $record) => $record->author?->name ?? __('app.status.no_author'))
-                    ->description(fn (Post $record) => $record->author?->email ?? '')
+                    ->getStateUsing(fn ($record) => $record->author?->name ?? __('app.status.no_author'))
+                    ->description(fn ($record) => $record->author?->email ?? '')
                     ->searchable(),
             ])
             ->filtersTriggerAction(fn ($action) => $action->button()->label('Filter'))
@@ -106,8 +105,8 @@ class ListPosts extends ListRecords
                     ->requiresConfirmation()
                     ->icon('iconsax-bro-wifi')
                     ->tooltip(__('app.action.publish_now'))
-                    ->visible(fn (Post $record) => $record->status !== PostStatus::Published)
-                    ->action(fn (Post $record) => $record->publishNow()),
+                    ->visible(fn ($record) => $record->status !== PostStatus::Published)
+                    ->action(fn ($record) => $record->publishNow()),
 
                 Action::make('hide')
                     ->iconButton()
@@ -115,8 +114,8 @@ class ListPosts extends ListRecords
                     ->requiresConfirmation()
                     ->icon('iconsax-bro-eye-slash')
                     ->tooltip(__('app.action.hide_now'))
-                    ->visible(fn (Post $record) => $record->status === PostStatus::Published)
-                    ->action(fn (Post $record) => $record->hideNow()),
+                    ->visible(fn ($record) => $record->status === PostStatus::Published)
+                    ->action(fn ($record) => $record->hideNow()),
 
                 DeleteAction::make()
                     ->iconButton()

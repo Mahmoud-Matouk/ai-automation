@@ -4,6 +4,7 @@ namespace App\Providers\Filament;
 
 use Filament\Pages;
 use Filament\Panel;
+use App\Models\User;
 use Filament\Widgets;
 use Filament\PanelProvider;
 use App\Filament\Pages\Auth\Login;
@@ -101,12 +102,7 @@ class AdminPanelProvider extends PanelProvider
 
                 FilamentDeveloperLoginsPlugin::make()
                     ->enabled(! app()->environment('production'))
-                    ->users([
-                        'Matouk' => 'matouk@admin.com',
-                        'Admin' => 'admin@admin.com',
-                        'Agent' => 'agent@agent.com',
-                        'User' => 'user@user.com',
-                    ]),
+                    ->users(fn () => User::pluck('email', 'name')->toArray()),
             ]);
     }
 }
