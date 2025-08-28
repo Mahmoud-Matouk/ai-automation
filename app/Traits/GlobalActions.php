@@ -144,6 +144,7 @@ trait GlobalActions
         return Impersonate::make()
             ->tooltip(__('app.action.impersonate'))
             ->icon('iconsax-bro-profile-circle')
+            ->hidden(fn ($record) => $record->isFirstUser() || $record->isFirstUser() || ($record->isSuper() && ! auth()->user()->isSuper()))
             ->redirectTo($redirectRoute);
     }
 

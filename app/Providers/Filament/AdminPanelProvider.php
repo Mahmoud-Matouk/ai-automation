@@ -96,6 +96,7 @@ class AdminPanelProvider extends PanelProvider
                 FilamentLanguageSwitcherPlugin::make(),
                 FilamentSpatieRolesPermissionsPlugin::make(),
                 FilamentAuthenticationLogPlugin::make(),
+                HooksHelperPlugin::make(),
 
                 EnvironmentIndicatorPlugin::make()
                     ->showBorder(false)
@@ -104,8 +105,6 @@ class AdminPanelProvider extends PanelProvider
                 FilamentDeveloperLoginsPlugin::make()
                     ->enabled(! app()->environment('production'))
                     ->users(fn () => User::pluck('email', 'name')->toArray()),
-
-                HooksHelperPlugin::make(),
             ]);
     }
 }

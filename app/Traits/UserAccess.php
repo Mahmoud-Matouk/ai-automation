@@ -53,6 +53,11 @@ trait UserAccess
         return $this->id === User::first()->id;
     }
 
+    public function isCurrentUser(): bool
+    {
+        return $this->id === auth()->user()->id;
+    }
+
     public function hasAdminRoles(): bool
     {
         return $this->hasAnyRole(
