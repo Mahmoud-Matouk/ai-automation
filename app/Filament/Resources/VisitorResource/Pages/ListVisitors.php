@@ -67,20 +67,6 @@ class ListVisitors extends ListRecords
                 TextColumn::make('created_at')
                     ->since()
                     ->label(__('app.input.created_at')),
-            ])
-            ->filters([
-                SelectFilter::make('has_user')
-                    ->label(__('app.event.filters.has_user'))
-                    ->options([
-                        1 => __('app.yes'),
-                        0 => __('app.no'),
-                    ])
-                    ->query(function (Builder $query, array $data): Builder {
-                        return $query->when(
-                            $data['value'],
-                            fn(Builder $query, $value): Builder => $query->where('user_id', $value ? '!=' : '=', null)
-                        );
-                    }),
             ]);
     }
 }
