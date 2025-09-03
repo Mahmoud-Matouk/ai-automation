@@ -36,7 +36,7 @@ return [
     |
     */
 
-    'service' => null,
+    'service' => 'ipapi',
 
     /*
     |--------------------------------------------------------------------------
@@ -48,6 +48,11 @@ return [
     */
 
     'services' => [
+
+        'ipapi' => [
+            'class' => \Torann\GeoIP\Services\IPApi::class,
+            'key' => env('IPAPI_API_KEY'),
+        ],
 
         'maxmind_database' => [
             'class' => \Torann\GeoIP\Services\MaxMindDatabase::class,
@@ -114,7 +119,7 @@ return [
     |
     */
 
-    'cache_tags' => ['torann-geoip-location'],
+    'cache_tags' => [],
 
     /*
     |--------------------------------------------------------------------------

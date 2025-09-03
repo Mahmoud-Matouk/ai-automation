@@ -10,8 +10,6 @@ Route::middleware([SetTracking::class])
         Route::controller(HomeController::class)->group(function () {
             Route::get('/', 'index')->name('home');
             Route::get('/p/{promo}', 'index')->name('promo');
-
-            Route::get('/success', 'success')->name('success');
         });
     });
 

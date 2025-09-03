@@ -8,7 +8,6 @@ use App\Enums\EventType;
 use Illuminate\Support\Str;
 use Jenssegers\Agent\Agent;
 use Illuminate\Http\Request;
-use App\Jobs\CreateVisitorEvent;
 
 class TrackEventService
 {
@@ -122,7 +121,7 @@ class TrackEventService
                 ...$utmValues,
             ]);
 
-            CreateVisitorEvent::dispatch($visitor, [
+            $this->createEvent($visitor, [
                 'user_id' => auth()->id(),
                 'type' => EventType::New,
                 'name' => auth()->user()?->name,
@@ -163,10 +162,39 @@ class TrackEventService
 
         $this->data['created_at'] = now();
 
-        CreateVisitorEvent::dispatch($visitor, $this->data);
+        $this->createEvent($visitor, $this->data);
 
+        $this->data['event'] = $this->data['type'];
         $this->data['event'] = $this->data['type'];
 
         return $this->data;
+    }
+
+    private function createEvent(Visitor $visitor, array $data): void
+    {
+        $geoData = [];
+
+        if (isset($data['ip'])) {
+            $geoip = geoip($data['ip']);
+
+            if (! $geoip['default'] && isset($geoip['city'])) {
+                $geoData = [
+                    'city' => $geoip['city'] ?? null,
+                    'region' => $geoip['state_name'] ?? null,
+                    'country_code' => $geoip['country_code'] ?? null,
+                    'country' => $geoip['country'] ?? null,
+                    'timezone' => $geoip['timezone'] ?? null,
+                    'currency' => $geoip['currency'] ?? null,
+                    'lat' => $geoip['lat'] ?? null,
+                    'lon' => $geoip['lon'] ?? null,
+                ];
+            }
+        }
+
+        $visitor->events()->create(array_merge($data, $geoData));
+
+        if (isset($geoData['city']) && $geoData['city'] !== $visitor->city) {
+            $visitor->update($geoData);
+        }
     }
 }
