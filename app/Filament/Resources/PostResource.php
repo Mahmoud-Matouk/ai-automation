@@ -38,12 +38,12 @@ class PostResource extends Resource
 
     public static function getModelLabel(): string
     {
-        return __('dashboardTitle.post.title');
+        return __('app.dashboard.title.post');
     }
 
     public static function getPluralModelLabel(): string
     {
-        return __('dashboardTitle.post.title');
+        return __('app.dashboard.title.post');
     }
 
     public static function getWidgets(): array

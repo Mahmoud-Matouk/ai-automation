@@ -89,6 +89,54 @@ class ViewLead extends ViewRecord
                                 ]),
                         ]),
                 ]),
+
+                Section::make()
+                    ->columns([
+                        'xs' => 1,
+                        'sm' => 2,
+                        'xl' => 4,
+                    ])
+                    ->schema([
+                        TextEntry::make('event.promo')
+                            ->label('Promo')
+                            ->color('primary')
+                            ->icon('iconsax-bro-link')
+                            ->size(TextEntry\TextEntrySize::Large)
+                            ->state(fn (Lead $record) => $record->event?->promo ?? '--')
+                            ->extraAttributes([
+                                'class' => 'font-bold',
+                            ]),
+
+                        TextEntry::make('event.utm_source')
+                            ->label('Source')
+                            ->color('primary')
+                            ->icon('iconsax-bro-link')
+                            ->size(TextEntry\TextEntrySize::Large)
+                            ->state(fn (Lead $record) => $record->event?->utm_source ?? '--')
+                            ->extraAttributes([
+                                'class' => 'font-bold',
+                            ]),
+
+                        TextEntry::make('event.utm_medium')
+                            ->label('Medium')
+                            ->color('primary')
+                            ->icon('iconsax-bro-link')
+                            ->size(TextEntry\TextEntrySize::Large)
+                            ->state(fn (Lead $record) => $record->event?->utm_medium ?? '--')
+                            ->extraAttributes([
+                                'class' => 'font-bold',
+                            ]),
+
+                        TextEntry::make('event.utm_campaign')
+                            ->label('Campaign')
+                            ->color('primary')
+                            ->icon('iconsax-bro-link')
+                            ->size(TextEntry\TextEntrySize::Large)
+                            ->state(fn (Lead $record) => $record->event?->utm_campaign ?? '--')
+                            ->extraAttributes([
+                                'class' => 'font-bold',
+                            ]),
+                    ]),
             ]);
     }
 

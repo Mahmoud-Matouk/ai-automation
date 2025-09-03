@@ -6,18 +6,11 @@ use App\Models\Lead;
 use App\Enums\LeadStatus;
 use Filament\Tables\Table;
 use App\Traits\GlobalActions;
-use Filament\Tables\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
 use App\Filament\Resources\LeadResource;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Resources\Pages\ListRecords;
-use Filament\Tables\Actions\DeleteAction;
 use Filament\Tables\Filters\SelectFilter;
-use Filament\Tables\Actions\RestoreAction;
-use Filament\Tables\Filters\TrashedFilter;
-use Filament\Tables\Actions\BulkActionGroup;
-use Filament\Tables\Actions\DeleteBulkAction;
-use Filament\Tables\Actions\RestoreBulkAction;
 
 class ListLeads extends ListRecords
 {
@@ -35,7 +28,7 @@ class ListLeads extends ListRecords
     public function table(Table $table): Table
     {
         return $table
-            ->recordUrl(fn (Lead $record) => route(
+            ->recordUrl(fn(Lead $record) => route(
                 'filament.admin.resources.leads.view',
                 ['record' => $record]
             ))
@@ -46,14 +39,16 @@ class ListLeads extends ListRecords
                         'name',
                         'mobile',
                         'email',
-                    ]),
+                    ])
+                    ->toggleable(),
 
                 TextColumn::make('email')
                     ->label(__('app.input.email'))
-                    ->description(fn ($record) => '+'.$record->country->dial_code.' '.$record->mobile)
+                    ->description(fn($record) => '+' . $record->country->dial_code . ' ' . $record->mobile)
                     ->searchable([
                         'email',
-                    ]),
+                    ])
+                    ->toggleable(),
 
                 // TextColumn::make('service.name')
                 //     ->label(__('app.input.service'))
@@ -71,54 +66,56 @@ class ListLeads extends ListRecords
 
                 TextColumn::make('status')
                     ->label(__('app.input.status'))
-                    ->badge(fn (Lead $record) => $record->status->getLabel())
-                    ->icon(fn (Lead $record) => $record->status->getIcon())
-                    ->color(fn (Lead $record) => $record->status->getColor()),
+                    ->badge(fn(Lead $record) => $record->status->getLabel())
+                    ->icon(fn(Lead $record) => $record->status->getIcon())
+                    ->color(fn(Lead $record) => $record->status->getColor())
+                    ->toggleable(),
 
                 TextColumn::make('created_at')
                     ->label(__('app.input.time'))
-                    ->since(),
+                    ->since()
+                    ->toggleable(),
 
                 ImageColumn::make('agent.avatar')
-                    ->label('')
+                    ->label(__('app.input.avatar'))
                     ->circular()
                     ->size(36)
                     ->grow(false)
-                    ->getStateUsing(fn ($record) => asset($record->actions?->last()->agent->avatar) ?? url(config('app.fallback.anonymous'))),
+                    ->getStateUsing(fn($record) => asset($record->actions?->last()->agent->avatar) ?? asset(config('app.default.user')))
+                    ->toggleable(),
 
                 TextColumn::make('agent.name')
                     ->label(__('app.input.agent_name'))
-                    ->state(fn (Lead $record) => $record->actions?->last()->agent->name ?? '--')
-                    ->description(fn (Lead $record) => $record?->actions->last()->agent->email)
+                    ->state(fn(Lead $record) => $record->actions?->last()->agent->name ?? '--')
+                    ->description(fn(Lead $record) => $record?->actions->last()->agent->email)
                     ->searchable([
                         'agent.name',
                         'agent.mobile',
                         'agent.email',
-                    ]),
+                    ])
+                    ->toggleable(),
             ])
+            ->filtersTriggerAction($this->filtersTriggerAction())
             ->filters([
                 SelectFilter::make('status')
                     ->label(__('app.input.status'))
                     ->placeholder(__('app.input.status'))
                     ->options(LeadStatus::toSelectArray()),
 
-                TrashedFilter::make()->native(false),
+                $this->trashedFilter(),
             ])->actions([
-                EditAction::make()
-                    ->iconButton()
-                    ->icon('iconoir-page-edit')
-                    ->tooltip(__('app.action.edit')),
-                DeleteAction::make()
-                    ->iconButton()
-                    ->icon('iconsax-bro-trash')
-                    ->tooltip(__('app.action.delete')),
-                RestoreAction::make(),
-            ])
+                    $this->tableDeleteAction()
+                        ->hidden(fn($record) => $record->trashed()),
+
+                    $this->tableRestoreAction()
+                        ->visible(fn($record) => $record->trashed()),
+
+                    $this->tableForceDeleteAction()
+                        ->visible(fn($record) => $record->trashed()),
+                ])
             ->bulkActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                    RestoreBulkAction::make(),
-                ]),
+                $this->tableRestoreBulkAction(),
+                $this->tableDeleteBulkAction(),
             ]);
     }
 }

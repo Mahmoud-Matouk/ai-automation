@@ -14,7 +14,6 @@ use Filament\Forms\Components\TextInput;
 use Filament\Resources\Pages\EditRecord;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\RichEditor;
-use Filament\Forms\Components\Actions\Action;
 
 class EditPost extends EditRecord
 {
@@ -72,17 +71,11 @@ class EditPost extends EditRecord
                                 ])->render())->toHtmlString()
                             )
                             ->headerActions([
-                                Action::make('publish')
-                                    ->color('success')
-                                    ->label(__('app.action.publish_now'))
-                                    ->requiresConfirmation()
+                                $this->formPublishAction()
                                     ->visible(fn ($record) => $record->status !== PostStatus::Published)
                                     ->action(fn ($record) => $record->publishNow()),
 
-                                Action::make('hide')
-                                    ->color('danger')
-                                    ->label(__('app.action.hide_now'))
-                                    ->requiresConfirmation()
+                                $this->formHideAction()
                                     ->visible(fn ($record) => $record->status === PostStatus::Published)
                                     ->action(fn ($record) => $record->hideNow()),
                             ])

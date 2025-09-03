@@ -35,12 +35,12 @@ class LeadResource extends Resource
 
     public static function getModelLabel(): string
     {
-        return __('dashboardTitle.lead.title');
+        return __('app.dashboard.title.lead');
     }
 
     public static function getPluralModelLabel(): string
     {
-        return __('dashboardTitle.lead.title');
+        return __('app.dashboard.title.lead');
     }
 
     public static function getRelations(): array

@@ -15,10 +15,12 @@ use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Actions\DeleteBulkAction;
 use Filament\Tables\Actions\ForceDeleteAction;
 use Filament\Tables\Actions\RestoreBulkAction;
+use Filament\Tables\Actions\Action as TableAction;
 use Filament\Actions\EditAction as HeaderEditAction;
 use STS\FilamentImpersonate\Tables\Actions\Impersonate;
 use Filament\Actions\CreateAction as HeaderCreateAction;
 use Filament\Actions\DeleteAction as HeaderDeleteAction;
+use Filament\Forms\Components\Actions\Action as FormAction;
 use Malzariey\FilamentDaterangepickerFilter\Filters\DateRangeFilter;
 
 trait GlobalActions
@@ -49,7 +51,7 @@ trait GlobalActions
     {
         return HeaderEditAction::make('edit')
             ->label(__('app.action.edit'))
-            ->icon('iconoir-page-edit')
+            ->icon('iconsax-bro-edit')
             ->outlined();
     }
 
@@ -96,6 +98,28 @@ trait GlobalActions
             ->toggleable();
     }
 
+    // ! form actions
+
+    protected function formPublishAction()
+    {
+        return FormAction::make('publish')
+            ->label(__('app.action.publish_now'))
+            ->icon('iconsax-bro-wifi')
+            ->color('success')
+            ->outlined()
+            ->requiresConfirmation();
+    }
+
+    protected function formHideAction()
+    {
+        return FormAction::make('hide')
+            ->label(__('app.action.hide_now'))
+            ->icon('iconsax-bro-eye-slash')
+            ->color('danger')
+            ->outlined()
+            ->requiresConfirmation();
+    }
+
     // ! table actions
     protected function tableDeleteAction(): DeleteAction
     {
@@ -121,7 +145,7 @@ trait GlobalActions
     {
         return EditAction::make()
             ->iconButton()
-            ->icon('iconoir-page-edit')
+            ->icon('iconsax-bro-edit')
             ->tooltip(__('app.action.edit'));
     }
 
@@ -144,8 +168,41 @@ trait GlobalActions
         return Impersonate::make()
             ->tooltip(__('app.action.impersonate'))
             ->icon('iconsax-bro-profile-circle')
-            ->hidden(fn ($record) => $record->isFirstUser() || $record->isFirstUser() || ($record->isSuper() && ! auth()->user()->isSuper()))
+            ->hidden(fn ($record) => $record->isFirstUser() || ($record->isSuper() && ! auth()->user()->isSuper()))
             ->redirectTo($redirectRoute);
+    }
+
+    protected function tableCopyAction()
+    {
+        return TableAction::make('copy')
+            ->iconButton()
+            ->icon('iconsax-bro-copy')
+            ->tooltip(fn ($record) => $record->getLink())
+            ->action(function ($livewire, $record) {
+                $livewire->js(
+                    'window.navigator.clipboard.writeText("'.$record->getLink().'");'
+                );
+            });
+    }
+
+    protected function tablePublishAction()
+    {
+        return TableAction::make('publish')
+            ->tooltip(__('app.action.publish_now'))
+            ->iconButton()
+            ->color('success')
+            ->requiresConfirmation()
+            ->icon('iconsax-bro-wifi');
+    }
+
+    protected function tableHideAction()
+    {
+        return TableAction::make('hide')
+            ->tooltip(__('app.action.hide_now'))
+            ->iconButton()
+            ->color('danger')
+            ->requiresConfirmation()
+            ->icon('iconsax-bro-eye-slash');
     }
 
     // ! table bulk actions

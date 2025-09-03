@@ -37,7 +37,7 @@ class ViewUser extends ViewRecord
                         ImageEntry::make('avatar')
                             ->hiddenLabel()
                             ->circular()
-                            ->getStateUsing(fn ($record) => $record->avatar ? asset($record->avatar) : url(config('app.default.user')))
+                            ->getStateUsing(fn ($record) => $record?->getFilamentAvatarUrl() ?? asset(config('app.default.user')))
                             ->size(66),
 
                         TextEntry::make('name')

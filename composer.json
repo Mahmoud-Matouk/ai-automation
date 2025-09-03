@@ -19,7 +19,9 @@
         "flowframe/laravel-trend": "^0.4.0",
         "guava/filament-icon-select-column": "^1.1",
         "jaocero/radio-deck": "^1.2",
+        "jenssegers/agent": "^2.6",
         "laravel/framework": "^12.0",
+        "laravel/nightwatch": "^1.13",
         "laravel/tinker": "^2.10.1",
         "leandrocfe/filament-apex-charts": "^3.2",
         "livewire/flux": "^2.1.1",
@@ -35,9 +37,11 @@
         "stechstudio/filament-impersonate": "^3.16",
         "tapp/filament-authentication-log": "^4.0",
         "tomatophp/filament-language-switcher": "^1.0",
+        "torann/geoip": "^3.0",
         "webbingbrasil/filament-copyactions": "^3.0"
     },
     "require-dev": {
+        "barryvdh/laravel-ide-helper": "^3.6",
         "fakerphp/faker": "^1.23",
         "laradumps/laradumps": "^4.5",
         "laradumps/laradumps-core": "^3.2",

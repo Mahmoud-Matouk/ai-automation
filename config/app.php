@@ -104,7 +104,7 @@ return [
     ],
 
     'default' => [
-        'anonymous' => 'app/avatar/anonymous.png',
+        'user' => 'app/avatar/user.png',
         'image' => 'app/default/image.png',
         'favicon' => 'favicon.png',
         'logo' => 'logo.png',

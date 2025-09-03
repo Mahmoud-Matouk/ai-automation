@@ -34,12 +34,12 @@ class UserResource extends Resource
 
     public static function getModelLabel(): string
     {
-        return __('dashboardTitle.user.title');
+        return __('app.dashboard.title.user');
     }
 
     public static function getPluralModelLabel(): string
     {
-        return __('dashboardTitle.user.title');
+        return __('app.dashboard.title.user');
     }
 
     public static function getRelations(): array

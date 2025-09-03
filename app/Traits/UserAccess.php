@@ -95,4 +95,9 @@ trait UserAccess
     {
         return $this->isSuper() || $this->isAdmin();
     }
+
+    public function canAccessEvents(): bool
+    {
+        return $this->isSuper() || $this->isAdmin();
+    }
 }

@@ -1,11 +1,23 @@
 <?php
 
 use Livewire\Volt\Volt;
+use App\Http\Middleware\SetTracking;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\HomeController;
 
-Route::get('/', function () {
-    return view('welcome');
-})->name('home');
+Route::middleware([SetTracking::class])
+    ->group(function () {
+        Route::controller(HomeController::class)->group(function () {
+            Route::get('/', 'index')->name('home');
+            Route::get('/p/{promo}', 'index')->name('promo');
+
+            Route::get('/success', 'success')->name('success');
+        });
+    });
+
+// Route::get('/', function () {
+//     return view('welcome');
+// })->name('home');
 
 // Route::view('dashboard', 'dashboard')
 //     ->middleware(['auth', 'verified'])

@@ -45,6 +45,7 @@ class AppServiceProvider extends ServiceProvider
         Table::configureUsing(function (Table $table): void {
             $table
                 ->striped()
+                // ->deferLoading()
                 ->poll('20s')
                 ->persistFiltersInSession();
         });

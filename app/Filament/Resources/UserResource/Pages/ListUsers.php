@@ -41,26 +41,30 @@ class ListUsers extends ListRecords
                     ->circular()
                     ->size(36)
                     ->grow(false)
-                    ->getStateUsing(fn ($record) => $record->avatar ? asset($record->avatar) : url(config('app.default.user'))),
+                    ->getStateUsing(fn ($record) => $record?->getFilamentAvatarUrl() ?? asset(config('app.default.user')))
+                    ->toggleable(),
 
                 TextColumn::make('name')
                     ->label(__('app.input.name'))
                     ->limit(30)
-                    ->description(fn (User $record) => $record->username)
-                    ->searchable(['name', 'username']),
+                    ->description(fn ($record) => $record->username)
+                    ->searchable(['name', 'username'])
+                    ->toggleable(),
 
                 TextColumn::make('email')
                     ->label(__('app.input.email'))
                     ->limit(22)
-                    ->description(fn (User $record) => $record->locale_mobile)
-                    ->searchable(['email', 'locale_mobile', 'mobile']),
+                    ->description(fn ($record) => $record->locale_mobile)
+                    ->searchable(['email', 'locale_mobile', 'mobile'])
+                    ->toggleable(),
 
                 TextColumn::make('roles')
                     ->badge()
-                    ->state(fn (User $record) => $record->roles->map(fn (Role $role) => UserRole::from($role->name)?->getLabel())->toArray())
-                    ->color(fn (User $record) => $record->roles->map(fn (Role $role) => UserRole::from($role->name)?->getColor())->first())
+                    ->state(fn ($record) => $record->roles->map(fn (Role $role) => UserRole::from($role->name)?->getLabel())->toArray())
+                    ->color(fn ($record) => $record->roles->map(fn (Role $role) => UserRole::from($role->name)?->getColor())->first())
                     ->limitList(1)
-                    ->separator(),
+                    ->separator()
+                    ->toggleable(),
 
                 ToggleIconColumn::make('active')
                     ->label(__('app.input.active'))
@@ -71,7 +75,8 @@ class ListUsers extends ListRecords
                     ->hoverColor('success')
                     ->tooltip(fn ($record) => $record->active ? __('app.action.deactivate') : __('app.action.activate'))
                     ->disabled(fn ($record) => $record->isFirstUser() || ($record->isSuper() && ! auth()->user()->isSuper()))
-                    ->alignCenter(),
+                    ->alignCenter()
+                    ->toggleable(),
             ])
             ->filtersTriggerAction($this->filtersTriggerAction())
             ->filters([
@@ -92,23 +97,20 @@ class ListUsers extends ListRecords
                 $this->tableEditAction()
                     ->modalWidth('lg')
                     ->form(User::getEditUserForm())
-                    ->mutateFormDataUsing(fn (array $data, User $user) => User::mutateEditFormData($data, $user))
-                    ->hidden(fn (User $record) => ($record->isFirstUser() && ! auth()->user()->isFirstUser()) || ($record->isSuper() && ! auth()->user()->isSuper()) || $record->trashed()),
+                    ->mutateFormDataUsing(fn (array $data, $user) => User::mutateEditFormData($data, $user))
+                    ->hidden(fn ($record) => ($record->isFirstUser() && ! auth()->user()->isFirstUser()) || ($record->isSuper() && ! auth()->user()->isSuper()) || $record->trashed()),
 
-                $this->tableDeleteAction()
-                    ->hidden(fn (User $record) => $record->isFirstUser() || ($record->isSuper() && ! auth()->user()->isSuper()) || $record->trashed()),
+                $this->tableDeleteAction()->hidden(fn ($record) => $record->isFirstUser() || ($record->isSuper() && ! auth()->user()->isSuper()) || $record->trashed()),
 
-                $this->tableRestoreAction()
-                    ->visible(fn (User $record) => $record->trashed()),
+                $this->tableRestoreAction()->visible(fn ($record) => $record->trashed()),
 
-                $this->tableForceDeleteAction()
-                    ->visible(fn (User $record) => $record->trashed()),
+                $this->tableForceDeleteAction()->visible(fn ($record) => $record->trashed()),
             ])
             ->bulkActions([
                 $this->tableRestoreBulkAction(),
                 $this->tableDeleteBulkAction()
                     ->action(function (Collection $records) {
-                        $records->filter(fn (User $record) => ! $record->isSuper())->each->delete();
+                        $records->filter(fn ($record) => ! $record->isSuper())->each->delete();
                     }),
             ]);
     }
