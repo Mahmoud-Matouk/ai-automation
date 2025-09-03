@@ -33,7 +33,7 @@ class ListVisitors extends ListRecords
                     ->label(__('app.input.name'))
                     ->limit(30)
                     ->state(fn ($record) => $record->name ?? 'No name')
-                    ->description(fn ($record) => $record->mobile ?? 'No mobile')
+                    ->description(fn ($record) => $record->mobile ? '+'.$record->user?->country?->dial_code.' '.$record->mobile : 'No mobile')
                     ->searchable(),
 
                 TextColumn::make('promo')
