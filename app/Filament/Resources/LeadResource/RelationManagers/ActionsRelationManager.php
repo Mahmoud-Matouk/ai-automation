@@ -21,7 +21,7 @@ class ActionsRelationManager extends RelationManager
     {
         return $table
             ->heading(__('app.status.status'))
-            ->modifyQueryUsing(fn(Builder $query) => $query->latest())
+            ->modifyQueryUsing(fn (Builder $query) => $query->latest())
             ->columns([
                 ImageColumn::make('app.input.avatar')
                     ->label(__('app.input.avatar'))
@@ -29,19 +29,19 @@ class ActionsRelationManager extends RelationManager
                     ->size(36)
                     ->grow(false)
                     // ->getStateUsing(fn($record) => asset($record->agent?->avatar) ?? asset(config('app.default.user'))),
-                    ->getStateUsing(fn($record) => $record->agent?->getFilamentAvatarUrl() ?? asset(config('app.default.user'))),
+                    ->getStateUsing(fn ($record) => $record->agent?->getFilamentAvatarUrl() ?? asset(config('app.default.user'))),
 
                 TextColumn::make('agent')
                     ->label(__('app.input.agent'))
-                    ->state(fn($record) => $record->agent?->name ?? '--'),
+                    ->state(fn ($record) => $record->agent?->name ?? '--'),
 
                 TextColumn::make('to_status')
                     ->label(__('app.status.status'))
-                    ->badge(fn($record) => $record->to_status->getLabel()),
+                    ->badge(fn ($record) => $record->to_status->getLabel()),
 
                 TextColumn::make('comment')
                     ->label(__('app.action.comment_title'))
-                    ->state(fn($record) => $record->comment ?? '--'),
+                    ->state(fn ($record) => $record->comment ?? '--'),
 
                 TextColumn::make('created_at')
                     ->label(__('app.action.created_at'))
@@ -76,7 +76,7 @@ class ActionsRelationManager extends RelationManager
                     }),
 
                 Action::make('done')
-                    ->disabled(fn() => $this->ownerRecord->status === LeadStatus::Done)
+                    ->disabled(fn () => $this->ownerRecord->status === LeadStatus::Done)
                     ->label(__('app.action.done'))
                     ->outlined()
                     ->form([
@@ -103,7 +103,7 @@ class ActionsRelationManager extends RelationManager
                     }),
 
                 Action::make('close')
-                    ->disabled(fn() => $this->ownerRecord->status === LeadStatus::Closed)
+                    ->disabled(fn () => $this->ownerRecord->status === LeadStatus::Closed)
                     ->label(__('app.action.close'))
                     ->outlined()
                     ->form([

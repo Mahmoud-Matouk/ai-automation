@@ -66,10 +66,18 @@ class ListPromos extends ListRecords
                     ->since()
                     ->label(__('app.input.created_at')),
             ])
+            ->filtersTriggerAction($this->filtersTriggerAction())
+            ->filters([
+                $this->dateRangeFilter('created_at'),
+                $this->trashedFilter(),
+            ])
             ->actions([
                 $this->tableEditAction()
                     ->form(PromoForm::getForm()),
                 $this->tableCopyAction(),
+                $this->tableDeleteAction()->hidden(fn ($record) => $record->trashed()),
+                $this->tableRestoreAction()->visible(fn ($record) => $record->trashed()),
+                $this->tableForceDeleteAction()->visible(fn ($record) => $record->trashed()),
             ])
             ->bulkActions([
                 $this->tableRestoreBulkAction(),

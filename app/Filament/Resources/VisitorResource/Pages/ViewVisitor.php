@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\VisitorResource\Pages;
 
+use App\Models\Event;
+use App\Models\Visitor;
 use Filament\Infolists\Infolist;
 use Filament\Resources\Pages\ViewRecord;
 use Filament\Infolists\Components\Section;
@@ -10,8 +12,6 @@ use App\Filament\Resources\VisitorResource;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Infolists\Components\ImageEntry;
 use App\Filament\Resources\EventResource\RelationManagers\EventsRelationManager;
-use App\Models\Event;
-use App\Models\Visitor;
 
 class ViewVisitor extends ViewRecord
 {
@@ -41,15 +41,15 @@ class ViewVisitor extends ViewRecord
                             ->hiddenLabel()
                             ->circular()
                             ->size(66)
-                            ->getStateUsing(fn($record) => $record->user?->getFilamentAvatarUrl() ?? asset(config('app.default.user'))),
+                            ->getStateUsing(fn ($record) => $record->user?->getFilamentAvatarUrl() ?? asset(config('app.default.user'))),
 
                         TextEntry::make('name')
                             ->hiddenLabel()
                             ->color('primary')
                             ->icon('iconsax-bro-user')
                             ->size(TextEntry\TextEntrySize::Large)
-                            ->state(fn($record) => $record->name ?? 'No name')
-                            ->helperText(fn($record) => $record->email ?? 'No email')
+                            ->state(fn ($record) => $record->name ?? 'No name')
+                            ->helperText(fn ($record) => $record->email ?? 'No email')
                             ->extraAttributes([
                                 'class' => 'font-bold',
                             ]),
@@ -59,8 +59,8 @@ class ViewVisitor extends ViewRecord
                             ->color('primary')
                             ->icon('iconsax-bro-mobile')
                             ->size(TextEntry\TextEntrySize::Large)
-                            ->getStateUsing(fn($record) => $record->user?->mobile ? '+' . $record->user?->country->dial_code . ' ' . $record->mobile : '--')
-                            ->helperText(fn($record) => $record->user?->country->name)
+                            ->getStateUsing(fn ($record) => $record->user?->mobile ? '+'.$record->user?->country->dial_code.' '.$record->mobile : '--')
+                            ->helperText(fn ($record) => $record->user?->country->name)
                             ->copyable()
                             ->extraAttributes([
                                 'class' => 'font-bold',
@@ -70,7 +70,7 @@ class ViewVisitor extends ViewRecord
                             ->hiddenLabel()
                             ->color('primary')
                             ->size(TextEntry\TextEntrySize::Large)
-                            ->getStateUsing(fn($record) => $record->user?->gender)
+                            ->getStateUsing(fn ($record) => $record->user?->gender)
                             ->extraAttributes([
                                 'class' => 'font-bold',
                             ]),
@@ -90,7 +90,7 @@ class ViewVisitor extends ViewRecord
                             ->extraAttributes([
                                 'class' => 'font-bold',
                             ])
-                            ->getStateUsing(fn($record) => Visitor::where('user_id', $record->user_id)->count()),
+                            ->getStateUsing(fn ($record) => Visitor::where('user_id', $record->user_id)->count()),
 
                         TextEntry::make('events_count')
                             ->label(__('app.event.events'))
@@ -100,7 +100,7 @@ class ViewVisitor extends ViewRecord
                             ->extraAttributes([
                                 'class' => 'font-bold',
                             ])
-                            ->getStateUsing(fn($record) => Event::where('user_id', $record->user_id)->orWhereHas('visitor', function ($query) use ($record) {
+                            ->getStateUsing(fn ($record) => Event::where('user_id', $record->user_id)->orWhereHas('visitor', function ($query) use ($record) {
                                 $query->where('user_id', $record->user_id);
                             })->count()),
                     ]),

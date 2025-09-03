@@ -28,7 +28,7 @@ class ListLeads extends ListRecords
     public function table(Table $table): Table
     {
         return $table
-            ->recordUrl(fn(Lead $record) => route(
+            ->recordUrl(fn (Lead $record) => route(
                 'filament.admin.resources.leads.view',
                 ['record' => $record]
             ))
@@ -44,7 +44,7 @@ class ListLeads extends ListRecords
 
                 TextColumn::make('email')
                     ->label(__('app.input.email'))
-                    ->description(fn($record) => '+' . $record->country->dial_code . ' ' . $record->mobile)
+                    ->description(fn ($record) => '+'.$record->country->dial_code.' '.$record->mobile)
                     ->searchable([
                         'email',
                     ])
@@ -66,9 +66,9 @@ class ListLeads extends ListRecords
 
                 TextColumn::make('status')
                     ->label(__('app.input.status'))
-                    ->badge(fn(Lead $record) => $record->status->getLabel())
-                    ->icon(fn(Lead $record) => $record->status->getIcon())
-                    ->color(fn(Lead $record) => $record->status->getColor())
+                    ->badge(fn (Lead $record) => $record->status->getLabel())
+                    ->icon(fn (Lead $record) => $record->status->getIcon())
+                    ->color(fn (Lead $record) => $record->status->getColor())
                     ->toggleable(),
 
                 TextColumn::make('created_at')
@@ -81,13 +81,13 @@ class ListLeads extends ListRecords
                     ->circular()
                     ->size(36)
                     ->grow(false)
-                    ->getStateUsing(fn($record) => asset($record->actions?->last()->agent->avatar) ?? asset(config('app.default.user')))
+                    ->getStateUsing(fn ($record) => asset($record->actions?->last()->agent->avatar) ?? asset(config('app.default.user')))
                     ->toggleable(),
 
                 TextColumn::make('agent.name')
                     ->label(__('app.input.agent_name'))
-                    ->state(fn(Lead $record) => $record->actions?->last()->agent->name ?? '--')
-                    ->description(fn(Lead $record) => $record?->actions->last()->agent->email)
+                    ->state(fn (Lead $record) => $record->actions?->last()->agent->name ?? '--')
+                    ->description(fn (Lead $record) => $record?->actions->last()->agent->email)
                     ->searchable([
                         'agent.name',
                         'agent.mobile',
@@ -104,15 +104,15 @@ class ListLeads extends ListRecords
 
                 $this->trashedFilter(),
             ])->actions([
-                    $this->tableDeleteAction()
-                        ->hidden(fn($record) => $record->trashed()),
+                $this->tableDeleteAction()
+                    ->hidden(fn ($record) => $record->trashed()),
 
-                    $this->tableRestoreAction()
-                        ->visible(fn($record) => $record->trashed()),
+                $this->tableRestoreAction()
+                    ->visible(fn ($record) => $record->trashed()),
 
-                    $this->tableForceDeleteAction()
-                        ->visible(fn($record) => $record->trashed()),
-                ])
+                $this->tableForceDeleteAction()
+                    ->visible(fn ($record) => $record->trashed()),
+            ])
             ->bulkActions([
                 $this->tableRestoreBulkAction(),
                 $this->tableDeleteBulkAction(),

@@ -101,9 +101,7 @@ class ListUsers extends ListRecords
                     ->hidden(fn ($record) => ($record->isFirstUser() && ! auth()->user()->isFirstUser()) || ($record->isSuper() && ! auth()->user()->isSuper()) || $record->trashed()),
 
                 $this->tableDeleteAction()->hidden(fn ($record) => $record->isFirstUser() || ($record->isSuper() && ! auth()->user()->isSuper()) || $record->trashed()),
-
                 $this->tableRestoreAction()->visible(fn ($record) => $record->trashed()),
-
                 $this->tableForceDeleteAction()->visible(fn ($record) => $record->trashed()),
             ])
             ->bulkActions([

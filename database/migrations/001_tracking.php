@@ -85,8 +85,8 @@ return new class extends Migration
 
             $table->foreignUlid('creator_id')->constrained('users');
 
-            $table->string('code')->index()->unique();
             $table->string('name');
+            $table->string('code')->index()->unique();
 
             $table->timestamps();
             $table->softDeletes();

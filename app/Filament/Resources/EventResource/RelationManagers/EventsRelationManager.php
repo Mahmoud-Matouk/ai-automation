@@ -22,20 +22,20 @@ class EventsRelationManager extends RelationManager
     {
         return $table
             ->heading(__('app.event.events'))
-            ->modifyQueryUsing(fn(Builder $query) => $query->latest())
+            ->modifyQueryUsing(fn (Builder $query) => $query->latest())
             ->columns([
                 ImageColumn::make('visitor.user.avatar')
                     ->label(__('app.input.avatar'))
                     ->circular()
                     ->size(36)
                     ->grow(false)
-                    ->getStateUsing(fn($record) => $record->visitor?->user?->getFilamentAvatarUrl() ?? asset(config('app.default.user'))),
+                    ->getStateUsing(fn ($record) => $record->visitor?->user?->getFilamentAvatarUrl() ?? asset(config('app.default.user'))),
 
                 TextColumn::make('visitor.name')
                     ->label(__('app.input.name'))
                     ->limit(30)
-                    ->state(fn($record) => $record->visitor?->name ?? __('app.event.no_name'))
-                    ->description(fn($record) => $record->visitor?->mobile ?? __('app.event.no_mobile'))
+                    ->state(fn ($record) => $record->visitor?->name ?? __('app.event.no_name'))
+                    ->description(fn ($record) => $record->visitor?->mobile ?? __('app.event.no_mobile'))
                     ->searchable(),
 
                 TextColumn::make('type')
@@ -47,43 +47,43 @@ class EventsRelationManager extends RelationManager
                     ->label(__('app.event.path'))
                     ->limit(15)
                     ->copyable()
-                    ->description(fn($record) => $record->transAction($record->action))
-                    ->tooltip(fn($record) => url($record->path))
-                    ->copyableState(fn($record) => url($record->path)),
+                    ->description(fn ($record) => $record->transAction($record->action))
+                    ->tooltip(fn ($record) => url($record->path))
+                    ->copyableState(fn ($record) => url($record->path)),
 
                 TextColumn::make('promo')
                     ->label(__('app.event.promo'))
                     ->color('gray')
-                    ->badge(fn($record) => $record->promo)
-                    ->state(fn($record) => $record->promo ?? '...')
+                    ->badge(fn ($record) => $record->promo)
+                    ->state(fn ($record) => $record->promo ?? '...')
                     ->searchable(),
 
                 TextColumn::make('utm_source')
                     ->label(__('app.event.source_medium'))
                     ->color('gray')
-                    ->badge(fn($record) => $record->utm_source)
-                    ->state(fn($record) => $record->utm_source ?? '...')
-                    ->description(fn($record) => $record->utm_medium ?? '...')
+                    ->badge(fn ($record) => $record->utm_source)
+                    ->state(fn ($record) => $record->utm_source ?? '...')
+                    ->description(fn ($record) => $record->utm_medium ?? '...')
                     ->searchable(),
 
                 TextColumn::make('utm_campaign')
                     ->label(__('app.event.campaign'))
                     ->color('gray')
-                    ->badge(fn($record) => $record->utm_campaign)
-                    ->state(fn($record) => $record->utm_campaign ?? '...')
-                    ->description(fn($record) => $record->utm_content ?? '...')
+                    ->badge(fn ($record) => $record->utm_campaign)
+                    ->state(fn ($record) => $record->utm_campaign ?? '...')
+                    ->description(fn ($record) => $record->utm_content ?? '...')
                     ->searchable(),
 
                 TextColumn::make('device')
                     ->label(__('app.event.device'))
-                    ->state(fn($record) => $record->device . ' (' . $record->platform . ')')
-                    ->description(fn($record) => $record->ip . ' ' . $record->browser),
+                    ->state(fn ($record) => $record->device.' ('.$record->platform.')')
+                    ->description(fn ($record) => $record->ip.' '.$record->browser),
 
                 TextColumn::make('created_at')
                     ->since()
                     ->label(__('app.event.time'))
-                    ->icon(fn($record) => $record->is_mobile ? 'iconsax-two-mobile' : 'iconsax-bro-monitor')
-                    ->description(fn($record) => $record->is_mobile ? __('app.event.mobile') : __('app.event.desktop')),
+                    ->icon(fn ($record) => $record->is_mobile ? 'iconsax-two-mobile' : 'iconsax-bro-monitor')
+                    ->description(fn ($record) => $record->is_mobile ? __('app.event.mobile') : __('app.event.desktop')),
             ])
             ->filters([
                 SelectFilter::make('type')

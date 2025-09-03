@@ -4,8 +4,8 @@ namespace App\Filament\Resources\PromoResource\Pages;
 
 use Filament\Infolists\Infolist;
 use Filament\Resources\Pages\ViewRecord;
-use Filament\Infolists\Components\Section;
 use App\Filament\Resources\PromoResource;
+use Filament\Infolists\Components\Section;
 use Filament\Infolists\Components\TextEntry;
 use App\Filament\Resources\EventResource\RelationManagers\EventsRelationManager;
 
@@ -19,10 +19,21 @@ class ViewPromo extends ViewRecord
             ->schema([
                 Section::make('')
                     ->columns([
-                        'default' => 2,
-                        'md' => 2,
+                        'xs' => 1,
+                        'sm' => 3,
+                        'xl' => 3,
                     ])
                     ->schema([
+                        TextEntry::make('name')
+                            ->hiddenLabel()
+                            ->icon('iconsax-two-card-receive')
+                            ->helperText(fn ($record) => $record->code)
+                            ->color('primary')
+                            ->size(TextEntry\TextEntrySize::Large)
+                            ->extraAttributes([
+                                'class' => 'font-bold',
+                            ]),
+
                         TextEntry::make('visitors_count')
                             ->label(__('app.event.visitors'))
                             ->icon('iconsax-bro-profile-2user')
@@ -31,7 +42,7 @@ class ViewPromo extends ViewRecord
                             ->extraAttributes([
                                 'class' => 'font-bold',
                             ])
-                            ->getStateUsing(fn($record) => $record->visitors()->count()),
+                            ->getStateUsing(fn ($record) => $record->visitors()->count()),
 
                         TextEntry::make('events_count')
                             ->label(__('app.event.events'))
@@ -41,7 +52,7 @@ class ViewPromo extends ViewRecord
                             ->extraAttributes([
                                 'class' => 'font-bold',
                             ])
-                            ->getStateUsing(fn($record) => $record->events()->count()),
+                            ->getStateUsing(fn ($record) => $record->events()->count()),
                     ]),
             ]);
     }
