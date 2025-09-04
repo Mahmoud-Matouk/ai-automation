@@ -1,0 +1,90 @@
+---
+description:
+globs:
+alwaysApply: true
+---
+## Project Structure & Development
+
+- Follow Laravel and Livewire best practices.
+- Don't write comments unless NECESSARY.
+- Remove redundant comments.
+- Maintain clean, modular, and consistent code organization.
+- Use type hints and strict typing.
+- Keep code DRY (Don't Repeat Yourself).
+- When you need to test something use the `resources/views/livewire/testing/playground.blade.php`
+- After testing, move the tested code to it's own component as documntation example if needed, and return the test-playground to it's original state.
+
+# Migration files
+
+- Use short names for migration files: `000_users.php`
+- Combine related tables in a single migration file when possible.
+- Use appropriate indexing.
+## Data & Models
+
+- Use appropriate casting for model attributes. Prefer the `casts()` method over the `$casts` property as per Laravel 12 conventions.
+- Handle nullable and optional fields gracefully.
+- Don't add fillable attributes.
+- Arrange, group and sort casts, attributes, relations, scopes and methods.
+
+
+## User & Authenticatable Model
+
+- Use user model for user related operations.
+- Use `$user->getFilamentAvatarUrl()` user model method for user avatar.
+
+## Authorization System
+
+- Implement consistent access control methods.
+- Use Role enum for defining all available roles (Admin, Editor, etc.).
+- Use the HasRoles trait for managing user roles and permissions.
+- Roles are cached automatically for performance (user.{id}.roles cache key).
+- Cache is cleared automatically when roles are updated.
+- Use the following methods for role checks:
+  - `$user->hasRole(UserRole::Admin)` - Check if user has a specific role
+  - `$user->hasAnyRole(UserRole::Admin)` - Check if user has any of the given roles
+  - `$user->hasAllRoles(UserRole::Admin)` - Check if user has all of the given roles
+- Use `$user->assignRole(UserRole::Admin)`, `$user->revokeRole(UserRole::Admin)`, or `$user->syncRoles(UserRole::Admin)` to manage roles.
+- Always use enum values when adding/checking roles for type safety: `Role::Admin`.
+- Access role labels and icons using: `Role::Admin->label()` and `Role::Admin->icon()`.
+
+## Flux UI Free Components
+- The project uses Flux UI Free components for UI elements.
+- Components are located in `resources/views/flux/`.
+- Examples include `flux:icon.book-open-text` and `flux:navlist.group`.
+
+## Translation
+- The application uses Laravel's built-in translation system with language files for localization.
+- Translation files are located in the `lang` directory, with separate subdirectories for each locale (e.g., `lang/en`, `lang/ar`).
+- The application uses the following helper functions for localization:
+    - `localized(string $path)`: Generates a localized URL based on the current locale.
+    - `switchLangPath(string $locale)`: Generates a URL to switch the application's language.
+
+## Traits
+- The `App\Traits\GlobalActions` trait is used to provide common actions for Filament resources, including:
+    - Header actions (create, edit, delete)
+    - Filters (date range, trashed)
+    - Table columns (date column)
+    - Form actions (publish, hide)
+    - Table actions (delete, restore, force delete, edit, view, impersonate, copy, publish, hide)
+    - Table bulk actions (restore, delete)
+    - Scope (`scopeActive`)
+
+## Security
+- Implement role-based access control.
+- Use proper authentication and authorization.
+- Sanitize and validate all user inputs.
+- Implement proper error handling and validation.
+- Protect against common web vulnerabilities.
+- Use Laravel's built-in security features.
+
+## Testing
+- Write comprehensive unit and feature tests.
+- Use Pest for testing.
+- Maintain high code coverage.
+- Use static analysis tools.
+
+## Workflow
+- Use meaningful commit messages.
+- Follow Git flow or feature branch workflow.
+- Review code before merging.
+- Document complex logic and architectural decisions.

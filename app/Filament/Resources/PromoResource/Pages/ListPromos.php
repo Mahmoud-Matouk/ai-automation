@@ -43,7 +43,7 @@ class ListPromos extends ListRecords
                     ->counts('visitors'),
 
                 TextColumn::make('events_count')
-                    ->label(__('app.event.interactions'))
+                    ->label(__('app.event.events'))
                     ->counts('events'),
 
                 TextColumn::make('utm_source')

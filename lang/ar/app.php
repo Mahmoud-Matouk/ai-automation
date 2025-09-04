@@ -177,7 +177,6 @@ return [
         'utm_source' => 'المصدر',
         'utm_medium' => 'الوسيط',
         'utm_campaign' => 'الحملة',
-        'interactions' => 'التفاعلات',
         'visitors' => 'الزوار',
         'events' => 'الأحداث',
         'types' => [

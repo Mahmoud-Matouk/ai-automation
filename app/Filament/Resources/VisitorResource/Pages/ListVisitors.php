@@ -60,7 +60,7 @@ class ListVisitors extends ListRecords
                     ->searchable(),
 
                 TextColumn::make('events_count')
-                    ->label(__('app.event.interactions'))
+                    ->label(__('app.event.events'))
                     ->counts('events'),
 
                 TextColumn::make('created_at')

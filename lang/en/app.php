@@ -178,7 +178,6 @@ return [
         'utm_source' => 'Source',
         'utm_medium' => 'Medium',
         'utm_campaign' => 'Campaign',
-        'interactions' => 'Interactions',
         'visitors' => 'Visitors',
         'events' => 'Events',
         'types' => [
