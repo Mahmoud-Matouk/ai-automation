@@ -1,0 +1,81 @@
+---
+description:
+globs:
+alwaysApply: true
+---
+# Localization Guidelines
+
+## Core Principles
+- Arabic is primary, English is secondary.
+- All text must be translated in both languages.
+- Use proper RTL support for Arabic.
+- Keep translations concise, clear and consistent.
+- Never hardcode text in views.
+- Don't localize files in `resources/views/components/examples`
+
+## File Structure
+```php
+// app.php or module.php
+return [
+    // 1. General terms
+    'title' => 'Application Name',
+
+    // 2. Fields, labels, validation
+    'fields' => [
+        'name' => 'Name',
+        // ...
+    ],
+
+    // 3. Actions, buttons, links
+    'actions' => [
+        'save' => 'Save',
+        // ...
+    ],
+
+    // 4. Messages and notifications
+    'messages' => [
+        'success' => 'Operation completed',
+        'confirm_deletion' => 'Are you sure you want to delete?',
+        // ...
+    ],
+
+    // 5. Error messages
+    'errors' => [
+        'not_found' => 'Not found',
+        // ...
+    ],
+];
+```
+
+## Organization
+- Use `app.php` for common, reusable translations
+- Create module-specific files for unique translations
+- Reference globals with `__('app.key')` instead of duplicating
+- Maintain identical structure in both language versions (ar/en)
+- Use dot notation for nesting (e.g., `users.fields.email`)
+- Keep section order consistent between language files
+- No need for comments above different sections
+
+## Best Practices
+- **Keys**: Keep concise, descriptive and consistent
+- **Text**: Avoid jargon, use active voice, omit unnecessary words (e.g., 'successfully', 'بنجاح')
+- **Views**: Always use translation helpers (`__()`)
+- **RTL**: Use logical CSS properties (start/end) instead of directional (left/right)
+- **Maintenance**: Regularly sync keys between languages, remove unused translations
+- **Arabic Translations**: Use culturally appropriate language for Arabic (may differ from literal translations)
+- **Filter Labels**: Keep consistent naming patterns for filter options
+- **Consolidation**: Avoid creating small, separate sections for related items
+
+## Locale Checker Tool
+Run `php artisan locale:check` to:
+- Find missing translations
+- Check translation quality
+- View usage locations
+- Identify inconsistencies
+
+This approach separates our concerns:
+- **Localization**: For UI elements, labels, and messages (Laravel's native localization)
+- **Translation**: For database content (using our HasTranslations trait)
+
+Both systems work with the same app locale, providing a unified multilingual experience.
+

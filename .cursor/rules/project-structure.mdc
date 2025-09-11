@@ -52,13 +52,6 @@ alwaysApply: true
 - Components are located in `resources/views/flux/`.
 - Examples include `flux:icon.book-open-text` and `flux:navlist.group`.
 
-## Translation
-- The application uses Laravel's built-in translation system with language files for localization.
-- Translation files are located in the `lang` directory, with separate subdirectories for each locale (e.g., `lang/en`, `lang/ar`).
-- The application uses the following helper functions for localization:
-    - `localized(string $path)`: Generates a localized URL based on the current locale.
-    - `switchLangPath(string $locale)`: Generates a URL to switch the application's language.
-
 ## Traits
 - The `App\Traits\GlobalActions` trait is used to provide common actions for Filament resources, including:
     - Header actions (create, edit, delete)

@@ -14,6 +14,6 @@ class Logout
         Session::invalidate();
         Session::regenerateToken();
 
-        return redirect('home');
+        return redirect()->to(route('home'));
     }
 }
