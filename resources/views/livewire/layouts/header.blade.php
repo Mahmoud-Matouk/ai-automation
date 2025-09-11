@@ -54,7 +54,7 @@ new class extends Component {
                 <flux:navbar.item
                 {{-- href="{{ route($nav !== 'home' ? 'home.' . $nav : $nav) }}" wire:navigate --}}
                 >
-                    {{ __("web.nav.$nav") }}
+                    {{ __("web.links.$nav") }}
                 </flux:navbar.item>
             @endforeach
         </flux:navbar>

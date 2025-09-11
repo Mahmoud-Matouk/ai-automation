@@ -4,7 +4,7 @@ use Livewire\Volt\Component;
 
 new class extends Component {
     public $product = ['home', 'services', 'projects', 'about'];
-    public $services = ['web', 'social', 'seo', 'image', 'video'];
+    public $services = ['web', 'social', 'seo', 'image-video'];
     public $resources = ['contact', 'privacy', 'terms'];
     public $contacts = ['email', 'phone'];
 }; ?>
