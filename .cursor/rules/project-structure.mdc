@@ -32,6 +32,28 @@ alwaysApply: true
 - Use user model for user related operations.
 - Use `$user->getFilamentAvatarUrl()` user model method for user avatar.
 
+## Component Structure
+
+- **`resources/views/components`**: Houses Blade components, further organized into:
+  - `layouts`: Main application layouts.
+  - `partials`: Reusable partial views (e.g., header, footer).
+  - `ui`: General-purpose UI components.
+  - `filament`: Components specific to the Filament admin panel.
+  - `settings`: Components related to application settings.
+- **`resources/views/flux`**: Contains Flux UI Free components.
+- **`resources/views/livewire`**: Stores Livewire Volt components.
+- **`resources/views/pages`**: Holds the main pages of the application, separated by area (e.g., `dash`, `web`).
+
+## Component Ordering
+
+When creating or organizing components, adhere to the following structure:
+
+1.  **Pages (`resources/views/pages`)**: The top-level views that represent a full page.
+2.  **Layouts (`resources/views/components/layouts`)**: The main structure of a page.
+3.  **Partials (`resources/views/components/partials`)**: Common sections of a layout (e.g., navigation, sidebar).
+4.  **Livewire/Flux Components (`resources/views/livewire`, `resources/views/flux`)**: Interactive and UI components used within pages and partials.
+5.  **UI Components (`resources/views/components/ui`)**: The smallest reusable UI elements.
+
 ## Authorization System
 
 - Implement consistent access control methods.

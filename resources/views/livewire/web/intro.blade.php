@@ -32,7 +32,7 @@ new class extends Component {
                 AI Automation for Modern Businesses Made Simple.
             </p>
 
-            <x-ui.call-action class="mt-12"/>
+            <x-ui.call-action class="mt-12" />
         </div>
     </main>
 </div>
