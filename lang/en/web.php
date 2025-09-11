@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'nav' => [
+    'links' => [
         'home' => 'Home',
         'about' => 'About',
         'pricing' => 'Pricing',
