@@ -3,7 +3,7 @@
 use Livewire\Volt\Component;
 
 new class extends Component {
-    //
+    public $links = ['home', 'about', 'contact', 'pricing', 'faqs'];
 }; ?>
 
 <section>
@@ -39,24 +39,30 @@ new class extends Component {
     </flux:sidebar>
 
     <!-- Mobile header -->
-    <flux:header class="border-b bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-700 px-2! md:px-4!">
-        <flux:sidebar.toggle class="lg:hidden " icon="bars-2" inset="left" />
+    <flux:header x-data="{ scrolled: false }" x-on:scroll.window="scrolled = (window.scrollY > 50)"
+        class="fixed top-3 z-50 w-full lg:w-[calc(100%-4rem)] lg:mx-8 py-1 px-4 md:px-8 backdrop-blur-sm bg-white/10 rounded-2xl overflow-visible flex-nowrap flex items-center justify-between shadow-md"
+        x-bind:class="{ 'scrolled': scrolled }">
+        <div class="flex items-center">
+            <flux:sidebar.toggle class="lg:hidden " icon="bars-2" inset="left" />
+            <a href="{{ route('home') }}" class="h-10 mx-2" wire:navigate>
+                <x-partials.brand />
+            </a>
+        </div>
 
-        <a href="{{ route('home') }}" class="h-10 mx-2" wire:navigate>
-            <x-partials.brand />
-        </a>
-
-        <flux:navbar class="hidden ml-4 -mb-px lg:flex">
-            <flux:navbar.item href="{{ route('home') }}">
-                {{ __('web.header.nav.home') }}
-            </flux:navbar.item>
-
+        <flux:navbar class="hidden flex-1 -mb-px lg:flex justify-center">
+            @foreach ($links as $nav)
+                <flux:navbar.item
+                {{-- href="{{ route($nav !== 'home' ? 'home.' . $nav : $nav) }}" wire:navigate --}}
+                >
+                    {{ __("web.nav.$nav") }}
+                </flux:navbar.item>
+            @endforeach
         </flux:navbar>
 
-        <flux:spacer />
+        <flux:spacer class="lg:hidden" />
 
         <div class="flex items-center gap-2">
-            @include('components.partials.language-switcher')
+            {{-- @include('components.partials.language-switcher') --}}
 
             @auth
                 <flux:dropdown position="bottom" align="end">
@@ -99,9 +105,7 @@ new class extends Component {
                     </flux:menu>
                 </flux:dropdown>
             @else
-                <flux:button class="hidden! md:flex!" href="{{ route('login') }}" variant="outline" wire:navigate>
-                    {{ __('auth.login') }}
-                </flux:button>
+                <x-ui.call-action />
             @endauth
         </div>
     </flux:header>

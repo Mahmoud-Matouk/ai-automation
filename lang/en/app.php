@@ -93,6 +93,8 @@ return [
         'activate' => 'Activate',
         'deactivate' => 'Deactivate',
         'impersonate' => 'Impersonate',
+        'login' => 'Login',
+        'logout' => 'Logout',
     ],
     'status' => [
         'status' => 'Status',

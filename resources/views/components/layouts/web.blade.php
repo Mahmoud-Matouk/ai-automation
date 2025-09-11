@@ -4,7 +4,7 @@
 
 <head>
     @include('components.partials.head')
-    @include('components.tracking')
+    @include('components.partials.tracking')
 </head>
 
 <body class="min-h-screen bg-[#F9F9F9] dark:bg-dark-blue flex! flex-col! w-full overflow-x-hidden">

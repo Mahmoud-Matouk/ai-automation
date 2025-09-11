@@ -7,17 +7,9 @@ use App\Http\Controllers\HomeController;
 
 Route::middleware([SetTracking::class])->group(function () {
     Route::controller(HomeController::class)->group(function () {
-        Route::redirect('/', '/landing')->name('home');
-        Route::get('/p/{promo}', 'index')->name('promo');
-    });
-});
-
-Route::middleware([SetTracking::class])->group(function () {
-    Route::controller(HomeController::class)->group(function () {
-        // Route::get('/', 'index')->name('home');
         Volt::route('/', 'web.home')->name('home');
-        // Route::get('/p/{promo}', 'index')->name('promo');
-        Volt::route('/p/{promo}', 'web.promo')->name('promo');
+        // Route::get('/p/{promo}', 'web.home')->name('promo');
+        Volt::route('/p/{promo}', 'web.home')->name('promo');
     });
 });
 
@@ -33,7 +25,4 @@ Route::middleware(['auth'])->group(function () {
     Volt::route('settings/appearance', 'settings.appearance')->name('settings.appearance');
 });
 
-Route::view('/landing', 'landing-page')->name('landing');
-Route::view('/services', 'services')->name('services');
-
-require __DIR__ . '/auth.php';
+require __DIR__.'/auth.php';

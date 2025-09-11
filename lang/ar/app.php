@@ -93,6 +93,8 @@ return [
         'activate' => 'تنشيط',
         'deactivate' => 'إلغاء التنشيط',
         'impersonate' => 'انتحال',
+        'login' => 'تسجيل الدخول',
+        'logout' => 'تسجيل الخروج',
     ],
     'status' => [
         'status' => 'الحاله',

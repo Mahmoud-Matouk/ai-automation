@@ -35,7 +35,7 @@ class EventsRelationManager extends RelationManager
                     ->label(__('app.input.name'))
                     ->limit(30)
                     ->state(fn ($record) => $record->visitor?->name ?? __('app.event.no_name'))
-                    ->description(fn ($record) => $record->visitor?->mobile ?? __('app.event.no_mobile'))
+                    ->description(fn ($record) => $record->visitor?->user ? '+'.$record->visitor?->user?->country?->dial_code.' '.$record->visitor?->user?->mobile : __('app.event.no_mobile'))
                     ->searchable(),
 
                 TextColumn::make('type')

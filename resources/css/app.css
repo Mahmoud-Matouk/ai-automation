@@ -10,8 +10,29 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@font-face {
+    font-family: "Aleo";
+    src: url("./fonts/Aleo-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Aleo";
+    src: url("./fonts/Aleo-SemiBold.woff2") format("woff2");
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Aleo";
+    src: url("./fonts/Aleo-Bold.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+}
+
 @theme {
-    --font-sans: 'Aleo', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: "Aleo", sans-serif;
 
     --color-accent: var(--color-blue-700);
     --color-accent-content: var(--color-blue-700);
@@ -51,6 +72,7 @@
     ::-webkit-backdrop {
         border-color: var(--color-gray-200, currentColor);
     }
+
     *,
     ::after,
     ::before,
@@ -85,4 +107,12 @@ select:focus[data-flux-control] {
 
 [data-flux-heading] {
     @apply font-bold;
+}
+
+/* Styles for the header when the 'scrolled' class is applied (see resources/views/livewire/layouts/header.blade.php) */
+@layer components {
+    .scrolled {
+        /* @apply !top-3 !mx-4 !bg-white/50 dark:!bg-zinc-800/50; */
+        transition: all 0.3s ease-in-out;
+    }
 }

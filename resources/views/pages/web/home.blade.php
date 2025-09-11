@@ -13,5 +13,5 @@ new #[Layout('components.layouts.web')] class extends Component {
 }; ?>
 
 <div class="bg-gray overflow-hidden">
-    {{-- <livewire:web.home.intro /> --}}
+    <livewire:web.home.intro />
 </div>
