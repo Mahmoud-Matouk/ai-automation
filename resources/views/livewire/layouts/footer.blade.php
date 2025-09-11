@@ -61,7 +61,7 @@ new class extends Component {
                             <li class="mb-2">
                                 <a {{-- href="{{ route($nav !== 'home' ? 'home.' . $nav : $nav) }}" wire:navigate --}}
                                     class="relative text-sm cursor-pointer nav-link text-white hover:text-primary">
-                                    {{ __("web.nav.$p") }}
+                                    {{ __("web.links.$p") }}
                                 </a>
                             </li>
                         @endforeach
