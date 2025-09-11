@@ -111,8 +111,11 @@ select:focus[data-flux-control] {
 
 /* Styles for the header when the 'scrolled' class is applied (see resources/views/livewire/layouts/header.blade.php) */
 @layer components {
-    .scrolled {
-        /* @apply !top-3 !mx-4 !bg-white/50 dark:!bg-zinc-800/50; */
+    [x-data*="scrolled"] {
         transition: all 0.3s ease-in-out;
+    }
+
+    .scrolled {
+        @apply !top-3 lg:scale-x-90;
     }
 }
