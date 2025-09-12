@@ -109,13 +109,14 @@ select:focus[data-flux-control] {
     @apply font-bold;
 }
 
-/* Styles for the header when the 'scrolled' class is applied (see resources/views/livewire/layouts/header.blade.php) */
+/* New Professional Header Styles for scrolled  */
 @layer components {
-    [x-data*="scrolled"] {
-        transition: all 0.3s ease-in-out;
+    .nav-item::after {
+        content: '';
+        @apply absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-primary rounded-full transition-all duration-300;
     }
-
-    .scrolled {
-        @apply !top-3 lg:scale-x-90;
+    
+    .nav-item:hover::after {
+        @apply w-1/2;
     }
 }
