@@ -1,21 +1,21 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Services Section</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        body {
-            background-color: #0B0F19;
-            background-image: radial-gradient(circle at top center, rgba(48, 64, 122, 0.3), transparent 40%);
-            background-repeat: no-repeat;
-            background-size: 100% 1000px; /* Control the size of the gradient */
-        }
-    </style>
-</head>
-<body class="text-gray-300">
-    <div class="container mx-auto px-4 py-20 lg:py-32">
+<?php
+
+use Livewire\Volt\Component;
+
+new class extends Component {
+    //
+}; ?>
+
+<div id="services" class="relative bg-black/50 py-20 lg:py-32 text-gray-300">
+    <img src="{{ asset('app/web/home/intro/bg.jpg') }}" alt="background image"
+        class="absolute inset-0 object-cover w-full h-full" />
+
+    <!-- Vignette Effect Layer -->
+    <div class="absolute inset-0 overflow-hidden"
+        style="background: radial-gradient(75% 64% at 50% 50%, rgba(255, 255, 255, 0) 17.56756756756757%, rgb(4, 7, 13) 100%);">
+    </div>
+
+    <div class="relative container mx-auto px-4 z-10">
         <!-- Header Section -->
         <header class="text-center max-w-3xl mx-auto">
             <div class="inline-flex items-center gap-2 bg-gray-800/50 border border-gray-700 rounded-full px-3 py-1 text-xs">
@@ -142,5 +142,4 @@
 
         </main>
     </div>
-</body>
-</html>
+</div>

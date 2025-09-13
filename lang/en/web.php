@@ -10,6 +10,7 @@ return [
         'testimonials' => 'Testimonials',
         'contact' => 'Contact',
         'faqs' => 'FAQs',
+        'benefits' => 'Benefits',
     ],
 
     'services' => [

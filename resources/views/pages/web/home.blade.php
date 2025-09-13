@@ -9,4 +9,8 @@ new #[Layout('components.layouts.web')] class extends Component {
 
 <div class="bg-gray overflow-hidden">
     <livewire:web.intro />
+    <livewire:web.services />
+    <livewire:web.benefits />
+    <livewire:web.pricing />
+    <livewire:web.faq />
 </div>

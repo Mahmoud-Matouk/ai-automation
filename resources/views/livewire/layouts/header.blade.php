@@ -3,7 +3,7 @@
 use Livewire\Volt\Component;
 
 new class extends Component {
-    public $links = ['home', 'about', 'contact', 'pricing', 'faqs'];
+    public $links = ['home', 'services', 'benefits', 'pricing', 'faqs', 'about', 'contact'];
 }; ?>
 
 <section>
@@ -42,7 +42,7 @@ new class extends Component {
         {{-- Inner Visible Header with Border --}}
         <div class="mx-auto flex h-16 items-center justify-between w-full rounded-2xl border border-white/10 bg-white/5 px-4 lg:px-6 shadow-2xl shadow-black/20 backdrop-blur-xl transition-all duration-500 ease-in-out"
              :class="scrolled ? 'max-w-6xl' : 'max-w-7xl'">
-            
+
             <div class="flex items-center">
                 <flux:sidebar.toggle class="lg:hidden" icon="bars-2" inset="left" />
                 <a href="{{ route('home') }}" class="h-10 mx-2" wire:navigate>
@@ -53,7 +53,17 @@ new class extends Component {
             <flux:navbar class="hidden flex-1 -mb-px lg:flex justify-center items-center h-full">
                 @foreach ($links as $nav)
                     <flux:navbar.item class="nav-item relative px-3 py-2 text-zinc-300 hover:text-white transition-colors duration-300">
-                        {{ __("web.links.$nav") }}
+                        @if ($nav === 'services' || $nav === 'benefits' || $nav === 'pricing' || $nav === 'faqs')
+                            <a href="#{{ $nav }}" x-on:click.prevent="document.getElementById('{{ $nav }}').scrollIntoView({ behavior: 'smooth' })">
+                                {{ __("web.links.$nav") }}
+                            </a>
+                        @elseif ($nav === 'home')
+                             <a href="{{ route('home') }}" wire:navigate>
+                                {{ __("web.links.$nav") }}
+                            </a>
+                        @else
+                            {{ __("web.links.$nav") }}
+                        @endif
                     </flux:navbar.item>
                 @endforeach
             </flux:navbar>

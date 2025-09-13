@@ -10,6 +10,7 @@ return [
         'testimonials' => 'آراء عملائنا',
         'contact' => 'اتصل بنا',
         'faqs' => 'الأسئلة الشائعة',
+        'benefits' => 'الفوائد',
     ],
 
     'services' => [
