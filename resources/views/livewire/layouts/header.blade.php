@@ -12,7 +12,7 @@ new class extends Component {
         class="border-e border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 lg:hidden">
         <flux:sidebar.toggle class="lg:hidden" icon="x-mark" />
         <div class="flex items-center justify-between gap-2">
-            <a href="{{ route('home') }}" class="h-10" wire:navigate>
+            <a href="{{ route('home') }}" class="h-10">
                 <x-partials.brand />
             </a>
         </div>
@@ -24,11 +24,11 @@ new class extends Component {
         <flux:spacer />
         <div class="flex flex-col gap-2 px-2">
             @auth
-                <flux:button href="{{ route('dashboard') }}" variant="outline" wire:navigate class="w-full">
+                <flux:button href="{{ route('dashboard') }}" variant="outline" class="w-full">
                     {{ __('web.app.dashboard') }}
                 </flux:button>
             @else
-                <flux:button href="{{ route('login') }}" variant="outline" wire:navigate class="w-full">
+                <flux:button href="{{ route('login') }}" variant="outline" class="w-full">
                     {{ __('web.auth.login') }}
                 </flux:button>
             @endauth
@@ -41,24 +41,22 @@ new class extends Component {
 
         {{-- Inner Visible Header with Border --}}
         <div class="mx-auto flex h-16 items-center justify-between w-full rounded-2xl border border-white/10 bg-white/5 px-4 lg:px-6 shadow-2xl shadow-black/20 backdrop-blur-xl transition-all duration-500 ease-in-out"
-             :class="scrolled ? 'max-w-6xl' : 'max-w-7xl'">
+            :class="scrolled ? 'max-w-6xl' : 'max-w-7xl'">
 
             <div class="flex items-center">
                 <flux:sidebar.toggle class="lg:hidden" icon="bars-2" inset="left" />
-                <a href="{{ route('home') }}" class="h-10 mx-2" wire:navigate>
+                <a href="{{ route('home') }}" class="h-10 mx-2">
                     <x-partials.brand />
                 </a>
             </div>
 
             <flux:navbar class="hidden flex-1 -mb-px lg:flex justify-center items-center h-full">
                 @foreach ($links as $nav)
-                    <flux:navbar.item class="nav-item relative px-3 py-2 text-zinc-300 hover:text-white transition-colors duration-300">
-                        @if ($nav === 'services' || $nav === 'benefits' || $nav === 'pricing' || $nav === 'faqs')
-                            <a href="#{{ $nav }}" x-on:click.prevent="document.getElementById('{{ $nav }}').scrollIntoView({ behavior: 'smooth' })">
-                                {{ __("web.links.$nav") }}
-                            </a>
-                        @elseif ($nav === 'home')
-                             <a href="{{ route('home') }}" wire:navigate>
+                    <flux:navbar.item
+                        class="nav-item relative px-3 py-2 text-zinc-300 hover:text-white transition-colors duration-300">
+                        @if ($nav === 'home' || $nav === 'services' || $nav === 'benefits' || $nav === 'pricing' || $nav === 'faqs')
+                            <a href="#{{ $nav }}"
+                                x-on:click.prevent="document.getElementById('{{ $nav }}').scrollIntoView({ behavior: 'smooth' })">
                                 {{ __("web.links.$nav") }}
                             </a>
                         @else
@@ -73,8 +71,8 @@ new class extends Component {
             <div class="flex items-center gap-2">
                 @auth
                     <flux:dropdown position="bottom" align="end">
-                        <flux:profile :initials="auth()->user()->initials()" :avatar="auth()->user()->getFilamentAvatarUrl()"
-                            icon-trailing="chevron-down" />
+                        <flux:profile :initials="auth()->user()->initials()"
+                            :avatar="auth()->user()->getFilamentAvatarUrl()" icon-trailing="chevron-down" />
                         <flux:menu>
                             <div class="p-0 text-sm font-normal max-w-72">
                                 <div class="flex items-center gap-2 px-1 py-1.5 text-start text-sm">
@@ -91,7 +89,7 @@ new class extends Component {
                                 </div>
                             </div>
                             <flux:menu.separator />
-                            <flux:menu.item href="{{ route('dashboard') }}" icon="layout-dashboard" wire:navigate>
+                            <flux:menu.item href="{{ route('dashboard') }}" icon="layout-dashboard">
                                 {{ __('app.dash') }}
                             </flux:menu.item>
                             <flux:menu.separator />

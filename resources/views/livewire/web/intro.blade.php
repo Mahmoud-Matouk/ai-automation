@@ -6,7 +6,7 @@ new class extends Component {
     //
 }; ?>
 
-<div class="relative flex flex-col min-h-screen bg-black/50">
+<div id="home" class="relative flex flex-col min-h-screen bg-black/50">
     <img src="{{ asset('app/web/home/intro/bg.jpg') }}" alt="footer background image"
         class="absolute bottom-0 left-0 object-cover w-full h-full " />
 
