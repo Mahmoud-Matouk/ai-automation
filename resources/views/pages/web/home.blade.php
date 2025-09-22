@@ -12,6 +12,7 @@ new #[Layout('components.layouts.web')] class extends Component {
     <livewire:web.services-2 />
     <livewire:web.services />
     <livewire:web.benefits />
+    <livewire:web.testimonials />
     <livewire:web.pricing />
     <livewire:web.faq />
 </div>

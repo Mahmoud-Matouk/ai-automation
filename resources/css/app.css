@@ -1374,3 +1374,13 @@ select:focus[data-flux-control] {
     animation: fadeIn 0.5s ease forwards;
     animation-delay: 2s;
 }
+
+/* ! Styles for resources/views/livewire/web/testimonials.blade.php */
+@keyframes scroll-y {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-50%);
+    }
+}
