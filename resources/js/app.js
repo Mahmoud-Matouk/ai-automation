@@ -1,4 +1,3 @@
-import "./beams.js";
 import Swiper from "swiper/bundle";
 import "swiper/swiper-bundle.css";
 import AOS from "aos";

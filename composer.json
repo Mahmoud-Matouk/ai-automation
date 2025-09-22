@@ -18,13 +18,17 @@
         "filament/filament": "^3.3",
         "flowframe/laravel-trend": "^0.4.0",
         "guava/filament-icon-select-column": "^1.1",
+        "inertiajs/inertia-laravel": "2.x",
         "jaocero/radio-deck": "^1.2",
         "jenssegers/agent": "^2.6",
+        "laravel/fortify": "1.x",
         "laravel/framework": "^12.0",
         "laravel/nightwatch": "^1.13",
+        "laravel/prompts": "^0.3.6",
         "laravel/tinker": "^2.10.1",
         "leandrocfe/filament-apex-charts": "^3.2",
         "livewire/flux": "^2.1.1",
+        "livewire/livewire": "^3.6",
         "livewire/volt": "^1.7.0",
         "malzariey/filament-daterangepicker-filter": "^3.4",
         "marvinosswald/filament-input-select-affix": "^0.3.0",
@@ -89,6 +93,11 @@
         "dev": [
             "Composer\\Config::disableProcessTimeout",
             "npx concurrently -c \"#93c5fd,#c4b5fd,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1\" \"npm run dev\" --names='server,queue,vite'"
+        ],
+        "dev:ssr": [
+            "npm run build:ssr",
+            "Composer\\Config::disableProcessTimeout",
+            "npx concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1\" \"php artisan pail --timeout=0\" \"php artisan inertia:start-ssr\" --names=server,queue,logs,ssr --kill-others"
         ],
         "test": [
             "@php artisan config:clear --ansi",

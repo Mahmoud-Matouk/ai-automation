@@ -1,10 +1,12 @@
 @import 'tailwindcss';
 @import '../../vendor/livewire/flux/dist/flux.css';
+@import './web/testimonials.css';
 
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../vendor/livewire/flux-pro/stubs/**/*.blade.php';
 @source '../../vendor/livewire/flux/stubs/**/*.blade.php';
+@source './web/*.css';
 
 @plugin "@tailwindcss/typography";
 
@@ -51,7 +53,7 @@
 
     --color-primary: var(--color-primary-500);
 
-    --color-dark: #282626;
+    --color-dark: #0a0a0a;
     --color-dark-blue: #0f172a;
 }
 
@@ -125,32 +127,24 @@ select:focus[data-flux-control] {
 .cap-style {
     background: rgba(28, 19, 30, 1);
     border: 1px solid;
-    border-image-source: linear-gradient(
-        0deg,
-        rgba(49, 49, 49, 0) 0%,
-        #3c3c3c 100%
-    );
+    border-image-source: linear-gradient(0deg,
+            rgba(49, 49, 49, 0) 0%,
+            #3c3c3c 100%);
     box-shadow: 0px 4px 5px 0px rgba(0, 0, 0, 0.07);
 }
 
 .service-card {
-    background: linear-gradient(
-            125.58deg,
+    background: linear-gradient(125.58deg,
             #160e1e 5.25%,
-            rgba(9, 6, 9, 0.79) 106.97%
-        ),
-        linear-gradient(
-            0deg,
+            rgba(9, 6, 9, 0.79) 106.97%),
+        linear-gradient(0deg,
             rgba(179, 121, 255, 0.16),
-            rgba(179, 121, 255, 0.16)
-        );
+            rgba(179, 121, 255, 0.16));
     border: 1px solid;
 
-    border-image-source: linear-gradient(
-        138deg,
-        rgba(43, 30, 70, 0.58) 23.69%,
-        rgba(105, 45, 225, 0) 76.94%
-    );
+    border-image-source: linear-gradient(138deg,
+            rgba(43, 30, 70, 0.58) 23.69%,
+            rgba(105, 45, 225, 0) 76.94%);
 
     -webkit-backdrop-filter: blur(39.099998474121094px);
     backdrop-filter: blur(39.099998474121094px);
@@ -162,11 +156,9 @@ select:focus[data-flux-control] {
 .Web-card .box3 {
     background: rgba(23, 18, 27, 1);
     border: 2px solid;
-    border-image-source: linear-gradient(
-        147.62deg,
-        #9747ff 19.4%,
-        rgba(91, 43, 153, 0) 46.45%
-    );
+    border-image-source: linear-gradient(147.62deg,
+            #9747ff 19.4%,
+            rgba(91, 43, 153, 0) 46.45%);
     box-shadow:
         inset 0px 6px 7.5px 0px rgba(70, 66, 74, 0.58),
         0px 25px 44.2px -19px rgba(0, 0, 0, 0.67);
@@ -227,11 +219,9 @@ select:focus[data-flux-control] {
 .main-icon-card {
     background: rgba(23, 18, 27, 1);
     border: 3px solid;
-    border-image-source: linear-gradient(
-        198.53deg,
-        #9747ff 14.2%,
-        rgba(91, 43, 153, 0) 87.02%
-    );
+    border-image-source: linear-gradient(198.53deg,
+            #9747ff 14.2%,
+            rgba(91, 43, 153, 0) 87.02%);
     box-shadow:
         0px 25px 45.8px -19px rgba(0, 0, 0, 0.53),
         inset 0px 6px 12.7px 0px rgba(70, 66, 74, 0.58);
@@ -295,11 +285,13 @@ select:focus[data-flux-control] {
 }
 
 @keyframes drawPath {
+
     0%,
     20% {
         stroke-dashoffset: 314;
         opacity: 0.5;
     }
+
     50%,
     100% {
         stroke-dashoffset: 0;
@@ -308,11 +300,13 @@ select:focus[data-flux-control] {
 }
 
 @keyframes showCircle {
+
     0%,
     20% {
         opacity: 0;
         transform: scale(0);
     }
+
     50%,
     100% {
         opacity: 1;
@@ -330,6 +324,7 @@ select:focus[data-flux-control] {
 .Digital-card:hover .connection-group:nth-child(1) path {
     animation-delay: 0.5s;
 }
+
 .Digital-card:hover .connection-group:nth-child(1) circle {
     animation-delay: 1s;
 }
@@ -337,6 +332,7 @@ select:focus[data-flux-control] {
 .Digital-card:hover .connection-group:nth-child(2) path {
     animation-delay: 0.7s;
 }
+
 .Digital-card:hover .connection-group:nth-child(2) circle {
     animation-delay: 1.2s;
 }
@@ -344,6 +340,7 @@ select:focus[data-flux-control] {
 .Digital-card:hover .connection-group:nth-child(3) path {
     animation-delay: 0.9s;
 }
+
 .Digital-card:hover .connection-group:nth-child(3) circle {
     animation-delay: 1.4s;
 }
@@ -352,6 +349,7 @@ select:focus[data-flux-control] {
 .Digital-card:hover .connection-group:nth-child(4) path {
     animation-delay: 0.5s;
 }
+
 .Digital-card:hover .connection-group:nth-child(4) circle {
     animation-delay: 1s;
 }
@@ -359,6 +357,7 @@ select:focus[data-flux-control] {
 .Digital-card:hover .connection-group:nth-child(5) path {
     animation-delay: 0.7s;
 }
+
 .Digital-card:hover .connection-group:nth-child(5) circle {
     animation-delay: 1.2s;
 }
@@ -366,6 +365,7 @@ select:focus[data-flux-control] {
 .Digital-card:hover .connection-group:nth-child(6) path {
     animation-delay: 0.9s;
 }
+
 .Digital-card:hover .connection-group:nth-child(6) circle {
     animation-delay: 1.4s;
 }
@@ -439,11 +439,9 @@ select:focus[data-flux-control] {
     inset: 0;
     border-radius: 24px;
     padding: 0.5px;
-    background: linear-gradient(
-        147.62deg,
-        #9747ff 19.4%,
-        rgba(91, 43, 153, 0) 46.45%
-    );
+    background: linear-gradient(147.62deg,
+            #9747ff 19.4%,
+            rgba(91, 43, 153, 0) 46.45%);
     -webkit-mask:
         linear-gradient(#fff 0 0) content-box,
         linear-gradient(#fff 0 0);
@@ -458,11 +456,9 @@ select:focus[data-flux-control] {
 .main-icon-card {
     background: rgba(23, 18, 27, 1);
     border: 3px solid;
-    border-image-source: linear-gradient(
-        198.53deg,
-        #9747ff 14.2%,
-        rgba(91, 43, 153, 0) 87.02%
-    );
+    border-image-source: linear-gradient(198.53deg,
+            #9747ff 14.2%,
+            rgba(91, 43, 153, 0) 87.02%);
     box-shadow:
         0px 25px 45.8px -19px rgba(0, 0, 0, 0.53),
         inset 0px 6px 12.7px 0px rgba(70, 66, 74, 0.58);
@@ -622,11 +618,13 @@ select:focus[data-flux-control] {
 }
 
 @keyframes drawPath {
+
     0%,
     20% {
         stroke-dashoffset: 314;
         opacity: 0.5;
     }
+
     50%,
     100% {
         stroke-dashoffset: 0;
@@ -635,11 +633,13 @@ select:focus[data-flux-control] {
 }
 
 @keyframes showCircle {
+
     0%,
     20% {
         opacity: 0;
         transform: scale(0);
     }
+
     50%,
     100% {
         opacity: 1;
@@ -651,6 +651,7 @@ select:focus[data-flux-control] {
 .Digital-card:hover .connection-group:nth-child(1) path {
     animation-delay: 0.5s;
 }
+
 .Digital-card:hover .connection-group:nth-child(1) circle {
     animation-delay: 1s;
 }
@@ -658,6 +659,7 @@ select:focus[data-flux-control] {
 .Digital-card:hover .connection-group:nth-child(2) path {
     animation-delay: 0.7s;
 }
+
 .Digital-card:hover .connection-group:nth-child(2) circle {
     animation-delay: 1.2s;
 }
@@ -665,6 +667,7 @@ select:focus[data-flux-control] {
 .Digital-card:hover .connection-group:nth-child(3) path {
     animation-delay: 0.9s;
 }
+
 .Digital-card:hover .connection-group:nth-child(3) circle {
     animation-delay: 1.4s;
 }
@@ -672,6 +675,7 @@ select:focus[data-flux-control] {
 .Digital-card:hover .connection-group:nth-child(4) path {
     animation-delay: 0.5s;
 }
+
 .Digital-card:hover .connection-group:nth-child(4) circle {
     animation-delay: 1s;
 }
@@ -679,6 +683,7 @@ select:focus[data-flux-control] {
 .Digital-card:hover .connection-group:nth-child(5) path {
     animation-delay: 0.7s;
 }
+
 .Digital-card:hover .connection-group:nth-child(5) circle {
     animation-delay: 1.2s;
 }
@@ -686,6 +691,7 @@ select:focus[data-flux-control] {
 .Digital-card:hover .connection-group:nth-child(6) path {
     animation-delay: 0.9s;
 }
+
 .Digital-card:hover .connection-group:nth-child(6) circle {
     animation-delay: 1.4s;
 }
@@ -766,6 +772,7 @@ select:focus[data-flux-control] {
     0% {
         transform: translate(-50%, -50%) rotate(0deg);
     }
+
     100% {
         transform: translate(-50%, -50%) rotate(360deg);
     }
@@ -777,11 +784,9 @@ select:focus[data-flux-control] {
 .SEO-card .SEO-box3 {
     background: rgba(23, 18, 27, 1);
     border: 2px solid;
-    border-image-source: linear-gradient(
-        147.62deg,
-        #9747ff 19.4%,
-        rgba(91, 43, 153, 0) 46.45%
-    );
+    border-image-source: linear-gradient(147.62deg,
+            #9747ff 19.4%,
+            rgba(91, 43, 153, 0) 46.45%);
     box-shadow:
         inset 0px 6px 7.5px 0px rgba(70, 66, 74, 0.58),
         0px 25px 44.2px -19px rgba(0, 0, 0, 0.67);
@@ -844,6 +849,7 @@ select:focus[data-flux-control] {
     0% {
         width: 0;
     }
+
     50%,
     100% {
         width: 100%;
@@ -851,10 +857,12 @@ select:focus[data-flux-control] {
 }
 
 @keyframes blink {
+
     0%,
     100% {
         border-color: transparent;
     }
+
     50% {
         border-color: #51415e;
     }
@@ -907,9 +915,11 @@ select:focus[data-flux-control] {
 .SEO-card .SEO-box2 img {
     opacity: 0.5;
 }
+
 .SEO-card:hover .SEO-box2 img {
     opacity: 1;
 }
+
 .SEO-card:hover .SEO-box2 svg {
     opacity: 1;
 }
@@ -969,11 +979,9 @@ select:focus[data-flux-control] {
 .Identity-card .main-icon-card {
     background: rgba(23, 18, 27, 1);
     border: 3px solid;
-    border-image-source: linear-gradient(
-        198.53deg,
-        #9747ff 14.2%,
-        rgba(91, 43, 153, 0) 87.02%
-    );
+    border-image-source: linear-gradient(198.53deg,
+            #9747ff 14.2%,
+            rgba(91, 43, 153, 0) 87.02%);
     box-shadow:
         0px 25px 45.8px -19px rgba(0, 0, 0, 0.53),
         inset 0px 6px 12.7px 0px rgba(70, 66, 74, 0.58);
@@ -1023,11 +1031,9 @@ select:focus[data-flux-control] {
 .Video-card .video-frame {
     background: rgba(23, 18, 27, 1);
     border: 2px solid;
-    border-image-source: linear-gradient(
-        147.62deg,
-        #9747ff 19.4%,
-        rgba(91, 43, 153, 0) 46.45%
-    );
+    border-image-source: linear-gradient(147.62deg,
+            #9747ff 19.4%,
+            rgba(91, 43, 153, 0) 46.45%);
     box-shadow:
         inset 0px 6px 7.5px 0px rgba(70, 66, 74, 0.58),
         0px 25px 44.2px -19px rgba(0, 0, 0, 0.67);
@@ -1035,6 +1041,7 @@ select:focus[data-flux-control] {
     overflow: visible;
     border-radius: 24px;
 }
+
 .video-recording-card {
     background: rgba(23, 18, 27, 1);
     border: 0.98px solid rgba(34, 23, 43, 1);
@@ -1092,6 +1099,7 @@ select:focus[data-flux-control] {
     0% {
         width: 0;
     }
+
     100% {
         width: 100%;
     }
@@ -1118,10 +1126,12 @@ select:focus[data-flux-control] {
     0% {
         left: 0;
     }
+
     100% {
         left: calc(100% - 15px);
     }
 }
+
 .Video-card .video-quality,
 .Video-card .video-LR,
 .Video-card .video-time {
@@ -1151,6 +1161,7 @@ select:focus[data-flux-control] {
     from {
         opacity: 0.1;
     }
+
     to {
         opacity: 1;
     }
@@ -1198,9 +1209,11 @@ select:focus[data-flux-control] {
     0% {
         transform: scale(1);
     }
+
     50% {
         transform: scale(1.1);
     }
+
     100% {
         transform: scale(1);
     }
@@ -1253,22 +1266,16 @@ select:focus[data-flux-control] {
 .Identity-card,
 .Video-card,
 .Business-card {
-    background: linear-gradient(
-            125.58deg,
+    background: linear-gradient(125.58deg,
             #160e1e 5.25%,
-            rgba(9, 6, 9, 0.79) 106.97%
-        ),
-        linear-gradient(
-            0deg,
+            rgba(9, 6, 9, 0.79) 106.97%),
+        linear-gradient(0deg,
             rgba(179, 121, 255, 0.16),
-            rgba(179, 121, 255, 0.16)
-        );
+            rgba(179, 121, 255, 0.16));
     border: 1px solid;
-    border-image-source: linear-gradient(
-        138deg,
-        rgba(43, 30, 70, 0.58) 23.69%,
-        rgba(105, 45, 225, 0) 76.94%
-    );
+    border-image-source: linear-gradient(138deg,
+            rgba(43, 30, 70, 0.58) 23.69%,
+            rgba(105, 45, 225, 0) 76.94%);
     -webkit-backdrop-filter: blur(39.099998474121094px);
     backdrop-filter: blur(39.099998474121094px);
 }
@@ -1292,15 +1299,12 @@ select:focus[data-flux-control] {
     transform: scale(1.02);
 }
 
-
-.Business-card .business-box1{
+.Business-card .business-box1 {
     background: rgba(23, 18, 27, 1);
     border: 2px solid;
-    border-image-source: linear-gradient(
-        147.62deg,
-        #9747ff 19.4%,
-        rgba(91, 43, 153, 0) 46.45%
-    );
+    border-image-source: linear-gradient(147.62deg,
+            #9747ff 19.4%,
+            rgba(91, 43, 153, 0) 46.45%);
     box-shadow:
         inset 0px 6px 7.5px 0px rgba(70, 66, 74, 0.58),
         0px 25px 44.2px -19px rgba(0, 0, 0, 0.67);
@@ -1315,7 +1319,7 @@ select:focus[data-flux-control] {
     border-radius: 24px;
 }
 
-.Business-card .business-box1 svg.box-border{
+.Business-card .business-box1 svg.box-border {
     position: absolute;
     inset: -2px;
     width: calc(100% + 4px);
@@ -1329,7 +1333,7 @@ select:focus[data-flux-control] {
     opacity: 1;
 }
 
-.Business-card .business-box1 svg.box-border path{
+.Business-card .business-box1 svg.box-border path {
     fill: none;
     stroke: #9747ff;
     stroke-width: 2;
@@ -1342,12 +1346,11 @@ select:focus[data-flux-control] {
     animation: drawPath 2s ease forwards infinite;
 }
 
-
-.Business-card .icon-card{
+.Business-card .icon-card {
     border-radius: 14px;
     background: rgba(23, 18, 27, 1);
     box-shadow: inset 0px 5.12px 6.4px 0px rgba(70, 66, 74, 0.58),
-                0px 21.35px 39.1px -16.22px rgba(0, 0, 0, 0.84);
+        0px 21.35px 39.1px -16.22px rgba(0, 0, 0, 0.84);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1356,31 +1359,18 @@ select:focus[data-flux-control] {
 }
 
 .Business-card:hover .icon-card:nth-child(1) img,
-.Business-card:hover .icon-card:nth-child(5) img
-{
+.Business-card:hover .icon-card:nth-child(5) img {
     animation: fadeIn 0.5s ease forwards;
     animation-delay: 1s;
 }
 
 .Business-card:hover .icon-card:nth-child(2) img,
-.Business-card:hover .icon-card:nth-child(4) img
-{
+.Business-card:hover .icon-card:nth-child(4) img {
     animation: fadeIn 0.5s ease forwards;
     animation-delay: 1.5s;
 }
 
-.Business-card:hover .icon-card:nth-child(3) img
-{
+.Business-card:hover .icon-card:nth-child(3) img {
     animation: fadeIn 0.5s ease forwards;
     animation-delay: 2s;
-}
-
-/* ! Styles for resources/views/livewire/web/testimonials.blade.php */
-@keyframes scroll-y {
-    from {
-        transform: translateY(0);
-    }
-    to {
-        transform: translateY(-50%);
-    }
 }

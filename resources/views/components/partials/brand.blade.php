@@ -10,7 +10,7 @@
 
 <div class="pt-1.5  {{ $size }} flex items-center gap-1.5 font-bold" dir="ltr">
     <p>
-        <span class="text-primary">AI</span>
+        <span class="text-accent">AI</span>
         <span class="text-brand">Conic</span>
     </p>
 </div>
