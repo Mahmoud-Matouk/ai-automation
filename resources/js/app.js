@@ -3,6 +3,8 @@ import "swiper/swiper-bundle.css";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import "particles.js/particles";
+import "./faq-bundle.js";
+import "./pricing-bundle.js";
 
 // ! Scripts for resources/views/livewire/web/services-2.blade.php
 const particlesJS = window.particlesJS;

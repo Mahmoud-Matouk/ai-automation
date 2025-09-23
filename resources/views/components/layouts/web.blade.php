@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}"
-    dir="{{ LaravelLocalization::getCurrentLocaleDirection() }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ LaravelLocalization::getCurrentLocaleDirection() }}">
 
 <head>
     @include('components.partials.head')
@@ -15,7 +14,7 @@
     </flux:main>
 
     <livewire:layouts.footer />
-    @vite('resources/js/pricing-bundle.js')
 
 </body>
+
 </html>

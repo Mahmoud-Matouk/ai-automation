@@ -14,6 +14,6 @@ class extends Component {
     <livewire:web.services />
     <livewire:web.benefits />
     <livewire:web.testimonials />
-    <div id="pricing-root"></div>
-    <livewire:web.faq />
+    <div id="pricing"></div>
+    <div id="faqs"></div>
 </div>
