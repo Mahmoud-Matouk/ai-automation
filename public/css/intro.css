@@ -1,0 +1,54 @@
+.iconic-neon-text {
+    background: linear-gradient(
+        to right,
+        #a7baff,
+        #e0e7ff
+    ); /* Blue to white gradient */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 5px rgba(167, 186, 255, 0.7),
+        /* Subtle blue glow */ 0 0 15px rgba(167, 186, 255, 0.5);
+    animation: led-text-glow 2s infinite alternate; /* New LED text animation */
+}
+
+@keyframes led-text-glow {
+    0% {
+        text-shadow: 0 0 5px rgba(167, 186, 255, 0.7),
+            0 0 15px rgba(167, 186, 255, 0.5), 0 0 25px rgba(167, 186, 255, 0.3);
+        opacity: 0.8;
+    }
+    50% {
+        text-shadow: 0 0 8px rgba(167, 186, 255, 1),
+            0 0 20px rgba(167, 186, 255, 0.8), 0 0 30px rgba(167, 186, 255, 0.6);
+        opacity: 1;
+    }
+    100% {
+        text-shadow: 0 0 5px rgba(167, 186, 255, 0.7),
+            0 0 15px rgba(167, 186, 255, 0.5), 0 0 25px rgba(167, 186, 255, 0.3);
+        opacity: 0.8;
+    }
+}
+
+
+/* Reintroducing a subtle glowing-border for the container */
+.glowing-border {
+    position: relative;
+    box-shadow: 0 0 10px rgba(167, 186, 255, 0.2),
+        0 0 20px rgba(167, 186, 255, 0.1); /* Subtle blue glow */
+    animation: subtle-border-glow 4s infinite alternate;
+}
+
+@keyframes subtle-border-glow {
+    0% {
+        box-shadow: 0 0 10px rgba(167, 186, 255, 0.2),
+            0 0 20px rgba(167, 186, 255, 0.1);
+    }
+    50% {
+        box-shadow: 0 0 15px rgba(167, 186, 255, 0.4),
+            0 0 30px rgba(167, 186, 255, 0.2);
+    }
+    100% {
+        box-shadow: 0 0 10px rgba(167, 186, 255, 0.2),
+            0 0 20px rgba(167, 186, 255, 0.1);
+    }
+}
