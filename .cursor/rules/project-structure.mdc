@@ -44,15 +44,38 @@ alwaysApply: true
 - **`resources/views/livewire`**: Stores Livewire Volt components.
 - **`resources/views/pages`**: Holds the main pages of the application, separated by area (e.g., `dash`, `web`).
 
+## Assets (CSS/JS)
+
+- All new JavaScript files should be placed in the `resources/js` directory.
+- All new CSS files should be placed in the `resources/css` directory.
+
+## React Usage
+
+This project utilizes React in two primary ways:
+
+1.  **Inertia.js Pages**: The main application pages are built using React with Inertia.js.
+    *   Client-side rendering is handled by `resources/js/app.tsx`.
+    *   Server-side rendering (SSR) is configured in `resources/js/ssr.tsx`.
+    *   Inertia pages are located in `resources/js/pages/**/*.tsx`.
+    *   React layouts are found in `resources/js/layouts/`.
+
+2.  **Standalone React Components**: Specific interactive sections within traditional Blade views are rendered using React.
+    *   These components are typically imported and rendered into a specific DOM element (e.g., `faq-bundle.js` and `pricing-bundle.js`).
+    *   Reusable React components are located in `resources/js/components/`.
+    *   Custom React hooks are found in `resources/js/hooks/`.
+    *   Utility functions and libraries for React components are in `resources/js/lib/`.
+    *   TypeScript type definitions for React components are in `resources/js/types/`.
+
 ## Component Ordering
 
 When creating or organizing components, adhere to the following structure:
 
-1.  **Pages (`resources/views/pages`)**: The top-level views that represent a full page.
-2.  **Layouts (`resources/views/components/layouts`)**: The main structure of a page.
+1.  **Pages (`resources/views/pages`, `resources/js/pages`)**: The top-level views that represent a full page.
+2.  **Layouts (`resources/views/components/layouts`, `resources/js/layouts`)**: The main structure of a page.
 3.  **Partials (`resources/views/components/partials`)**: Common sections of a layout (e.g., navigation, sidebar).
 4.  **Livewire/Flux Components (`resources/views/livewire`, `resources/views/flux`)**: Interactive and UI components used within pages and partials.
-5.  **UI Components (`resources/views/components/ui`)**: The smallest reusable UI elements.
+5.  **React Components (`resources/js/components`)**: Reusable UI elements for React-driven sections.
+6.  **UI Components (`resources/views/components/ui`)**: The smallest reusable UI elements.
 
 ## Authorization System
 

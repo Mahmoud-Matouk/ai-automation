@@ -1,0 +1,1250 @@
+.cap-style {
+    background: rgba(28, 19, 30, 1);
+    border: 1px solid;
+    border-image-source: linear-gradient(0deg,
+            rgba(49, 49, 49, 0) 0%,
+            #3c3c3c 100%);
+    box-shadow: 0px 4px 5px 0px rgba(0, 0, 0, 0.07);
+}
+
+.service-card {
+    background: linear-gradient(125.58deg,
+            #160e1e 5.25%,
+            rgba(9, 6, 9, 0.79) 106.97%),
+        linear-gradient(0deg,
+            rgba(179, 121, 255, 0.16),
+            rgba(179, 121, 255, 0.16));
+    border: 1px solid;
+
+    border-image-source: linear-gradient(138deg,
+            rgba(43, 30, 70, 0.58) 23.69%,
+            rgba(105, 45, 225, 0) 76.94%);
+
+    -webkit-backdrop-filter: blur(39.099998474121094px);
+    backdrop-filter: blur(39.099998474121094px);
+}
+
+/* Box animations */
+.Web-card .box1,
+.Web-card .box2,
+.Web-card .box3 {
+    background: rgba(23, 18, 27, 1);
+    border: 2px solid;
+    border-image-source: linear-gradient(147.62deg,
+            #9747ff 19.4%,
+            rgba(91, 43, 153, 0) 46.45%);
+    box-shadow:
+        inset 0px 6px 7.5px 0px rgba(70, 66, 74, 0.58),
+        0px 25px 44.2px -19px rgba(0, 0, 0, 0.67);
+
+    overflow: visible;
+}
+
+.Web-card .box1::before,
+.Web-card .box2::before,
+.Web-card .box3::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 24px;
+}
+
+.Web-card .box1 svg.box-border,
+.Web-card .box2 svg.box-border,
+.Web-card .box3 svg.box-border {
+    position: absolute;
+    inset: -2px;
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    opacity: 0;
+    transition: opacity .5s;
+    z-index: 10;
+}
+
+.Web-card:hover .box1 svg.box-border,
+.Web-card:hover .box2 svg.box-border,
+.Web-card:hover .box3 svg.box-border {
+    opacity: 1;
+}
+
+.Web-card .box1 svg.box-border path,
+.Web-card .box2 svg.box-border path,
+.Web-card .box3 svg.box-border path {
+    fill: none;
+    stroke: #9747ff;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+}
+
+.Web-card:hover .box1 svg.box-border path {
+    animation: drawPath 2s ease forwards infinite;
+}
+
+.Web-card:hover .box2 svg.box-border path {
+    animation: drawPath 2s ease forwards infinite .5s;
+}
+
+.Web-card:hover .box3 svg.box-border path {
+    animation: drawPath 2s ease forwards infinite 0.6s;
+}
+
+.main-icon-card {
+    background: rgba(23, 18, 27, 1);
+    border: 3px solid;
+    border-image-source: linear-gradient(198.53deg,
+            #9747ff 14.2%,
+            rgba(91, 43, 153, 0) 87.02%);
+    box-shadow:
+        0px 25px 45.8px -19px rgba(0, 0, 0, 0.53),
+        inset 0px 6px 12.7px 0px rgba(70, 66, 74, 0.58);
+    position: relative;
+    overflow: visible;
+}
+
+.main-icon-card svg.icon-border {
+    position: absolute;
+    inset: -3px;
+    width: calc(100% + 6px);
+    height: calc(100% + 6px);
+    opacity: 0;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.main-icon-card svg.icon-border path {
+    fill: none;
+    stroke: #9747ff;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 314;
+    stroke-dashoffset: 314;
+}
+
+.Digital-card:hover .main-icon-card svg.icon-border {
+    opacity: 1;
+}
+
+.Digital-card:hover .main-icon-card svg.icon-border path {
+    animation: drawPath 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Connecting lines animations */
+.connecting-lines path {
+    fill: none;
+    stroke: #7b61ff;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    opacity: 0.08;
+}
+
+.connecting-lines circle {
+    fill: #7b61ff;
+    opacity: 0;
+    transform: scale(0);
+}
+
+.Digital-card:hover .connecting-lines path {
+    animation: drawPath 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    animation-delay: 0.5s;
+}
+
+.Digital-card:hover .connecting-lines circle {
+    animation: showCircle 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    animation-delay: 1s;
+}
+
+@keyframes drawPath {
+
+    0%,
+    20% {
+        stroke-dashoffset: 314;
+        opacity: 0.5;
+    }
+
+    50%,
+    100% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+    }
+}
+
+@keyframes showCircle {
+
+    0%,
+    20% {
+        opacity: 0;
+        transform: scale(0);
+    }
+
+    50%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Sequential Animation Timing */
+/* Main icon border animation */
+.Digital-card:hover .main-icon-card svg.icon-border {
+    transition: opacity .5s ease-out;
+}
+
+/* Left side connections */
+.Digital-card:hover .connection-group:nth-child(1) path {
+    animation-delay: 0.5s;
+}
+
+.Digital-card:hover .connection-group:nth-child(1) circle {
+    animation-delay: 1s;
+}
+
+.Digital-card:hover .connection-group:nth-child(2) path {
+    animation-delay: 0.7s;
+}
+
+.Digital-card:hover .connection-group:nth-child(2) circle {
+    animation-delay: 1.2s;
+}
+
+.Digital-card:hover .connection-group:nth-child(3) path {
+    animation-delay: 0.9s;
+}
+
+.Digital-card:hover .connection-group:nth-child(3) circle {
+    animation-delay: 1.4s;
+}
+
+/* Right side connections */
+.Digital-card:hover .connection-group:nth-child(4) path {
+    animation-delay: 0.5s;
+}
+
+.Digital-card:hover .connection-group:nth-child(4) circle {
+    animation-delay: 1s;
+}
+
+.Digital-card:hover .connection-group:nth-child(5) path {
+    animation-delay: 0.7s;
+}
+
+.Digital-card:hover .connection-group:nth-child(5) circle {
+    animation-delay: 1.2s;
+}
+
+.Digital-card:hover .connection-group:nth-child(6) path {
+    animation-delay: 0.9s;
+}
+
+.Digital-card:hover .connection-group:nth-child(6) circle {
+    animation-delay: 1.4s;
+}
+
+/* Icon card animations */
+.icon-card {
+    background: rgba(27, 20, 32, 1);
+    border: 0.3px solid rgba(24, 24, 24, 1);
+    box-shadow: 0px 2px 2.4px 0px rgba(255, 255, 255, 0.06) inset;
+    position: relative;
+    overflow: visible;
+}
+
+.icon-card svg.icon-border {
+    position: absolute;
+    inset: -2px;
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    opacity: 0;
+    transition: opacity .5s;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.icon-card svg.icon-border path {
+    fill: none;
+    stroke: #9747ff;
+    stroke-width: 1;
+    stroke-linecap: round;
+    stroke-dasharray: 314;
+    stroke-dashoffset: 314;
+}
+
+.icon-card:hover svg.icon-border {
+    opacity: 1;
+}
+
+/* .icon-card:hover svg.icon-border path {
+    animation: drawPath 2s ease forwards infinite;
+} */
+
+/* Image opacity transitions */
+.icon-card img {
+    opacity: 0.5;
+    transition: opacity .5s ease;
+}
+
+.icon-card:hover img {
+    opacity: 1;
+}
+
+/* Digital card hover effects on icon cards */
+.Digital-card:hover .icon-card svg.icon-border {
+    opacity: 1;
+}
+
+.Digital-card:hover .icon-card svg.icon-border path {
+    animation: drawPath 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    animation-delay: 1.5s;
+}
+
+/* Digital card animations */
+.Digital-card {
+    position: relative;
+    overflow: visible;
+}
+
+.Digital-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    padding: 0.5px;
+    background: linear-gradient(147.62deg,
+            #9747ff 19.4%,
+            rgba(91, 43, 153, 0) 46.45%);
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+/* Main icon card animations */
+.main-icon-card {
+    background: rgba(23, 18, 27, 1);
+    border: 3px solid;
+    border-image-source: linear-gradient(198.53deg,
+            #9747ff 14.2%,
+            rgba(91, 43, 153, 0) 87.02%);
+    box-shadow:
+        0px 25px 45.8px -19px rgba(0, 0, 0, 0.53),
+        inset 0px 6px 12.7px 0px rgba(70, 66, 74, 0.58);
+    position: relative;
+    overflow: visible;
+}
+
+.main-icon-card::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+}
+
+.main-icon-card svg.icon-border {
+    position: absolute;
+    inset: -3px;
+    width: calc(100% + 6px);
+    height: calc(100% + 6px);
+    opacity: 0;
+    transition: opacity .5s;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.Digital-card:hover .main-icon-card svg.icon-border {
+    opacity: 1;
+}
+
+.main-icon-card svg.icon-border path {
+    fill: none;
+    stroke: #9747ff;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+}
+
+.Digital-card:hover .main-icon-card svg.icon-border path {
+    animation: drawPath 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Small icon cards animations */
+.icon-card {
+    background: rgba(27, 20, 32, 1);
+    border: 0.3px solid rgba(24, 24, 24, 1);
+    box-shadow: 0px 2px 2.4px 0px rgba(255, 255, 255, 0.06) inset;
+    position: relative;
+    overflow: visible;
+}
+
+.icon-card::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+}
+
+.icon-card svg.icon-border {
+    position: absolute;
+    inset: -2px;
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    opacity: 0;
+    transition: opacity .5s;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.icon-card:hover svg.icon-border {
+    opacity: 1;
+}
+
+.icon-card svg.icon-border path {
+    fill: none;
+    stroke: #9747ff;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+}
+
+/* .icon-card:hover svg.icon-border path {
+    animation: drawPath 2s ease forwards infinite;
+} */
+
+/* Image opacity transitions */
+.main-icon-card img {
+    opacity: 0.5;
+    transition: opacity .5s ease;
+}
+
+.Digital-card:hover .main-icon-card img {
+    opacity: 1;
+}
+
+.icon-card img {
+    opacity: 0.5;
+    transition: opacity .5s ease;
+}
+
+.icon-card:hover img {
+    opacity: 1;
+}
+
+/* Connecting lines animations */
+.connecting-lines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.connecting-lines g {
+    opacity: 0.08;
+}
+
+.connecting-lines path {
+    fill: none;
+    stroke: #7b61ff;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+}
+
+.connecting-lines circle {
+    fill: #7b61ff;
+    opacity: 0;
+    transform: scale(0);
+    transition: all .5s ease-out;
+}
+
+/* Initial dark state */
+.Digital-card .connecting-lines path {
+    opacity: 0.5;
+    stroke: #7b61ff;
+}
+
+/* Hover animation */
+.Digital-card:hover .connecting-lines g {
+    opacity: 1;
+}
+
+.Digital-card:hover .connecting-lines path {
+    animation: drawPath 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    animation-delay: 0.5s;
+}
+
+.Digital-card:hover .connecting-lines circle {
+    animation: showCircle 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    animation-delay: 1s;
+}
+
+@keyframes drawPath {
+
+    0%,
+    20% {
+        stroke-dashoffset: 314;
+        opacity: 0.5;
+    }
+
+    50%,
+    100% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+    }
+}
+
+@keyframes showCircle {
+
+    0%,
+    20% {
+        opacity: 0;
+        transform: scale(0);
+    }
+
+    50%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Stagger the animations for each connection */
+.Digital-card:hover .connection-group:nth-child(1) path {
+    animation-delay: 0.5s;
+}
+
+.Digital-card:hover .connection-group:nth-child(1) circle {
+    animation-delay: 1s;
+}
+
+.Digital-card:hover .connection-group:nth-child(2) path {
+    animation-delay: 0.7s;
+}
+
+.Digital-card:hover .connection-group:nth-child(2) circle {
+    animation-delay: 1.2s;
+}
+
+.Digital-card:hover .connection-group:nth-child(3) path {
+    animation-delay: 0.9s;
+}
+
+.Digital-card:hover .connection-group:nth-child(3) circle {
+    animation-delay: 1.4s;
+}
+
+.Digital-card:hover .connection-group:nth-child(4) path {
+    animation-delay: 0.5s;
+}
+
+.Digital-card:hover .connection-group:nth-child(4) circle {
+    animation-delay: 1s;
+}
+
+.Digital-card:hover .connection-group:nth-child(5) path {
+    animation-delay: 0.7s;
+}
+
+.Digital-card:hover .connection-group:nth-child(5) circle {
+    animation-delay: 1.2s;
+}
+
+.Digital-card:hover .connection-group:nth-child(6) path {
+    animation-delay: 0.9s;
+}
+
+.Digital-card:hover .connection-group:nth-child(6) circle {
+    animation-delay: 1.4s;
+}
+
+/* Social card animations */
+.rotating-circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.5;
+    transform-origin: center;
+}
+
+.social-icon {
+    background: rgba(27, 20, 32, 1);
+    border: 0.3px solid rgba(24, 24, 24, 1);
+    box-shadow: 0px 2px 2.4px 0px rgba(255, 255, 255, 0.06) inset;
+}
+
+.social-icon img {
+    opacity: 0.5;
+    transition: opacity .5s ease;
+}
+
+.send-button {
+    opacity: 0.5;
+    transition: opacity .5s ease;
+}
+
+.main-image-card {
+    position: relative;
+    border-radius: 16px;
+    overflow: visible;
+}
+
+.main-image-card svg.image-border {
+    position: absolute;
+    inset: -2px;
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    opacity: 0;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.main-image-card svg.image-border path {
+    fill: none;
+    stroke: #9747ff;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 314;
+    stroke-dashoffset: 314;
+}
+
+.Social-card:hover .main-image-card svg.image-border {
+    opacity: 1;
+}
+
+.Social-card:hover .main-image-card svg.image-border path {
+    animation: drawPath 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.Social-card:hover .rotating-circle {
+    opacity: 1;
+    animation: rotateInPlace 4s linear infinite;
+}
+
+.Social-card:hover .social-icon img {
+    opacity: 1;
+}
+
+.Social-card:hover .send-button {
+    opacity: 1;
+}
+
+@keyframes rotateInPlace {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* Box animations */
+.SEO-card .SEO-box1,
+.SEO-card .SEO-box2,
+.SEO-card .SEO-box3 {
+    background: rgba(23, 18, 27, 1);
+    border: 2px solid;
+    border-image-source: linear-gradient(147.62deg,
+            #9747ff 19.4%,
+            rgba(91, 43, 153, 0) 46.45%);
+    box-shadow:
+        inset 0px 6px 7.5px 0px rgba(70, 66, 74, 0.58),
+        0px 25px 44.2px -19px rgba(0, 0, 0, 0.67);
+
+    overflow: visible;
+}
+
+.SEO-card .SEO-box1::before,
+.SEO-card .SEO-box2::before,
+.SEO-card .SEO-box3::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 24px;
+}
+
+.SEO-card .SEO-box1 svg.box-border,
+.SEO-card .SEO-box2 svg.box-border,
+.SEO-card .SEO-box3 svg.box-border {
+    position: absolute;
+    inset: -2px;
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    opacity: 0;
+    transition: opacity .5s;
+    z-index: 10;
+}
+
+.SEO-card:hover .SEO-box1 svg.box-border,
+.SEO-card:hover .SEO-box2 svg.box-border,
+.SEO-card:hover .SEO-box3 svg.box-border {
+    opacity: 1;
+}
+
+.SEO-card .SEO-box1 svg.box-border path,
+.SEO-card .SEO-box2 svg.box-border path,
+.SEO-card .SEO-box3 svg.box-border path {
+    fill: none;
+    stroke: #9747ff;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+}
+
+.SEO-card:hover .SEO-box1 svg.box-border path {
+    animation: drawPath 2s ease forwards infinite;
+}
+
+.SEO-card:hover .SEO-box2 svg.box-border path {
+    animation: drawPath 2s ease forwards infinite .5s;
+}
+
+.SEO-card:hover .SEO-box3 svg.box-border path {
+    animation: drawPath 2s ease forwards infinite 0.6s;
+}
+
+/* SEO Card Animations */
+@keyframes typing {
+    0% {
+        width: 0;
+    }
+
+    50%,
+    100% {
+        width: 100%;
+    }
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        border-color: transparent;
+    }
+
+    50% {
+        border-color: #51415e;
+    }
+}
+
+.SEO-box2 .typing-text {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid #51415e;
+    width: 0;
+}
+
+.SEO-card:hover .SEO-box2 .typing-text {
+    animation:
+        typing 2s steps(6) infinite,
+        blink 0.75s step-end infinite;
+}
+
+.SEO-box1,
+.SEO-box2,
+.SEO-box3 {
+    position: relative;
+    overflow: visible;
+}
+
+.SEO-box1 svg,
+.SEO-box2 svg,
+.SEO-box3 svg {
+    position: absolute;
+    inset: -2px;
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    opacity: 0;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.SEO-box1 svg path,
+.SEO-box2 svg path,
+.SEO-box3 svg path {
+    fill: none;
+    stroke: #9747ff;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 314;
+    stroke-dashoffset: 314;
+}
+
+.SEO-card .SEO-box2 img {
+    opacity: 0.5;
+}
+
+.SEO-card:hover .SEO-box2 img {
+    opacity: 1;
+}
+
+.SEO-card:hover .SEO-box2 svg {
+    opacity: 1;
+}
+
+.SEO-card:hover .SEO-box2 svg path {
+    animation: drawPath 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.SEO-card:hover .SEO-box1 svg {
+    opacity: 1;
+}
+
+.SEO-card:hover .SEO-box1 svg path {
+    animation: drawPath 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    animation-delay: 0.5s;
+}
+
+.SEO-card:hover .SEO-box3 svg {
+    opacity: 1;
+}
+
+.SEO-card:hover .SEO-box3 svg path {
+    animation: drawPath 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    animation-delay: 1s;
+}
+
+/* Identity Design Card Animations */
+.Identity-card {
+    position: relative;
+    overflow: visible;
+}
+
+.Identity-card .identity-icon-bg {
+    background: rgba(32, 25, 38, 1);
+    border-radius: 7px;
+    width: 44px;
+    height: 42px;
+    opacity: 0.5;
+    transition: opacity .5s ease;
+}
+
+.Identity-card:hover .identity-icon-bg:nth-child(1) {
+    opacity: 1;
+    transition-delay: 0.5s;
+}
+
+.Identity-card:hover .identity-icon-bg:nth-child(2) {
+    opacity: 1;
+    transition-delay: 0.7s;
+}
+
+.Identity-card:hover .identity-icon-bg {
+    opacity: 1;
+    transition-delay: 0.8s;
+}
+
+.Identity-card .main-icon-card {
+    background: rgba(23, 18, 27, 1);
+    border: 3px solid;
+    border-image-source: linear-gradient(198.53deg,
+            #9747ff 14.2%,
+            rgba(91, 43, 153, 0) 87.02%);
+    box-shadow:
+        0px 25px 45.8px -19px rgba(0, 0, 0, 0.53),
+        inset 0px 6px 12.7px 0px rgba(70, 66, 74, 0.58);
+    position: relative;
+    overflow: visible;
+}
+
+.Identity-card:hover .main-icon-card svg.icon-border {
+    opacity: 1;
+}
+
+.Identity-card:hover .main-icon-card svg.icon-border path {
+    animation: drawPath 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.Identity-card .main-icon-card img {
+    opacity: 0.5;
+    transition: opacity .5s ease;
+}
+
+.Identity-card:hover .main-icon-card img {
+    opacity: 1;
+}
+
+.Identity-card .brand-logo,
+.Identity-card .typography-icon {
+    opacity: 0.5;
+    transition: opacity .5s ease;
+}
+
+.Identity-card:hover .brand-logo {
+    opacity: 1;
+    transition-delay: 1.2s;
+}
+
+.Identity-card:hover .typography-icon {
+    opacity: 1;
+    transition-delay: 1.5s;
+}
+
+/* Video Production Card Animations */
+.Video-card {
+    position: relative;
+    overflow: visible;
+}
+
+.Video-card .video-frame {
+    background: rgba(23, 18, 27, 1);
+    border: 2px solid;
+    border-image-source: linear-gradient(147.62deg,
+            #9747ff 19.4%,
+            rgba(91, 43, 153, 0) 46.45%);
+    box-shadow:
+        inset 0px 6px 7.5px 0px rgba(70, 66, 74, 0.58),
+        0px 25px 44.2px -19px rgba(0, 0, 0, 0.67);
+    position: relative;
+    overflow: visible;
+    border-radius: 24px;
+}
+
+.video-recording-card {
+    background: rgba(23, 18, 27, 1);
+    border: 0.98px solid rgba(34, 23, 43, 1);
+    border-radius: 38px;
+    padding: 10px 12px;
+    position: relative;
+    width: 100%;
+    opacity: 0.5;
+    transition: opacity .5s ease;
+}
+
+.Video-card:hover .video-recording-card {
+    opacity: 1;
+}
+
+.pulses-container {
+    position: relative;
+    width: 100%;
+    height: 24px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.pulses {
+    opacity: 1;
+    height: 18px;
+    width: 100%;
+    position: relative;
+}
+
+.pulses path {
+    fill: transparent;
+    stroke: currentColor;
+    stroke-width: 1;
+}
+
+.pulses-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background-color: #b379ff;
+    mix-blend-mode: color-dodge;
+    z-index: 1;
+    opacity: 0.5;
+}
+
+.Video-card:hover .pulses-overlay {
+    animation: revealColor 8s linear infinite;
+}
+
+@keyframes revealColor {
+    0% {
+        width: 0;
+    }
+
+    100% {
+        width: 100%;
+    }
+}
+
+.seeker {
+    width: 15px;
+    height: 60px;
+    opacity: 0;
+    transition: opacity .5s ease;
+    z-index: 2;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 0;
+}
+
+.Video-card:hover .seeker {
+    opacity: 1;
+    animation: seekerMove 8s linear infinite;
+}
+
+@keyframes seekerMove {
+    0% {
+        left: 0;
+    }
+
+    100% {
+        left: calc(100% - 15px);
+    }
+}
+
+.Video-card .video-quality,
+.Video-card .video-LR,
+.Video-card .video-time {
+    opacity: 0.1;
+    transition: opacity .5s ease;
+}
+
+.Video-card:hover .video-quality {
+    opacity: 1;
+    animation: fadeIn .5s ease forwards;
+    animation-delay: 0.5s;
+}
+
+.Video-card:hover .video-LR {
+    opacity: 1;
+    animation: fadeIn .5s ease forwards;
+    animation-delay: 0.7s;
+}
+
+.Video-card:hover .video-time {
+    opacity: 1;
+    animation: fadeIn .5s ease forwards;
+    animation-delay: 0.9s;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0.1;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.Video-card .video-frame svg.frame-border {
+    position: absolute;
+    inset: -2px;
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    opacity: 0;
+    transition: opacity .5s;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.Video-card:hover .video-frame svg.frame-border {
+    opacity: 1;
+}
+
+.Video-card .video-frame svg.frame-border path {
+    fill: none;
+    stroke: #9747ff;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 314;
+    stroke-dashoffset: 314;
+}
+
+.Video-card:hover .video-frame svg.frame-border path {
+    animation: drawPath 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.Video-card .play-button {
+    opacity: 0.5;
+    transition: opacity .5s ease;
+}
+
+.Video-card:hover .play-button {
+    opacity: 1;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Business Development Card Animations */
+.Business-card {
+    position: relative;
+    overflow: visible;
+}
+
+.Business-card .chart-border {
+    position: absolute;
+    inset: -2px;
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    opacity: 0;
+    transition: opacity .5s;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.Business-card:hover .chart-border {
+    opacity: 1;
+}
+
+.Business-card .chart-border path {
+    fill: none;
+    stroke: #9747ff;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 314;
+    stroke-dashoffset: 314;
+}
+
+.Business-card:hover .chart-border path {
+    animation: drawPath 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.Business-card .growth-chart {
+    opacity: 0.5;
+    transition: opacity .5s ease;
+}
+
+.Business-card:hover .growth-chart {
+    opacity: 1;
+}
+
+/* Common styles for all new cards */
+.Identity-card,
+.Video-card,
+.Business-card {
+    background: linear-gradient(125.58deg,
+            #160e1e 5.25%,
+            rgba(9, 6, 9, 0.79) 106.97%),
+        linear-gradient(0deg,
+            rgba(179, 121, 255, 0.16),
+            rgba(179, 121, 255, 0.16));
+    border: 1px solid;
+    border-image-source: linear-gradient(138deg,
+            rgba(43, 30, 70, 0.58) 23.69%,
+            rgba(105, 45, 225, 0) 76.94%);
+    -webkit-backdrop-filter: blur(39.099998474121094px);
+    backdrop-filter: blur(39.099998474121094px);
+}
+
+.Identity-card:hover,
+.Video-card:hover,
+.Business-card:hover {
+    transform: translateY(-5px);
+    transition: transform .5s ease;
+}
+
+.Identity-card .card-content,
+.Video-card .card-content,
+.Business-card .card-content {
+    transition: all .5s ease;
+}
+
+.Identity-card:hover .card-content,
+.Video-card:hover .card-content,
+.Business-card:hover .card-content {
+    transform: scale(1.02);
+}
+
+.Business-card .business-box1 {
+    background: rgba(23, 18, 27, 1);
+    border: 2px solid;
+    border-image-source: linear-gradient(147.62deg,
+            #9747ff 19.4%,
+            rgba(91, 43, 153, 0) 46.45%);
+    box-shadow:
+        inset 0px 6px 7.5px 0px rgba(70, 66, 74, 0.58),
+        0px 25px 44.2px -19px rgba(0, 0, 0, 0.67);
+
+    overflow: visible;
+}
+
+.Business-card .business-box1::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 24px;
+}
+
+.Business-card .business-box1 svg.box-border {
+    position: absolute;
+    inset: -2px;
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    opacity: 0;
+    transition: opacity .5s;
+    z-index: 10;
+}
+
+.Business-card:hover .business-box1 svg.box-border {
+    opacity: 1;
+}
+
+.Business-card .business-box1 svg.box-border path {
+    fill: none;
+    stroke: #9747ff;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+}
+
+.Business-card:hover .business-box1 svg.box-border path {
+    animation: drawPath 2s ease forwards infinite;
+}
+
+.Business-card .icon-card {
+    border-radius: 14px;
+    background: rgba(23, 18, 27, 1);
+    box-shadow: inset 0px 5.12px 6.4px 0px rgba(70, 66, 74, 0.58),
+        0px 21.35px 39.1px -16.22px rgba(0, 0, 0, 0.84);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 92px;
+    height: 92px;
+}
+
+.Business-card:hover .icon-card:nth-child(1) img,
+.Business-card:hover .icon-card:nth-child(5) img {
+    animation: fadeIn 0.5s ease forwards;
+    animation-delay: 1s;
+}
+
+.Business-card:hover .icon-card:nth-child(2) img,
+.Business-card:hover .icon-card:nth-child(4) img {
+    animation: fadeIn 0.5s ease forwards;
+    animation-delay: 1.5s;
+}
+
+.Business-card:hover .icon-card:nth-child(3) img {
+    animation: fadeIn 0.5s ease forwards;
+    animation-delay: 2s;
+}

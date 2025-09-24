@@ -7,9 +7,9 @@ new class extends Component {
 }; ?>
 
 <div id="home" class="relative flex flex-col h-screen bg-gray-900 glowing-border">
-    <canvas id="intro-particles" style="position:absolute;inset:0;width:100%;height:100%;opacity:0.5" width="1018" height="1222"></canvas>
-    <img class="absolute inset-0 w-full h-full object-cover z-0" loading="lazy"
-        src="{{ asset('app/web/home/who/back.png') }}" alt="background image">
+    <div id="particles-js" class="absolute inset-0 w-full h-full opacity-50"></div>
+    {{-- <img class="absolute inset-0 w-full h-full object-cover z-0" loading="lazy"
+        src="{{ asset('app/web/home/intro/back.png') }}" alt="background image"> --}}
     <!-- Gradient Overlay (subtle top-center light) -->
     <div class="absolute inset-0 z-10"
         style="background: radial-gradient(circle at center top, rgba(100, 150, 255, 0.05) 0%, rgba(4, 7, 13, 0.8) 50%, rgba(4, 7, 13, 1) 100%);">
@@ -24,28 +24,30 @@ new class extends Component {
     </main>
 
     <section class="relative w-full my-12 md:my-[120px] overflow-hidden">
-        <div class="container grid grid-cols-2 lg:grid-cols-6 gap-8 relative z-10">
+        <div class="container grid grid-cols-1 md:grid-cols-2 gap-8 relative z-10">
             <!-- Placeholder Card 1 -->
-            <div class="service-card group col-span-2 lg:col-span-3 relative w-full h-[419px] rounded-3xl">
+            <div class="service-card group relative w-full h-[419px] rounded-3xl">
                 <div class="relative h-full w-full">
                     <img loading="lazy" class="w-full h-full object-cover rounded-3xl"
                         src="{{ asset('app/web/home/services/s1back.png') }}" alt="background image">
                 </div>
                 <div class="card-content absolute inset-0 p-6">
                     <h3 class="text-[#DCDCDC] text-lg md:text-2xl font-bold mb-4">Placeholder Service 1</h3>
-                    <p class="text-[#DCDCDC] text-sm md:text-base font-medium">Description for placeholder service 1.</p>
+                    <p class="text-[#DCDCDC] text-sm md:text-base font-medium">Description for placeholder service 1.
+                    </p>
                 </div>
             </div>
 
             <!-- Placeholder Card 2 -->
-            <div class="service-card group col-span-2 lg:col-span-3 relative w-full h-[419px] rounded-3xl">
+            <div class="service-card group relative w-full h-[419px] rounded-3xl">
                 <div class="relative h-full w-full">
                     <img loading="lazy" class="w-full h-full object-cover rounded-3xl"
                         src="{{ asset('app/web/home/services/back2.png') }}" alt="background image">
                 </div>
                 <div class="card-content absolute inset-0 p-6">
                     <h3 class="text-[#DCDCDC] text-lg md:text-2xl font-bold mb-4">Placeholder Service 2</h3>
-                    <p class="text-[#DCDCDC] text-sm md:text-base font-medium">Description for placeholder service 2.</p>
+                    <p class="text-[#DCDCDC] text-sm md:text-base font-medium">Description for placeholder service 2.
+                    </p>
                 </div>
             </div>
         </div>
