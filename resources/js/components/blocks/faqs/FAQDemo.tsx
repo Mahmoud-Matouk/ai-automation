@@ -1,14 +1,23 @@
-import { FAQ } from '../../ui/faq-tabs';
+import MagneticTabs, { MagneticTabItem } from '../../ui/magnetic-tabs';
+import { FAQItem } from '../../ui/faq-tabs';
+
+interface FAQData {
+    question: string;
+    answer: string;
+}
 
 const FAQDemo = () => {
-    const categories = {
+    const title = "Frequently Asked Questions";
+    const subtitle = "Let's answer some questions";
+
+    const categories: Record<string, string> = {
         "web-dev": "Web Development",
         "mobile-dev": "Mobile Development",
         "ui-ux": "UI/UX Design",
         "copywriting": "Copywriting"
     };
 
-    const faqData = {
+    const faqData: Record<string, FAQData[]> = {
         "web-dev": [
             {
                 question: "What is web development?",
@@ -99,13 +108,31 @@ const FAQDemo = () => {
         ]
     };
 
+    const categoryKeys = Object.keys(categories);
+
+    const magneticTabItems: MagneticTabItem[] = Object.entries(categories).map(([key, label]) => ({
+        value: key,
+        label: label,
+        content: (
+            <div className="space-y-4">
+                {faqData[key as keyof typeof faqData].map((faq: FAQData, index: number) => (
+                    <FAQItem key={index} question={faq.question} answer={faq.answer} />
+                ))}
+            </div>
+        ),
+    }));
+
     return (
-        <div className="min-h-screen">
-            <FAQ
-                title="Frequently Asked Questions"
-                subtitle="Let's answer some questions"
-                categories={categories}
-                faqData={faqData}
+        <div className="min-h-screen flex flex-col items-center justify-center">
+            <h2 className="mb-8 text-5xl font-bold text-foreground">{title}</h2>
+            <span className="mb-8 bg-gradient-to-r from-primary to-primary/60 bg-clip-text font-medium text-transparent">
+                {subtitle}
+            </span>
+            <MagneticTabs
+                items={magneticTabItems}
+                defaultValue={categoryKeys[0]}
+                indicatorPadding={8}
+                className="max-w-3xl w-full"
             />
         </div>
     );

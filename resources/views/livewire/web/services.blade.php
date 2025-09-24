@@ -10,8 +10,8 @@ new class extends Component {
     <div class="container relative inset-0  z-10">
         <div id="particles3-js" class="absolute top-0 left-1/2 -translate-x-1/2 z-0 w-1/2 h-[90%] my-auto">
         </div>
-        <img class="absolute inset-0 w-full h-full object-cover" loading="lazy"
-            src="{{ asset('app/web/home/who/back.png') }}" alt="background image">
+        {{-- <img class="absolute inset-0 w-full h-full object-cover" loading="lazy"
+            src="{{ asset('app/web/home/who/back.png') }}" alt="background image"> --}}
 
         <div class="relative w-full h-full flex flex-col justify-center items-center z-10 pt-[55px] pb-[127px]">
             <h3
