@@ -2,10 +2,12 @@ import Swiper from "swiper/bundle";
 import "swiper/swiper-bundle.css";
 import AOS from "aos";
 import "aos/dist/aos.css";
+import "particles.js/particles";
+
 import "./web/faq-bundle.js";
 import "./web/pricing-bundle.js";
 import "./web/about-bundle.js";
-import "particles.js/particles";
+import "./web/intro-card.js";
 
 // const particlesJS = window.particlesJS;
 

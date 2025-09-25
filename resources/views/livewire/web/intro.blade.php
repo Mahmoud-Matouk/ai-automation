@@ -6,14 +6,14 @@ new class extends Component {
     //
 }; ?>
 
-<div id="home" class="relative flex flex-col h-screen bg-gray-900 glowing-border">
+<div id="home" class="relative flex flex-col h-screen glowing-border">
     <div id="particles-js" class="absolute inset-0 w-full h-full opacity-50"></div>
     {{-- <img class="absolute inset-0 w-full h-full object-cover z-0" loading="lazy"
         src="{{ asset('app/web/home/intro/back.png') }}" alt="background image"> --}}
     <!-- Gradient Overlay (subtle top-center light) -->
-    <div class="absolute inset-0 z-10"
+    {{-- <div class="absolute inset-0 z-10"
         style="background: radial-gradient(circle at center top, rgba(100, 150, 255, 0.05) 0%, rgba(4, 7, 13, 0.8) 50%, rgba(4, 7, 13, 1) 100%);">
-    </div>
+    </div>iv --}}
     <main class="flex-grow flex items-center justify-center text-center relative z-20 px-4 py-24">
         <div class="flex flex-col items-center">
             <div class="text-lg text-gray-400 mb-8">Introducing</div>
