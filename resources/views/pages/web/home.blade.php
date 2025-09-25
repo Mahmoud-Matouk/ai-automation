@@ -10,6 +10,7 @@ class extends Component {
 
 <div class="bg-gray overflow-hidden">
     <livewire:web.intro />
+    <div id="about"></div>
     <livewire:web.services />
     <livewire:web.testimonials />
     <div id="pricing"></div>
