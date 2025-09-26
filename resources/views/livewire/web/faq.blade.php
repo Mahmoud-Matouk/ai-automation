@@ -14,7 +14,10 @@ new class extends Component {
                 <span>FAQ'S</span>
             </div>
             <h2 class="text-4xl sm:text-5xl font-bold text-white mt-4">
-                Frequently Asked <em class="font-light italic text-gray-400">Questions</em>
+                <span
+                    class="bg-[linear-gradient(to_right,white_40%,#869af3_55%,#deb264_85%)] bg-clip-text text-transparent">
+                    Frequently Asked Questions
+                </span>
             </h2>
             <p class="mt-4 text-lg text-gray-400">
                 Find quick answers to the most common support questions.

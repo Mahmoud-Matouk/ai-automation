@@ -72,7 +72,9 @@ export function Pricing({
         <div className="container min-h-screen py-20">
             <div className="text-center space-y-4 mb-12">
                 <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">
-                    {title}
+                    <span className="bg-[linear-gradient(to_right,white_40%,#869af3_55%,#deb264_85%)] bg-clip-text text-transparent">
+                        {title}
+                    </span>
                 </h2>
                 <p className="text-muted-foreground text-lg whitespace-pre-line">
                     {description}

@@ -91,7 +91,9 @@ new class extends Component {
                 </div>
 
                 <h2 class="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold tracking-tighter mt-5">
-                    What our users say
+                    <span class="bg-[linear-gradient(to_right,white_40%,#869af3_55%,#deb264_85%)] bg-clip-text text-transparent">
+                        What our users say
+                    </span>
                 </h2>
                 <p class="text-center mt-5 opacity-75">
                     See what our customers have to say about us.

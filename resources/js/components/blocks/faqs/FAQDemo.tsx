@@ -124,7 +124,11 @@ const FAQDemo = () => {
 
     return (
         <div className="min-h-screen flex flex-col items-center justify-center">
-            <h2 className="mb-8 text-5xl font-bold text-foreground">{title}</h2>
+            <h2 className="mb-8 text-5xl font-bold text-foreground">
+                <span className="bg-[linear-gradient(to_right,white_40%,#869af3_55%,#deb264_85%)] bg-clip-text text-transparent">
+                    {title}
+                </span>
+            </h2>
             <span className="mb-8 bg-gradient-to-r from-primary to-primary/60 bg-clip-text font-medium text-transparent">
                 {subtitle}
             </span>

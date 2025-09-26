@@ -22,7 +22,10 @@ new class extends Component {
             <div class=" flex flex-col items-center gap-y-4" data-aos="fade-down">
                 <h3
                     class="text-2xl md:text-[56px] md:leading-[120%] text-center lg:w-9/12 xl:w-11/12  font-extrabold text-[#DCDCDC]">
-                    {{ __('front.home.service.head') }}
+                    <span
+                        class="bg-[linear-gradient(to_right,white_40%,#869af3_55%,#deb264_85%)] bg-clip-text text-transparent">
+                        {{ __('front.home.service.head') }}
+                    </span>
                 </h3>
                 <h3
                     class="text-base md:text-xl md:leading-[150%] lg:w-7/12 xl:w-8/12  text-center font-medium text-[#DCDCDC]">
