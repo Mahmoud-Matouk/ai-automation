@@ -3,14 +3,13 @@ import "swiper/swiper-bundle.css";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import "particles.js/particles";
-
-import "./web/faq-bundle.js";
-import "./web/pricing-bundle.js";
-import "./web/intro-card.js";
-import "./web/spotlight.js";
-import "./web/pulse-card.js";
-import * as magicBento from './web/magic-bento.js';
 import { gsap } from 'gsap';
+
+import "./web/intro.js";
+import "./web/about.js";
+import "./web/pricing-bundle.js";
+import "./web/faq-bundle.js";
+import * as magicBento from './web/services.js';
 
 // const particlesJS = window.particlesJS;
 

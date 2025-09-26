@@ -1,12 +1,10 @@
 @import 'tailwindcss';
 @import '../../vendor/livewire/flux/dist/flux.css';
 
-@import './web/testimonials.css';
-@import './web/services.css';
 @import './web/intro.css';
-@import './web/intro-card.css';
-@import './magic_bento.css';
-@import './web/pulse-card.css';
+@import './web/about.css';
+@import './web/services.css';
+@import './web/testimonials.css';
 
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';

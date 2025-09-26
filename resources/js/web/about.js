@@ -1,3 +1,4 @@
+// ! pulse card trial spin animation effect
 document.addEventListener('livewire:init', function () {
     const pulseCards = document.querySelectorAll('.pulse-card');
 
@@ -25,17 +26,5 @@ document.addEventListener('livewire:init', function () {
 
         movingBorder.appendChild(conicGradient);
         card.appendChild(movingBorder);
-
-        card.addEventListener('mouseenter', () => {
-            // Use the --card-color from the element's style, or default to primary/secondary
-            const cardColorStyle = getComputedStyle(card).getPropertyValue('--card-color').trim();
-            if (cardColorStyle) {
-                color = cardColorStyle;
-            } else {
-                // Alternate between primary and secondary colors for cards without a specific color
-                color = card.classList.contains('pulse-card-secondary') ? 'var(--color-secondary-500)' : 'var(--color-primary-500)';
-            }
-            conicGradient.style.background = `conic-gradient(from 0deg at 50% 50%, transparent 0deg, transparent 340deg, ${color} 360deg)`;
-        });
     });
 });
