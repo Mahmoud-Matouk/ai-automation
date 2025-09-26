@@ -5,6 +5,7 @@
 @import './web/services.css';
 @import './web/intro.css';
 @import './web/intro-card.css';
+@import './magic_bento.css';
 @import './web/pulse-card.css';
 
 @source '../views';

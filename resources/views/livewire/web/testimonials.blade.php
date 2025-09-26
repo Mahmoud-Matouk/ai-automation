@@ -83,11 +83,11 @@ new class extends Component {
 }; ?>
 
 <div>
-    <section id="testimonials" class="bg-background my-20 relative">
+    <section id="testimonials" class=" my-20 relative">
         <div class="container z-10 mx-auto">
             <div class="flex flex-col items-center justify-center max-w-[540px] mx-auto">
                 <div class="flex justify-center">
-                    <div class="border py-1 px-4 rounded-lg">Testimonials</div>
+
                 </div>
 
                 <h2 class="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold tracking-tighter mt-5">
@@ -108,7 +108,7 @@ new class extends Component {
                         style="animation: scroll-y 15s linear infinite;">
                         @foreach (range(1, 2) as $_)
                             @foreach ($this->firstColumn() as $testimonial)
-                                <div class="p-10 rounded-3xl border shadow-lg shadow-primary/10 w-full">
+                                <div class="p-10 rounded-3xl border shadow-lg shadow-primary/10 w-full testimonial-card">
                                     <div>{{ $testimonial['text'] }}</div>
                                     <div class="flex items-center gap-2 mt-5">
                                         <img width="40" height="40" src="{{ $testimonial['image'] }}"
@@ -132,7 +132,7 @@ new class extends Component {
                         style="animation: scroll-y 19s linear infinite;">
                         @foreach (range(1, 2) as $_)
                             @foreach ($this->secondColumn() as $testimonial)
-                                <div class="p-10 rounded-3xl border shadow-lg shadow-primary/10 w-full">
+                                <div class="p-10 rounded-3xl border shadow-lg shadow-primary/10 w-full testimonial-card">
                                     <div>{{ $testimonial['text'] }}</div>
                                     <div class="flex items-center gap-2 mt-5">
                                         <img width="40" height="40" src="{{ $testimonial['image'] }}"
@@ -156,7 +156,7 @@ new class extends Component {
                         style="animation: scroll-y 17s linear infinite;">
                         @foreach (range(1, 2) as $_)
                             @foreach ($this->thirdColumn() as $testimonial)
-                                <div class="p-10 rounded-3xl border shadow-lg shadow-primary/10 w-full">
+                                <div class="p-10 rounded-3xl border shadow-lg shadow-primary/10 w-full testimonial-card">
                                     <div>{{ $testimonial['text'] }}</div>
                                     <div class="flex items-center gap-2 mt-5">
                                         <img width="40" height="40" src="{{ $testimonial['image'] }}"

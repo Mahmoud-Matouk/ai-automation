@@ -130,3 +130,34 @@
         transform: translateY(-50%);
     }
 }
+
+.testimonial-card {
+    background: rgba(17, 24, 39, 0.5); /* semi-transparent dark background */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 1rem;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid transparent;
+}
+
+.testimonial-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 1rem;
+    border: 1px solid transparent;
+    background: linear-gradient(120deg, rgba(134, 154, 243, 0.3), rgba(222, 178, 100, 0.3)) border-box;
+    -webkit-mask:
+        linear-gradient(#fff 0 0) padding-box,
+        linear-gradient(#fff 0 0);
+    mask:
+        linear-gradient(#fff 0 0) padding-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: destination-out;
+    mask-composite: exclude;
+    z-index: -1;
+}
