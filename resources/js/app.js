@@ -9,6 +9,8 @@ import "./web/pricing-bundle.js";
 import "./web/intro-card.js";
 import "./web/spotlight.js";
 import "./web/pulse-card.js";
+import * as magicBento from './web/magic-bento.js';
+import { gsap } from 'gsap';
 
 // const particlesJS = window.particlesJS;
 
@@ -19,6 +21,8 @@ import "./web/pulse-card.js";
 // ..
 AOS.init();
 window.Swiper = Swiper;
+window.magicBento = magicBento;
+window.gsap = gsap;
 
 // const iconSwiper = new Swiper(".icons-swiper", {
 //     loop: true,
