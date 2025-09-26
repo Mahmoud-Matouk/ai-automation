@@ -9,9 +9,8 @@ class extends Component {
 }; ?>
 
 <div class="bg-gray overflow-hidden">
-    {{-- <livewire:web.intro /> --}}
-    <livewire:web.intro-2 />
-    <div id="about"></div>
+    <livewire:web.intro />
+    <livewire:web.about />
     <livewire:web.services />
     <livewire:web.testimonials />
     <div id="pricing"></div>

@@ -6,51 +6,54 @@ new class extends Component {
     //
 }; ?>
 
-<div id="home" class="relative flex flex-col h-screen glowing-border">
-    <div id="particles-js" class="absolute inset-0 w-full h-full opacity-50"></div>
-    {{-- <img class="absolute inset-0 w-full h-full object-cover z-0" loading="lazy"
-        src="{{ asset('app/web/home/intro/back.png') }}" alt="background image"> --}}
-    <!-- Gradient Overlay (subtle top-center light) -->
-    {{-- <div class="absolute inset-0 z-10"
-        style="background: radial-gradient(circle at center top, rgba(100, 150, 255, 0.05) 0%, rgba(4, 7, 13, 0.8) 50%, rgba(4, 7, 13, 1) 100%);">
-    </div>iv --}}
-    <main class="flex-grow flex items-center justify-center text-center relative z-20 px-4 py-24">
-        <div class="flex flex-col items-center">
-            <div class="text-lg text-gray-400 mb-8">Introducing</div>
-            <h1 class="text-8xl font-bold iconic-neon-text mb-4">Aiconic</h1>
-            <p class="text-2xl text-gray-300 mb-12">The world's best login box, <br> No-Code & Open-Source.</p>
-            <x-ui.call-action class="mt-12" />
-        </div>
-    </main>
+<div id="home" class="relative text-white overflow-hidden">
+    <div id="spotlight-container" class="absolute inset-0"></div>
+    <div class="absolute inset-0 bg-grid-pattern opacity-10"></div>
+    <div
+        class="absolute top-0 left-0 w-96 h-96 bg-primary-700 rounded-full mix-blend-lighten filter blur-3xl opacity-20">
+    </div>
+    <div
+        class="absolute bottom-0 right-0 w-96 h-96 bg-secondary-700 rounded-full mix-blend-lighten filter blur-3xl opacity-20">
+    </div>
 
-    <section class="relative w-full my-12 md:my-[120px] overflow-hidden">
-        <div class="container grid grid-cols-1 md:grid-cols-2 gap-8 relative z-10">
-            <!-- Placeholder Card 1 -->
-            <div class="service-card group relative w-full h-[419px] rounded-3xl">
-                <div class="relative h-full w-full">
-                    <img loading="lazy" class="w-full h-full object-cover rounded-3xl"
-                        src="{{ asset('app/web/home/services/s1back.png') }}" alt="background image">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32 relative z-10">
+        <div class="flex flex-col lg:flex-row items-center justify-between gap-16">
+
+            <!-- Left Content -->
+            <div class="lg:w-1/2 text-center lg:text-left">
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight mb-6">
+                    Turning Business into <br />
+                    <span class="bg-[linear-gradient(to_right,white_40%,#869af3_55%,#deb264_85%)] bg-clip-text text-transparent">
+                        AI-Powered Machine.
+                    </span>
+                </h1>
+                <p class="text-lg md:text-xl text-white mb-10 max-w-xl mx-auto lg:mx-0 indent-10">
+                    <span class="text-stone-400">A result-focused design partner to help you</span>
+                    automate workflows, optimize operations,
+                    <span class="text-stone-400">and scale faster</span>
+                    with AI solutions.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-6 mb-10">
+                    <x-ui.call-action />
                 </div>
-                <div class="card-content absolute inset-0 p-6">
-                    <h3 class="text-[#DCDCDC] text-lg md:text-2xl font-bold mb-4">Placeholder Service 1</h3>
-                    <p class="text-[#DCDCDC] text-sm md:text-base font-medium">Description for placeholder service 1.
-                    </p>
-                </div>
+
+                {{-- <div class="text-center lg:text-left">
+                    <p class="text-gray-400 italic">"Doubling our conversion rate in 3 months!"</p>
+                    <p class="text-gray-500 mt-1 text-sm">Sarah M. – Marketing Manger, Mandala</p>
+                </div> --}}
             </div>
 
-            <!-- Placeholder Card 2 -->
-            <div class="service-card group relative w-full h-[419px] rounded-3xl">
-                <div class="relative h-full w-full">
-                    <img loading="lazy" class="w-full h-full object-cover rounded-3xl"
-                        src="{{ asset('app/web/home/services/back2.png') }}" alt="background image">
-                </div>
-                <div class="card-content absolute inset-0 p-6">
-                    <h3 class="text-[#DCDCDC] text-lg md:text-2xl font-bold mb-4">Placeholder Service 2</h3>
-                    <p class="text-[#DCDCDC] text-sm md:text-base font-medium">Description for placeholder service 2.
-                    </p>
-                </div>
+            <!-- Right Content (Image) -->
+            <div class="hidden lg:flex lg:w-1/2 items-center justify-center relative h-[500px]">
+                <div class="absolute w-full h-full bg-primary-700/20 rounded-full blur-3xl"></div>
+                <figure class="tilted-card-figure">
+                    <div class="tilted-card-inner animate-float">
+                        <img src="{{ asset('app/web/home/intro/intro-img.jpg') }}" alt="AI-Powered Machine"
+                            class="tilted-card-img">
+                    </div>
+                </figure>
             </div>
         </div>
-    </section>
-
+    </div>
 </div>

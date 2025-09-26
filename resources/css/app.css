@@ -5,12 +5,12 @@
 @import './web/services.css';
 @import './web/intro.css';
 @import './web/intro-card.css';
+@import './web/pulse-card.css';
 
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../vendor/livewire/flux-pro/stubs/**/*.blade.php';
 @source '../../vendor/livewire/flux/stubs/**/*.blade.php';
-@source './web/*.css';
 
 @plugin "@tailwindcss/typography";
 

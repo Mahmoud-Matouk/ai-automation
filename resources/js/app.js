@@ -6,8 +6,9 @@ import "particles.js/particles";
 
 import "./web/faq-bundle.js";
 import "./web/pricing-bundle.js";
-import "./web/about-bundle.js";
 import "./web/intro-card.js";
+import "./web/spotlight.js";
+import "./web/pulse-card.js";
 
 // const particlesJS = window.particlesJS;
 
@@ -19,13 +20,13 @@ import "./web/intro-card.js";
 AOS.init();
 window.Swiper = Swiper;
 
-const iconSwiper = new Swiper(".icons-swiper", {
-    loop: true,
-    autoplay: {
-        delay: 3000,
-        disableOnInteraction: false,
-    },
-    slidesPerView: "auto",
-    spaceBetween: 16,
-    centeredSlides: true,
-});
+// const iconSwiper = new Swiper(".icons-swiper", {
+//     loop: true,
+//     autoplay: {
+//         delay: 3000,
+//         disableOnInteraction: false,
+//     },
+//     slidesPerView: "auto",
+//     spaceBetween: 16,
+//     centeredSlides: true,
+// });
