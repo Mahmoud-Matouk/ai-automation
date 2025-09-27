@@ -82,98 +82,94 @@ new class extends Component {
     }
 }; ?>
 
-<div>
-    <section id="testimonials" class=" my-20 relative">
-        <div class="container z-10 mx-auto">
-            <div class="flex flex-col items-center justify-center max-w-[540px] mx-auto">
-                <div class="flex justify-center">
+<div id="testimonials" class=" my-20 relative">
+    <div class="container z-10 mx-auto">
+        <div class="flex flex-col items-center justify-center max-w-[540px] mx-auto">
+            <div class="flex justify-center">
 
-                </div>
-
-                <h2 class="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold tracking-tighter mt-5">
-                    <span class="bg-[linear-gradient(to_right,white_40%,#869af3_55%,#deb264_85%)] bg-clip-text text-transparent">
-                        What our users say
-                    </span>
-                </h2>
-                <p class="text-center mt-5 opacity-75">
-                    See what our customers have to say about us.
-                </p>
             </div>
 
-            <div
-                class="flex justify-center gap-6 mt-10 [mask-image:linear-gradient(to_bottom,transparent,black_25%,black_75%,transparent)] max-h-[740px] overflow-hidden">
-                <!-- First Column -->
-                <div class="w-full max-w-xs">
-                    <div class="flex flex-col gap-6 pb-6 bg-background"
-                        style="animation: scroll-y 15s linear infinite;">
-                        @foreach (range(1, 2) as $_)
-                            @foreach ($this->firstColumn() as $testimonial)
-                                <div class="p-10 rounded-3xl border shadow-lg shadow-primary/10 w-full testimonial-card">
-                                    <div>{{ $testimonial['text'] }}</div>
-                                    <div class="flex items-center gap-2 mt-5">
-                                        <img width="40" height="40" src="{{ $testimonial['image'] }}"
-                                            alt="{{ $testimonial['name'] }}" class="h-10 w-10 rounded-full" />
-                                        <div class="flex flex-col">
-                                            <div class="font-medium tracking-tight leading-5">{{ $testimonial['name'] }}
-                                            </div>
-                                            <div class="leading-5 opacity-60 tracking-tight">{{ $testimonial['role'] }}
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endforeach
-                        @endforeach
-                    </div>
-                </div>
+            <h2 class="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold tracking-tighter mt-5">
+                <span
+                    class="bg-[linear-gradient(to_right,white_40%,#869af3_55%,#deb264_85%)] bg-clip-text text-transparent">
+                    What our users say
+                </span>
+            </h2>
+            <p class="text-center mt-5 opacity-75">
+                See what our customers have to say about us.
+            </p>
+        </div>
 
-                <!-- Second Column -->
-                <div class="w-full max-w-xs hidden md:block">
-                    <div class="flex flex-col gap-6 pb-6 bg-background"
-                        style="animation: scroll-y 19s linear infinite;">
-                        @foreach (range(1, 2) as $_)
-                            @foreach ($this->secondColumn() as $testimonial)
-                                <div class="p-10 rounded-3xl border shadow-lg shadow-primary/10 w-full testimonial-card">
-                                    <div>{{ $testimonial['text'] }}</div>
-                                    <div class="flex items-center gap-2 mt-5">
-                                        <img width="40" height="40" src="{{ $testimonial['image'] }}"
-                                            alt="{{ $testimonial['name'] }}" class="h-10 w-10 rounded-full" />
-                                        <div class="flex flex-col">
-                                            <div class="font-medium tracking-tight leading-5">{{ $testimonial['name'] }}
-                                            </div>
-                                            <div class="leading-5 opacity-60 tracking-tight">{{ $testimonial['role'] }}
-                                            </div>
+        <div
+            class="flex justify-center gap-6 mt-10 [mask-image:linear-gradient(to_bottom,transparent,black_25%,black_75%,transparent)] max-h-[740px] overflow-hidden">
+            <!-- First Column -->
+            <div class="w-full max-w-xs">
+                <div class="flex flex-col gap-6 pb-6 bg-background" style="animation: scroll-y 15s linear infinite;">
+                    @foreach (range(1, 2) as $_)
+                        @foreach ($this->firstColumn() as $testimonial)
+                            <div class="p-10 rounded-3xl border shadow-lg shadow-primary/10 w-full testimonial-card">
+                                <div>{{ $testimonial['text'] }}</div>
+                                <div class="flex items-center gap-2 mt-5">
+                                    <img width="40" height="40" src="{{ $testimonial['image'] }}"
+                                        alt="{{ $testimonial['name'] }}" class="h-10 w-10 rounded-full" />
+                                    <div class="flex flex-col">
+                                        <div class="font-medium tracking-tight leading-5">{{ $testimonial['name'] }}
+                                        </div>
+                                        <div class="leading-5 opacity-60 tracking-tight">{{ $testimonial['role'] }}
                                         </div>
                                     </div>
                                 </div>
-                            @endforeach
+                            </div>
                         @endforeach
-                    </div>
+                    @endforeach
                 </div>
+            </div>
 
-                <!-- Third Column -->
-                <div class="w-full max-w-xs hidden lg:block">
-                    <div class="flex flex-col gap-6 pb-6 bg-background"
-                        style="animation: scroll-y 17s linear infinite;">
-                        @foreach (range(1, 2) as $_)
-                            @foreach ($this->thirdColumn() as $testimonial)
-                                <div class="p-10 rounded-3xl border shadow-lg shadow-primary/10 w-full testimonial-card">
-                                    <div>{{ $testimonial['text'] }}</div>
-                                    <div class="flex items-center gap-2 mt-5">
-                                        <img width="40" height="40" src="{{ $testimonial['image'] }}"
-                                            alt="{{ $testimonial['name'] }}" class="h-10 w-10 rounded-full" />
-                                        <div class="flex flex-col">
-                                            <div class="font-medium tracking-tight leading-5">
-                                                {{ $testimonial['name'] }}</div>
-                                            <div class="leading-5 opacity-60 tracking-tight">{{ $testimonial['role'] }}
-                                            </div>
+            <!-- Second Column -->
+            <div class="w-full max-w-xs hidden md:block">
+                <div class="flex flex-col gap-6 pb-6 bg-background" style="animation: scroll-y 19s linear infinite;">
+                    @foreach (range(1, 2) as $_)
+                        @foreach ($this->secondColumn() as $testimonial)
+                            <div class="p-10 rounded-3xl border shadow-lg shadow-primary/10 w-full testimonial-card">
+                                <div>{{ $testimonial['text'] }}</div>
+                                <div class="flex items-center gap-2 mt-5">
+                                    <img width="40" height="40" src="{{ $testimonial['image'] }}"
+                                        alt="{{ $testimonial['name'] }}" class="h-10 w-10 rounded-full" />
+                                    <div class="flex flex-col">
+                                        <div class="font-medium tracking-tight leading-5">{{ $testimonial['name'] }}
+                                        </div>
+                                        <div class="leading-5 opacity-60 tracking-tight">{{ $testimonial['role'] }}
                                         </div>
                                     </div>
                                 </div>
-                            @endforeach
+                            </div>
                         @endforeach
-                    </div>
+                    @endforeach
+                </div>
+            </div>
+
+            <!-- Third Column -->
+            <div class="w-full max-w-xs hidden lg:block">
+                <div class="flex flex-col gap-6 pb-6 bg-background" style="animation: scroll-y 17s linear infinite;">
+                    @foreach (range(1, 2) as $_)
+                        @foreach ($this->thirdColumn() as $testimonial)
+                            <div class="p-10 rounded-3xl border shadow-lg shadow-primary/10 w-full testimonial-card">
+                                <div>{{ $testimonial['text'] }}</div>
+                                <div class="flex items-center gap-2 mt-5">
+                                    <img width="40" height="40" src="{{ $testimonial['image'] }}"
+                                        alt="{{ $testimonial['name'] }}" class="h-10 w-10 rounded-full" />
+                                    <div class="flex flex-col">
+                                        <div class="font-medium tracking-tight leading-5">
+                                            {{ $testimonial['name'] }}</div>
+                                        <div class="leading-5 opacity-60 tracking-tight">{{ $testimonial['role'] }}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+                    @endforeach
                 </div>
             </div>
         </div>
-    </section>
+    </div>
 </div>

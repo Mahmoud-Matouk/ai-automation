@@ -6,7 +6,7 @@ new class extends Component {
     //
 }; ?>
 
-<section class="relative w-full my-12 md:my-[120px] overflow-hidden" id="services-2">
+<div class="relative w-full my-12 md:my-[120px] overflow-hidden" id="services-2">
     <div class="container relative inset-0  z-10">
         <div id="particles3-js" class="absolute top-0 left-1/2 -translate-x-1/2 z-0 w-1/2 h-[90%] my-auto">
         </div>
@@ -53,4 +53,4 @@ new class extends Component {
     </div>
 
 
-</section>
+</div>

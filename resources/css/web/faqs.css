@@ -1,0 +1,18 @@
+.faq-indicator {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.faq-answer {
+    transition: max-height 0.3s ease-in-out, padding 0.3s ease-in-out;
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    overflow: hidden;
+}
+
+.faq-answer.open {
+    max-height: 500px;
+    /* Adjust as needed */
+    /* padding-top: 1rem; */
+    padding-bottom: 1rem;
+}

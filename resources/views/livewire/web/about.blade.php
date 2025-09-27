@@ -35,7 +35,7 @@ new class extends Component {
     }
 }; ?>
 
-<section id="about" class="relative w-full overflow-hidden pt-20">
+<div id="about" class="relative w-full overflow-hidden pt-20">
     <div class="relative z-10 container mx-auto px-4 md:px-6">
         {{-- Header Section --}}
         <div class="mx-auto mb-16 max-w-2xl text-center" data-aos="fade-up">
@@ -135,4 +135,4 @@ new class extends Component {
             </div>
         </div>
     </div>
-</section>
+</div>
