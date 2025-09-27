@@ -13,6 +13,6 @@ class extends Component {
     <livewire:web.about />
     <livewire:web.services />
     <livewire:web.testimonials />
-    <div id="pricing"></div>
+    <livewire:web.pricing />
     <livewire:web.faqs />
 </div>

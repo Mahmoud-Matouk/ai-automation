@@ -7,7 +7,7 @@ import { gsap } from 'gsap';
 
 import "./web/intro.js";
 import "./web/about.js";
-import "./web/pricing-bundle.js";
+import "./web/pricing.js";
 import "./web/faqs.js";
 import * as magicBento from './web/services.js';
 

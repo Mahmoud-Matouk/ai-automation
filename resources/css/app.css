@@ -6,6 +6,7 @@
 @import './web/services.css';
 @import './web/testimonials.css';
 @import './web/faqs.css';
+@import './web/pricing.css';
 
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
