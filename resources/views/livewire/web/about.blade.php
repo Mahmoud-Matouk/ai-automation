@@ -38,18 +38,18 @@ new class extends Component {
 <div id="about" class="container relative w-full overflow-hidden pt-20">
     <div class="relative z-10 container mx-auto px-4 md:px-6">
         {{-- Header Section --}}
-        <div class="mx-auto mb-16 max-w-2xl text-center" data-aos="fade-up">
+        <div class="mx-auto mb-16 text-center" data-aos="fade-up">
             <h1
-                class="from-foreground/80 via-foreground to-foreground/80 bg-gradient-to-r bg-clip-text text-4xl font-bold tracking-tight text-transparent sm:text-5xl md:text-6xl">
+                class="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight bg-[linear-gradient(to_right,white_40%,#869af3_55%,#deb264_85%)] bg-clip-text text-transparent">
                 About Us
             </h1>
-            <p class="text-muted-foreground mt-6 text-xl">
+            <p class="text-lg md:text-xl text-stone-400 mx-auto mt-6">
                 Building the future of web development with beautiful, reusable components.
             </p>
         </div>
 
         {{-- Mission & Vision Section --}}
-        <div class="relative mx-auto mb-24 max-w-7xl">
+        <div class="relative mx-auto mb-24">
             <div class="relative z-10 grid gap-12 md:grid-cols-2" data-aos="fade-up" data-aos-delay="200">
                 <div
                     class="group styled-card relative block overflow-hidden rounded-2xl border p-10 backdrop-blur-3xl pulse-card dark:border-white/10 dark:bg-slate-900/80">
@@ -59,10 +59,10 @@ new class extends Component {
                     </div>
                     <div class="space-y-4">
                         <h2
-                            class="from-primary/90 to-primary/70 mb-4 bg-gradient-to-r bg-clip-text text-3xl font-bold text-transparent">
+                            class="mb-4 bg-[linear-gradient(to_right,white_40%,#869af3_55%,#deb264_85%)] bg-clip-text text-3xl font-bold text-transparent">
                             Our Mission
                         </h2>
-                        <p class="text-muted-foreground text-lg leading-relaxed">
+                        <p class="text-lg leading-relaxed text-stone-400">
                             Our mission is to democratize web development by providing high-quality, customizable
                             components that help developers build stunning websites quickly and efficiently.
                         </p>
@@ -75,10 +75,10 @@ new class extends Component {
                         <flux:icon name="target" class="h-8 w-8 text-blue-500" />
                     </div>
                     <h2
-                        class="mb-4 bg-gradient-to-r from-blue-500/90 to-blue-500/70 bg-clip-text text-3xl font-bold text-transparent">
+                        class="mb-4 text-white text-3xl font-bold">
                         Our Vision
                     </h2>
-                    <p class="text-muted-foreground text-lg leading-relaxed">
+                    <p class="text-lg leading-relaxed text-stone-400">
                         We envision a world where creating beautiful websites is accessible to everyone, regardless of
                         their design or development experience.
                     </p>
@@ -90,10 +90,10 @@ new class extends Component {
         <div class="mb-24">
             <div class="mb-12 text-center" data-aos="fade-up">
                 <h2
-                    class="from-foreground/80 via-foreground to-foreground/80 bg-gradient-to-r bg-clip-text text-3xl font-bold tracking-tight text-transparent sm:text-4xl">
+                    class="bg-[linear-gradient(to_right,white_40%,#869af3_55%,#deb264_85%)] bg-clip-text text-transparent text-3xl font-bold tracking-tight sm:text-4xl">
                     Our Core Values
                 </h2>
-                <p class="text-muted-foreground mx-auto mt-4 max-w-2xl text-lg">
+                <p class="mx-auto mt-4 text-lg text-white">
                     The principles that guide everything we do and every decision we make.
                 </p>
             </div>
@@ -115,17 +115,17 @@ new class extends Component {
                                 <span
                                     class="absolute inset-[3px] rounded-[inherit] bg-linear-to-b from-black/5 to-black/10 backdrop-blur-3xl dark:from-white/10 dark:to-white/5 transition-all duration-300"></span>
                                 <span
-                                    class="relative z-1 block transition-colors duration-300 text-black/60 group-hover:text-[var(--card-color)] dark:text-zinc-400 h-7 w-7">
+                                    class="relative z-1 block transition-colors duration-300 text-stone-400 group-hover:text-[var(--card-color)] dark:text-zinc-400 h-7 w-7">
                                     <flux:icon :name="$value->icon" />
                                 </span>
                             </span>
                             <div class="relative z-30 mt-2">
                                 <h3
-                                    class="font-medium transition-colors duration-300 text-black/80 group-hover:text-[var(--card-color)] dark:text-white/80 text-lg">
+                                    class="font-medium transition-colors duration-300 text-white/80 group-hover:text-[var(--card-color)] dark:text-white/80 text-lg">
                                     {{ $value->title }}
                                 </h3>
                                 <p
-                                    class="mt-1 transition-colors duration-300 text-black/60 dark:text-gray-400 text-base">
+                                    class="mt-1 transition-colors duration-300 text-stone-400 dark:text-gray-400 text-base">
                                     {{ $value->description }}
                                 </p>
                             </div>

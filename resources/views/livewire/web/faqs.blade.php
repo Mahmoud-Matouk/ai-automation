@@ -113,18 +113,18 @@ new class extends Component {
     }
 }; ?>
 
-<div id="faqs" class="min-h-screen flex flex-col items-center justify-center pb-16" x-data="faqs">
-    <h2 class="mb-8 text-5xl font-bold text-foreground">
+<div id="faqs" class="container min-h-screen flex flex-col items-center justify-center pb-16" x-data="faqs()">
+    <h2 class="mb-8 text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-center">
         <span class="bg-[linear-gradient(to_right,white_40%,#869af3_55%,#deb264_85%)] bg-clip-text text-transparent">
             {{ $title }}
         </span>
     </h2>
-    <span class="mb-8 bg-gradient-to-r from-primary to-primary/60 bg-clip-text font-medium text-transparent">
+    <span class="mb-8 text-lg md:text-xl text-stone-400 font-medium">
         {{ $subtitle }}
     </span>
 
-    <div class="max-w-3xl w-full">
-        <div x-ref="tabsContainer" class="relative flex justify-center gap-2 p-2 bg-background/60">
+    <div class="max-w-4xl w-full">
+        <div x-ref="tabsContainer" class="relative grid grid-cols-2 md:flex justify-center gap-2 p-2 bg-background/60">
             <div x-ref="indicator" class="absolute rounded-lg bg-primary/30 pointer-events-none faq-indicator"
                 :style="indicatorStyle">
                 <div class="absolute inset-0 rounded-lg filter blur-md opacity-40"></div>
@@ -146,28 +146,28 @@ new class extends Component {
                     x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-200"
                     x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
                     class="absolute top-0 left-0 w-full space-y-4">
-                    @foreach ($faqs as $faq)
-                        <div x-data="{ open: false }" class="rounded-xl border transition-colors"
-                            :class="open ? 'bg-muted/50' : 'bg-card'">
-                            <button @click="open = !open"
+                    @foreach ($faqs as $index => $faq)
+                        <div x-data="{ id: '{{ $category }}-{{ $index }}' }" class="rounded-xl border transition-colors"
+                            :class="activeFaq === id ? 'bg-muted/50' : 'bg-card'">
+                            <button @click="activeFaq = (activeFaq === id ? null : id)"
                                 class="flex w-full items-center justify-between gap-4 p-4 text-left">
                                 <span class="text-lg font-medium transition-colors"
-                                    :class="open ? 'text-foreground' : 'text-muted-foreground'">
+                                    :class="activeFaq === id ? 'text-white' : 'text-stone-400'">
                                     {{ $faq->question }}
                                 </span>
-                                <span class="transition-transform duration-200" :class="{ 'rotate-45': open }">
+                                <span class="transition-transform duration-200" :class="{ 'rotate-45': activeFaq === id }">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
                                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                         stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 transition-colors"
-                                        :class="open ? 'text-foreground' : 'text-muted-foreground'">
+                                        :class="activeFaq === id ? 'text-foreground' : 'text-muted-foreground'">
                                         <line x1="12" y1="5" x2="12" y2="19"></line>
                                         <line x1="5" y1="12" x2="19" y2="12"></line>
                                     </svg>
                                 </span>
                             </button>
                             <div class="overflow-hidden px-4">
-                                <div :class="{ 'open': open }" class="faq-answer">
-                                    <p class="text-muted-foreground">{{ $faq->answer }}</p>
+                                <div x-show="activeFaq === id" x-collapse.duration.300ms>
+                                    <p class="text-stone-400 pb-4">{{ $faq->answer }}</p>
                                 </div>
                             </div>
                         </div>

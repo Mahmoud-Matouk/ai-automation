@@ -3,6 +3,7 @@ document.addEventListener('alpine:init', () => {
     Alpine.data('faqs', () => ({
         activeTab: 'web-dev',
         hoveredTab: null,
+        activeFaq: null,
         indicator: { x: 0, y: 0, width: 0, height: 0 },
         targetIndicator: { x: 0, y: 0, width: 0, height: 0 },
         animationFrameId: null,
@@ -13,6 +14,9 @@ document.addEventListener('alpine:init', () => {
                 setTimeout(() => this.updateContainerHeight(), 300); // Delay to match transition
             });
             this.$watch('hoveredTab', () => this.updateTargetIndicator());
+            this.$watch('activeFaq', () => {
+                setTimeout(() => this.updateContainerHeight(), 300); // Delay to match transition
+            });
 
             this.$nextTick(() => {
                 this.updateTargetIndicator(true); // Initial update without animation

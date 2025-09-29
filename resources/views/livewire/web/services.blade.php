@@ -15,20 +15,20 @@ new class extends Component {
 
         <div class="relative w-full h-full flex flex-col justify-center items-center z-10 pt-[55px] pb-[127px]">
             <h3
-                class="cap-style flex  gap-2 py-2 px-3 md:px-4  z-10   rounded-[200px]  w-fit h-[44px] font-medium text-xs md:text-sm leading-[150%] text-center  justify-center items-center text-[#DCDCDC]">
+                class="cap-style flex  gap-2 py-2 px-3 md:px-4  z-10   rounded-[200px]  w-fit h-[44px] font-medium text-xs md:text-sm leading-[150%] text-center  justify-center items-center text-stone-400">
                 <span>{{ __('front.home.service.cap') }}</span>
 
             </h3>
             <div class=" flex flex-col items-center gap-y-4" data-aos="fade-down">
                 <h3
-                    class="text-2xl md:text-[56px] md:leading-[120%] text-center lg:w-9/12 xl:w-11/12  font-extrabold text-[#DCDCDC]">
+                    class="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-center lg:w-9/12 xl:w-11/12">
                     <span
                         class="bg-[linear-gradient(to_right,white_40%,#869af3_55%,#deb264_85%)] bg-clip-text text-transparent">
                         {{ __('front.home.service.head') }}
                     </span>
                 </h3>
                 <h3
-                    class="text-base md:text-xl md:leading-[150%] lg:w-7/12 xl:w-8/12  text-center font-medium text-[#DCDCDC]">
+                    class="text-lg md:text-xl text-stone-400 text-center font-medium lg:w-7/12 xl:w-8/12">
                     {{ __('front.home.service.cap2') }}
                 </h3>
 

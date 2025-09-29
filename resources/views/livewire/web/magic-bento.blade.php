@@ -263,8 +263,8 @@ new class extends Component {
                     <div class="card__label">{{ $card['label'] }}</div>
                 </div>
                 <div class="card__content">
-                    <h2 class="card__title">{{ $card['title'] }}</h2>
-                    <p class="card__description">{{ $card['description'] }}</p>
+                    <h2 class="card__title text-lg md:text-xl font-bold text-white">{{ $card['title'] }}</h2>
+                    <p class="card__description text-base text-stone-400">{{ $card['description'] }}</p>
                 </div>
             </div>
         @endforeach

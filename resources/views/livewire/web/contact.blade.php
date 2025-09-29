@@ -147,14 +147,14 @@ new class extends Component {
                             <div
                                 class="-mt-20 flex h-full flex-col justify-center gap-4 md:-mt-4 md:ml-10 md:w-[400px]">
                                 <div class="flex flex-col items-center">
-                                    <h3 class="mt-6 pb-1 text-2xl font-bold md:text-4xl">
+                                    <h3 class="mt-6 pb-1 text-4xl sm:text-5xl md:text-6xl font-bold leading-tight">
                                         <span
                                             class="bg-[linear-gradient(to_right,white_40%,#869af3_55%,#deb264_85%)] bg-clip-text text-transparent">
                                             Ready to Automate Your Business?
                                         </span>
                                     </h3>
                                 </div>
-                                <p class="mb-4 text-slate-400">
+                                <p class="mb-4 text-lg md:text-xl text-stone-400">
                                     Our AI-driven automation eliminates busywork, streamlines your operations, and helps
                                     your business grow, without extra effort. </p>
                                 <div class="flex flex-wrap gap-2">

@@ -50,14 +50,14 @@ new class extends Component {
     }
 }; ?>
 
-<div x-data="pricing" class="container py-20">
+<div id="pricing" x-data="pricing" class="container py-20">
     <div class="text-center space-y-4 mb-12">
-        <h2 class="text-4xl font-bold tracking-tight sm:text-5xl">
+        <h2 class="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight">
             <span class="bg-[linear-gradient(to_right,white_40%,#869af3_55%,#deb264_85%)] bg-clip-text text-transparent">
                 {{ $title }}
             </span>
         </h2>
-        <p class="text-muted-foreground text-lg whitespace-pre-line">
+        <p class="text-lg md:text-xl text-stone-400 whitespace-pre-line">
             {{ $description }}
         </p>
     </div>
@@ -139,19 +139,19 @@ new class extends Component {
                     </div>
                 @endif
                 <div class="flex-1 flex flex-col">
-                    <p class="text-base font-semibold text-muted-foreground">
+                    <p class="text-base font-semibold text-white">
                         {{ $plan['name'] }}
                     </p>
                     <div class="mt-6 flex items-center justify-center gap-x-2">
                         <span class="text-5xl font-bold tracking-tight text-foreground">
                             $<span x-data="animatedNumber({{ $plan['price'] }}, {{ $plan['yearlyPrice'] }}, isYearly)" x-text="currentValue"></span>
                         </span>
-                        <span class="text-sm font-semibold leading-6 tracking-wide text-muted-foreground">
+                        <span class="text-sm font-semibold leading-6 tracking-wide text-stone-400">
                             / <span x-text="isYearly ? 'year' : 'month'"></span>
                         </span>
                     </div>
 
-                    <p class="text-xs leading-5 text-muted-foreground">
+                    <p class="text-xs leading-5 text-stone-400">
                         <span x-text="isYearly ? 'billed annually' : 'billed monthly'"></span>
                     </p>
 
@@ -164,7 +164,7 @@ new class extends Component {
                                     class="lucide lucide-check h-4 w-4 text-primary mt-1 flex-shrink-0">
                                     <path d="M20 6 9 17l-5-5" />
                                 </svg>
-                                <span class="text-left">{{ $feature }}</span>
+                                <span class="text-left text-stone-400">{{ $feature }}</span>
                             </li>
                         @endforeach
                     </ul>
@@ -179,7 +179,7 @@ new class extends Component {
                         class="group relative w-full gap-2 overflow-hidden text-lg font-semibold tracking-tighter transform-gpu ring-offset-current transition-all duration-300 ease-out hover:ring-2 hover:ring-primary hover:ring-offset-1 hover:bg-primary hover:text-primary-foreground py-2 px-4 rounded-md">
                         {{ $plan['buttonText'] }}
                     </a>
-                    <p class="mt-6 text-xs leading-5 text-muted-foreground">
+                    <p class="mt-6 text-xs leading-5 text-stone-400">
                         {{ $plan['description'] }}
                     </p>
                 </div>
