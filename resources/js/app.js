@@ -10,6 +10,7 @@ import "./web/about.js";
 import "./web/pricing.js";
 import "./web/faqs.js";
 import * as magicBento from './web/services.js';
+import { initParticlesAnimation } from "./web/contact.js";
 
 // const particlesJS = window.particlesJS;
 
@@ -22,6 +23,7 @@ AOS.init();
 window.Swiper = Swiper;
 window.magicBento = magicBento;
 window.gsap = gsap;
+window.initParticlesAnimation = initParticlesAnimation;
 
 // const iconSwiper = new Swiper(".icons-swiper", {
 //     loop: true,

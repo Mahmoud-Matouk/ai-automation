@@ -10,7 +10,7 @@ new class extends Component {
 
     public function mount(): void
     {
-        $this->title = 'Simple, Transparent Pricing';
+        $this->title = 'Our Pricing';
         $this->description = "Choose the plan that works for you\nAll plans include access to our platform, lead generation tools, and dedicated support.";
         $this->plans = collect([
             [

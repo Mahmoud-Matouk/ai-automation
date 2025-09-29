@@ -15,4 +15,5 @@ class extends Component {
     <livewire:web.testimonials />
     <livewire:web.pricing />
     <livewire:web.faqs />
+    <livewire:web.contact />
 </div>
