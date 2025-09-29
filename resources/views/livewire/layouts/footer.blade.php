@@ -11,8 +11,8 @@ new class extends Component {
 
 <!-- Footer -->
 <footer class="relative home-footer bg-dark-blue">
-    <img src="{{ asset('app/web/home/footer/bg.jpg') }}" alt="footer background image"
-        class="absolute top-0 left-0 object-cover w-full h-full " />
+    {{-- <img src="{{ asset('app/web/home/footer/bg.jpg') }}" alt="footer background image"
+        class="absolute top-0 left-0 object-cover w-full h-full " /> --}}
 
         <!-- Light Black Layer -->
     <div class="absolute inset-0 overflow-hidden bg-black/50">

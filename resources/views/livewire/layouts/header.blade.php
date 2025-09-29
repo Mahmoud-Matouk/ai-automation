@@ -9,7 +9,7 @@ new class extends Component {
 <section>
     {{-- Mobile Sidebar --}}
     <flux:sidebar sticky stashable
-        class="border-e border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 lg:hidden">
+        class="border-e border-zinc-700 bg-zinc-900 lg:hidden">
         <flux:sidebar.toggle class="lg:hidden" icon="x-mark" />
         <div class="flex items-center justify-between gap-2">
             <a href="{{ route('home') }}" class="h-10">
@@ -54,7 +54,7 @@ new class extends Component {
                 @foreach ($links as $nav)
                     <flux:navbar.item
                         class="nav-item relative px-3 py-2 text-zinc-300 hover:text-white transition-colors duration-300">
-                        <a href="#{{ $nav }}"
+                        <a href="#{{ $nav }}" class="text-white/90"
                             x-on:click.prevent="document.getElementById('{{ $nav }}').scrollIntoView({ behavior: 'smooth' })">
                             {{ __("web.links.$nav") }}
                         </a>

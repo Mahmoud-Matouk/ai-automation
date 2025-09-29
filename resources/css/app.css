@@ -82,10 +82,25 @@
     --color-secondary-900: #6b4323;
     --color-secondary-950: #392211;
 
+    --color-indigo-50: #f1f5fd;
+    --color-indigo-100: #e0e9f9;
+    --color-indigo-200: #c9d8f4;
+    --color-indigo-300: #a3bfed;
+    --color-indigo-400: #779ce3;
+    --color-indigo-500: #577cda;
+    --color-indigo-600: #4360cd;
+    --color-indigo-700: #394fbc;
+    --color-indigo-800: #344299;
+    --color-indigo-900: #2e3a7a;
+    --color-indigo-950: #232951;
+
+
+
     --color-primary: var(--color-primary-500);
 
-    --color-dark: #0a0a0a;
-    --color-dark-blue: #000319;
+    --color-dark: #000319;
+    --color-dark-purple: #201c42;
+    --color-dark-blue: #0c1327;
 }
 
 @layer theme {
@@ -98,13 +113,13 @@
 
 @utility container {
     margin-inline: auto;
-    padding-inline: 1rem; /* Default for small screens */
+    padding-inline: 1rem;
 
-    @media (min-width: 768px) { /* md breakpoint */
+    @media (min-width: 768px) {
         padding-inline: 4rem;
     }
 
-    @media (min-width: 1024px) { /* lg breakpoint */
+    @media (min-width: 1024px) {
         padding-inline: 10rem;
     }
 }

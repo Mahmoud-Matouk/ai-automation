@@ -113,7 +113,7 @@ new class extends Component {
     }
 }; ?>
 
-<div id="faqs" class="container min-h-screen flex flex-col items-center justify-center pb-16" x-data="faqs()">
+<div id="faqs" class="px-4 flex flex-col items-center justify-center pt-20" x-data="faqs()">
     <h2 class="mb-8 text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-center">
         <span class="bg-[linear-gradient(to_right,white_40%,#869af3_55%,#deb264_85%)] bg-clip-text text-transparent">
             {{ $title }}
@@ -132,7 +132,7 @@ new class extends Component {
             @foreach ($categories as $key => $label)
                 <button x-ref="tab_{{ $key }}" @click="activeTab = '{{ $key }}'"
                     @mouseenter="hoveredTab = '{{ $key }}'" @mouseleave="hoveredTab = null"
-                    :class="{ 'text-white': activeTab === '{{ $key }}', 'text-foreground/80': activeTab !== '{{ $key }}' }"
+                    :class="{ 'text-white': activeTab === '{{ $key }}', 'text-white/60': activeTab !== '{{ $key }}' }"
                     class="relative z-10 px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-300">
                     {{ $label }}
                 </button>
@@ -148,7 +148,7 @@ new class extends Component {
                     class="absolute top-0 left-0 w-full space-y-4">
                     @foreach ($faqs as $index => $faq)
                         <div x-data="{ id: '{{ $category }}-{{ $index }}' }" class="rounded-xl border transition-colors"
-                            :class="activeFaq === id ? 'bg-muted/50' : 'bg-card'">
+                            :class="activeFaq === id ? 'bg-indigo-950/70 border-indigo-500/20' : 'bg-dark-blue border-white/10'">
                             <button @click="activeFaq = (activeFaq === id ? null : id)"
                                 class="flex w-full items-center justify-between gap-4 p-4 text-left">
                                 <span class="text-lg font-medium transition-colors"
@@ -156,13 +156,7 @@ new class extends Component {
                                     {{ $faq->question }}
                                 </span>
                                 <span class="transition-transform duration-200" :class="{ 'rotate-45': activeFaq === id }">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 transition-colors"
-                                        :class="activeFaq === id ? 'text-foreground' : 'text-muted-foreground'">
-                                        <line x1="12" y1="5" x2="12" y2="19"></line>
-                                        <line x1="5" y1="12" x2="19" y2="12"></line>
-                                    </svg>
+                                    <flux:icon.plus class="text-stone-400" />
                                 </span>
                             </button>
                             <div class="overflow-hidden px-4">

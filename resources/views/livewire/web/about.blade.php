@@ -36,7 +36,7 @@ new class extends Component {
 }; ?>
 
 <div id="about" class="container relative w-full overflow-hidden pt-20">
-    <div class="relative z-10 container mx-auto px-4 md:px-6">
+    <div class="relative z-10 mx-auto px-4 md:px-6">
         {{-- Header Section --}}
         <div class="mx-auto mb-16 text-center" data-aos="fade-up">
             <h1
@@ -52,14 +52,14 @@ new class extends Component {
         <div class="relative mx-auto mb-24">
             <div class="relative z-10 grid gap-12 md:grid-cols-2" data-aos="fade-up" data-aos-delay="200">
                 <div
-                    class="group styled-card relative block overflow-hidden rounded-2xl border p-10 backdrop-blur-3xl pulse-card dark:border-white/10 dark:bg-slate-900/80">
+                    class="group styled-card relative block overflow-hidden rounded-2xl border p-10 backdrop-blur-3xl pulse-card border-white/10 bg-dark-blue">
                     <div
-                        class="from-primary/20 to-primary/5 mb-6 inline-flex aspect-square h-16 w-16 flex-1 items-center justify-center rounded-2xl bg-gradient-to-br backdrop-blur-sm">
+                        class="mb-6 inline-flex aspect-square h-16 w-16 flex-1 items-center justify-center rounded-2xl bg-gradient-to-br backdrop-blur-sm">
                         <flux:icon name="rocket" class="text-primary h-8 w-8" />
                     </div>
                     <div class="space-y-4">
                         <h2
-                            class="mb-4 bg-[linear-gradient(to_right,white_40%,#869af3_55%,#deb264_85%)] bg-clip-text text-3xl font-bold text-transparent">
+                            class="mb-4 text-3xl font-bold text-white">
                             Our Mission
                         </h2>
                         <p class="text-lg leading-relaxed text-stone-400">
@@ -69,7 +69,7 @@ new class extends Component {
                     </div>
                 </div>
                 <div
-                    class="group styled-card relative block overflow-hidden rounded-2xl border p-10 backdrop-blur-3xl pulse-card pulse-card-secondary dark:border-white/10 dark:bg-slate-900/80">
+                    class="group styled-card relative block overflow-hidden rounded-2xl border p-10 backdrop-blur-3xl pulse-card pulse-card-secondary border-white/10 bg-dark-blue">
                     <div
                         class="mb-6 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500/20 to-blue-500/5 backdrop-blur-sm">
                         <flux:icon name="target" class="h-8 w-8 text-blue-500" />
@@ -103,7 +103,7 @@ new class extends Component {
                     <div class="pulse-card" style="--card-color: var(--color-secondary-500)" data-aos="fade-up"
                         data-aos-delay="{{ $loop->index * 100 + 200 }}">
                         <div
-                            class="group styled-card relative z-30 h-full w-full cursor-pointer overflow-hidden rounded-2xl border bg-white/80 p-6 pt-16 backdrop-blur-sm dark:border-white/10 dark:bg-slate-900/80">
+                            class="group styled-card relative z-30 h-full w-full cursor-pointer overflow-hidden rounded-2xl border p-6 pt-16 backdrop-blur-sm border-white/10 bg-dark-blue">
                             {{-- Moving Border --}}
                             <div class="absolute inset-0 overflow-hidden rounded-[inherit] pulse-card-moving-border">
                                 <div
@@ -113,19 +113,19 @@ new class extends Component {
 
                             <span class="relative z-50 table rounded-xl pb-2">
                                 <span
-                                    class="absolute inset-[3px] rounded-[inherit] bg-linear-to-b from-black/5 to-black/10 backdrop-blur-3xl dark:from-white/10 dark:to-white/5 transition-all duration-300"></span>
+                                    class="absolute inset-[3px] rounded-[inherit] bg-linear-to-b backdrop-blur-3xl from-white/10 to-white/5 transition-all duration-300"></span>
                                 <span
-                                    class="relative z-1 block transition-colors duration-300 text-stone-400 group-hover:text-[var(--card-color)] dark:text-zinc-400 h-7 w-7">
+                                    class="relative z-1 block transition-colors duration-300 text-stone-400 group-hover:text-[var(--card-color)] h-7 w-7">
                                     <flux:icon :name="$value->icon" />
                                 </span>
                             </span>
                             <div class="relative z-30 mt-2">
                                 <h3
-                                    class="font-medium transition-colors duration-300 text-white/80 group-hover:text-[var(--card-color)] dark:text-white/80 text-lg">
+                                    class="font-medium transition-colors duration-300 text-white/80 group-hover:text-[var(--card-color)] text-lg">
                                     {{ $value->title }}
                                 </h3>
                                 <p
-                                    class="mt-1 transition-colors duration-300 text-stone-400 dark:text-gray-400 text-base">
+                                    class="mt-1 transition-colors duration-300 text-stone-400 text-base">
                                     {{ $value->description }}
                                 </p>
                             </div>

@@ -65,10 +65,10 @@ new class extends Component {
     <div class="flex justify-center mb-10">
         <label class="relative inline-flex items-center cursor-pointer">
             <input type="checkbox" x-model="isYearly" @change="toggleBillingCycle" x-ref="switchRef" class="sr-only peer">
-            <div class="peer inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 dark:focus-visible:ring-blue-800 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50"
+            <div class="peer inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-800 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50"
                 :class="{
                     'bg-primary': isYearly,
-                    'bg-gray-200 dark:bg-gray-700': !isYearly
+                    'bg-gray-700': !isYearly
                 }">
                 <span
                     class="pointer-events-none block h-5 w-5 rounded-full bg-white shadow-lg ring-0 transition-transform"
@@ -78,8 +78,9 @@ new class extends Component {
                     }"></span>
             </div>
         </label>
-        <span class="ml-2 font-semibold">
-            Annual billing <span class="text-primary">(Save 20%)</span>
+        <span class="inline-flex gap-4 ml-2 font-semibold">
+            <p class="text-white">Annual billing</p>
+            <span class="text-primary">(Save 20%)</span>
         </span>
     </div>
 
@@ -97,7 +98,7 @@ new class extends Component {
             }"
                 :class="{
                     'border-primary border-2': isPopular,
-                    'border-border': !isPopular,
+                    'border-indigo-500/20': !isPopular,
                     'mt-5': !isPopular,
                     'z-0 transform translate-x-0 translate-y-0 -translate-z-[50px] rotate-y-[10deg]': (index === 0 ||
                         index === 2),
@@ -105,7 +106,7 @@ new class extends Component {
                     'origin-right': index === 0,
                     'origin-left': index === 2
                 }"
-                class="rounded-2xl border-[1px] p-6 bg-background text-center lg:flex lg:flex-col lg:justify-center relative flex flex-col"
+                class="rounded-2xl border-[1px] p-6 bg-dark-blue text-center lg:flex lg:flex-col lg:justify-center relative flex flex-col"
                 x-intersect:enter.once="if (isDesktop) {
                     $el.style.transition = 'all 1.6s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
                     $el.style.transform = isPopular ? 'translateY(-20px) scale(1.0)' : 'translateY(0) scale(1.0)';
@@ -143,7 +144,7 @@ new class extends Component {
                         {{ $plan['name'] }}
                     </p>
                     <div class="mt-6 flex items-center justify-center gap-x-2">
-                        <span class="text-5xl font-bold tracking-tight text-foreground">
+                        <span class="text-5xl font-bold tracking-tight text-white/90">
                             $<span x-data="animatedNumber({{ $plan['price'] }}, {{ $plan['yearlyPrice'] }}, isYearly)" x-text="currentValue"></span>
                         </span>
                         <span class="text-sm font-semibold leading-6 tracking-wide text-stone-400">
@@ -176,7 +177,7 @@ new class extends Component {
                             'bg-primary text-primary-foreground': {{ json_encode($plan['isPopular']) }},
                             'bg-background text-foreground': !{{ json_encode($plan['isPopular']) }}
                         }"
-                        class="group relative w-full gap-2 overflow-hidden text-lg font-semibold tracking-tighter transform-gpu ring-offset-current transition-all duration-300 ease-out hover:ring-2 hover:ring-primary hover:ring-offset-1 hover:bg-primary hover:text-primary-foreground py-2 px-4 rounded-md">
+                        class="group relative w-full gap-2 overflow-hidden border border-primary-500/70 text-lg font-semibold tracking-tighter transform-gpu ring-offset-current transition-all duration-300 ease-out hover:ring-1 hover:ring-primary hover:ring-offset-1 hover:bg-primary hover:text-primary-foreground py-2 px-4 rounded-md">
                         {{ $plan['buttonText'] }}
                     </a>
                     <p class="mt-6 text-xs leading-5 text-stone-400">

@@ -6,7 +6,7 @@ new class extends Component {
     //
 }; ?>
 
-<section class="relative mx-auto mb-20 mt-6 container" id='contact'>
+<section class="relative mx-auto py-20" id='contact'>
     {{-- HighlightGroup equivalent --}}
     <div x-data="{
         mouseX: 0,
@@ -67,8 +67,8 @@ new class extends Component {
         x-on:mouseleave="mouseX = 0; mouseY = 0;" {{-- Reset mouse position when leaving the group --}} x-on:destroy="destroy()" class="group h-full">
         <div class="group/item h-full md:col-span-6 lg:col-span-12 mt-20" data-aos="fade-down">
             <div
-                class="group styled-card relative block overflow-hidden rounded-2xl border p-10 backdrop-blur-3xl dark:border-white/10 dark:bg-slate-900/80">
-                <div class="relative z-20 h-full overflow-hidden rounded-3xl">
+                class="group overflow-hidden styled-card relative block rounded-2xl max-w-screen border p-10 backdrop-blur-3xl border-white/10 bg-slate-900/80">
+                <div class="relative z-20 h-full rounded-3xl">
                     {{-- Particles equivalent will go here --}}
                     <div x-ref="particlesContainer"
                         class="absolute inset-0 -z-10 transition-opacity duration-1000 ease-in-out group-hover/item:opacity-100">
@@ -76,7 +76,7 @@ new class extends Component {
                     </div>
 
                     <div class="flex justify-center">
-                        <div class="flex h-full flex-col justify-center gap-10 p-4 md:h-[300px] md:flex-row">
+                        <div class="flex h-full flex-col justify-center gap-10 lg:flex-row">
                             <div class="relative mx-auto h-[270px] w-[300px] md:h-[270px] md:w-[300px]"
                                 x-data="{
                                     pointerLeft: 200,
@@ -114,19 +114,19 @@ new class extends Component {
                                     <flux:icon.palette class="text-primary h-8 w-8" />
                                 </div>
                                 <div id="next-js" :style="{ opacity: labels[0].opacity }"
-                                    class="absolute bottom-12 left-14 rounded-3xl border border-slate-400 bg-slate-200 px-2 py-1.5 text-xs opacity-50 dark:border-slate-600 dark:bg-slate-800">
+                                    class="absolute bottom-12 left-14 rounded-3xl border text-white px-2 py-1.5 text-xs opacity-50 border-slate-600 bg-slate-800">
                                     UI-UX
                                 </div>
                                 <div id="react-js" :style="{ opacity: labels[1].opacity }"
-                                    class="absolute left-2 top-20 rounded-3xl border border-slate-400 bg-slate-200 px-2 py-1.5 text-xs opacity-50 dark:border-slate-600 dark:bg-slate-800">
+                                    class="absolute left-2 top-20 rounded-3xl border text-white px-2 py-1.5 text-xs opacity-50 border-slate-600 bg-slate-800">
                                     Graphic Design
                                 </div>
                                 <div id="typescript" :style="{ opacity: labels[2].opacity }"
-                                    class="absolute bottom-20 right-1 rounded-3xl border border-slate-400 bg-slate-200 px-2 py-1.5 text-xs opacity-50 dark:border-slate-600 dark:bg-slate-800">
+                                    class="absolute bottom-20 right-1 rounded-3xl border text-white px-2 py-1.5 text-xs opacity-50 border-slate-600 bg-slate-800">
                                     Web Application
                                 </div>
                                 <div id="javascript" :style="{ opacity: labels[3].opacity }"
-                                    class="absolute right-12 top-10 rounded-3xl border border-slate-400 bg-slate-200 px-2 py-1.5 text-xs opacity-50 dark:border-slate-600 dark:bg-slate-800">
+                                    class="absolute right-12 top-10 rounded-3xl border text-white px-2 py-1.5 text-xs opacity-50 border-slate-600 bg-slate-800">
                                     Branding
                                 </div>
 
@@ -145,16 +145,16 @@ new class extends Component {
                             </div>
 
                             <div
-                                class="-mt-20 flex h-full flex-col justify-center gap-4 md:-mt-4 md:ml-10 md:w-[400px]">
+                                class="-mt-20 flex h-full flex-col justify-center gap-4 md:-mt-4 md:ml-10 md:w-[400px] px-3">
                                 <div class="flex flex-col items-center">
-                                    <h3 class="mt-6 pb-1 text-4xl sm:text-5xl md:text-6xl font-bold leading-tight">
+                                    <h3 class="mt-6 pb-1 text-2xl sm:text-3xl md:text-4xl font-bold leading-tight">
                                         <span
                                             class="bg-[linear-gradient(to_right,white_40%,#869af3_55%,#deb264_85%)] bg-clip-text text-transparent">
                                             Ready to Automate Your Business?
                                         </span>
                                     </h3>
                                 </div>
-                                <p class="mb-4 text-lg md:text-xl text-stone-400">
+                                <p class="mb-4 text-md md:text-lg text-stone-400">
                                     Our AI-driven automation eliminates busywork, streamlines your operations, and helps
                                     your business grow, without extra effort. </p>
                                 <div class="flex flex-wrap gap-2">
