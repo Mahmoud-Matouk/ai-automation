@@ -113,16 +113,18 @@ new class extends Component {
 }; ?>
 
 <div id="faqs" class="px-4 flex flex-col items-center justify-center pt-20" x-data="faqs()">
-    <h2 class="mb-8 text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-center">
-        <span class="bg-[linear-gradient(to_right,white_40%,#869af3_55%,#deb264_85%)] bg-clip-text text-transparent">
-            {{ $title }}
+    <div class="flex flex-col items-center" data-aos="fade-up" data-aos-delay="200">
+        <h2 class="mb-8 text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-center">
+            <span class="bg-[linear-gradient(to_right,white_40%,#869af3_55%,#deb264_85%)] bg-clip-text text-transparent">
+                {{ $title }}
+            </span>
+        </h2>
+        <span class="mb-8 text-lg md:text-xl text-stone-400 font-medium">
+            {{ $subtitle }}
         </span>
-    </h2>
-    <span class="mb-8 text-lg md:text-xl text-stone-400 font-medium">
-        {{ $subtitle }}
-    </span>
+    </div>
 
-    <div class="max-w-4xl w-full">
+    <div class="max-w-4xl w-full" data-aos="fade-up" data-aos-delay="200">
         <div x-ref="tabsContainer" class="relative grid grid-cols-2 md:flex justify-center gap-2 p-2 bg-background/60">
             <div x-ref="indicator" class="absolute rounded-lg bg-primary/30 pointer-events-none faq-indicator"
                 :style="indicatorStyle">
@@ -138,7 +140,7 @@ new class extends Component {
             @endforeach
         </div>
 
-        <div x-ref="contentContainer" class="mt-4 w-full relative transition-height duration-300 ease-in-out">
+        <div x-ref="contentContainer" class="mt-4 w-full relative transition-height duration-300 ease-in-out" data-aos="fade-up" data-aos-delay="200">
             @foreach ($faqData as $category => $faqs)
                 <div x-ref="content_{{ $category }}" x-show="activeTab === '{{ $category }}'"
                     x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0"

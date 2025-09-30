@@ -35,7 +35,7 @@ new class extends Component {
     }
 }; ?>
 
-<div id="about" class="container relative w-full overflow-hidden pt-20">
+<div id="about" class="container relative w-full overflow-hidden py-20">
     <div class="relative z-10 mx-auto px-4 md:px-6">
         {{-- Header Section --}}
         <div class="mx-auto mb-16 text-center" data-aos="fade-up">
@@ -49,7 +49,7 @@ new class extends Component {
         </div>
 
         {{-- Mission & Vision Section --}}
-        <div class="relative mx-auto mb-24">
+        <div class="relative mx-auto my-24">
             <div class="relative z-10 grid gap-12 md:grid-cols-2" data-aos="fade-up" data-aos-delay="200">
                 <div
                     class="group styled-card relative block overflow-hidden rounded-2xl border p-10 backdrop-blur-3xl pulse-card border-white/10 bg-dark-blue">

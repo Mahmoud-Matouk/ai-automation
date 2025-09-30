@@ -65,7 +65,7 @@ new class extends Component {
         }
     }" x-init="init()" x-on:mousemove="onMouseMove($event)"
         x-on:mouseleave="mouseX = 0; mouseY = 0;" {{-- Reset mouse position when leaving the group --}} x-on:destroy="destroy()" class="group h-full">
-        <div class="group/item h-full md:col-span-6 lg:col-span-12 mt-20" data-aos="fade-down">
+        <div class="group/item h-full md:col-span-6 lg:col-span-12 mt-20" data-aos="fade-up" data-aos-delay="200">
             <div
                 class="group overflow-hidden styled-card relative block rounded-2xl max-w-screen border p-10 backdrop-blur-3xl border-white/10 bg-slate-900/80">
                 <div class="relative z-20 h-full rounded-3xl">

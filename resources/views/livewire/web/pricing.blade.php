@@ -51,38 +51,41 @@ new class extends Component {
 }; ?>
 
 <div id="pricing" x-data="pricing" class="container py-20">
-    <div class="text-center space-y-4 mb-12">
+    <div class="text-center space-y-4 mb-12" data-aos="fade-up" data-aos-delay="200">
         <h2 class="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight">
             <span class="bg-[linear-gradient(to_right,white_40%,#869af3_55%,#deb264_85%)] bg-clip-text text-transparent">
                 {{ $title }}
             </span>
         </h2>
+
         <p class="text-lg md:text-xl text-stone-400 whitespace-pre-line">
             {{ $description }}
         </p>
+
+        <div class="flex justify-center mb-10">
+            <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" x-model="isYearly" @change="toggleBillingCycle" x-ref="switchRef"
+                    class="sr-only peer">
+                <div class="peer inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-800 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50"
+                    :class="{
+                        'bg-primary': isYearly,
+                        'bg-gray-700': !isYearly
+                    }">
+                    <span
+                        class="pointer-events-none block h-5 w-5 rounded-full bg-white shadow-lg ring-0 transition-transform"
+                        :class="{
+                            'translate-x-5': isYearly,
+                            'translate-x-0': !isYearly
+                        }"></span>
+                </div>
+            </label>
+            <span class="inline-flex gap-4 ml-2 font-semibold">
+                <p class="text-white">Annual billing</p>
+                <span class="text-primary">(Save 20%)</span>
+            </span>
+        </div>
     </div>
 
-    <div class="flex justify-center mb-10">
-        <label class="relative inline-flex items-center cursor-pointer">
-            <input type="checkbox" x-model="isYearly" @change="toggleBillingCycle" x-ref="switchRef" class="sr-only peer">
-            <div class="peer inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-800 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50"
-                :class="{
-                    'bg-primary': isYearly,
-                    'bg-gray-700': !isYearly
-                }">
-                <span
-                    class="pointer-events-none block h-5 w-5 rounded-full bg-white shadow-lg ring-0 transition-transform"
-                    :class="{
-                        'translate-x-5': isYearly,
-                        'translate-x-0': !isYearly
-                    }"></span>
-            </div>
-        </label>
-        <span class="inline-flex gap-4 ml-2 font-semibold">
-            <p class="text-white">Annual billing</p>
-            <span class="text-primary">(Save 20%)</span>
-        </span>
-    </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 sm:2 gap-4">
         @foreach ($plans as $index => $plan)

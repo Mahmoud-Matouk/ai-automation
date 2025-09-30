@@ -82,12 +82,9 @@ new class extends Component {
     }
 }; ?>
 
-<div id="testimonials" class=" my-20 relative">
+<div id="testimonials" class=" my-20 relative py-20">
     <div class="container z-10 mx-auto">
-        <div class="flex flex-col items-center justify-center mx-auto">
-            <div class="flex justify-center">
-            </div>
-
+        <div class="flex flex-col items-center justify-center mx-auto" data-aos="fade-up" data-aos-delay="200">
             <h2 class="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight mt-5 text-center">
                 <span
                     class="bg-[linear-gradient(to_right,white_40%,#869af3_55%,#deb264_85%)] bg-clip-text text-transparent">
@@ -99,7 +96,7 @@ new class extends Component {
             </p>
         </div>
 
-        <div
+        <div data-aos="zoom-in-down" data-aos-delay="200"
             class="flex justify-center gap-6 mt-10 [mask-image:linear-gradient(to_bottom,transparent,black_25%,black_75%,transparent)] max-h-[740px] overflow-hidden">
             <!-- First Column -->
             <div class="w-full max-w-xs">
