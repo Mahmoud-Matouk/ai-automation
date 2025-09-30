@@ -172,3 +172,4 @@ new class extends Component {
             @endforeach
         </div>
     </div>
+</div>

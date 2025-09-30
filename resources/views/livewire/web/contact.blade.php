@@ -6,7 +6,7 @@ new class extends Component {
     //
 }; ?>
 
-<section class="relative mx-auto py-20" id='contact'>
+<section class="container relative mx-auto py-20" id='contact'>
     {{-- HighlightGroup equivalent --}}
     <div x-data="{
         mouseX: 0,
