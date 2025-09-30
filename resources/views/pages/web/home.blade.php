@@ -12,6 +12,7 @@ class extends Component {
     <livewire:web.intro />
     <livewire:web.about />
     <livewire:web.services />
+    <livewire:web.projects />
     <livewire:web.testimonials />
     <livewire:web.pricing />
     <livewire:web.faqs />

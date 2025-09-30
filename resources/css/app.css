@@ -7,6 +7,7 @@
 @import './web/testimonials.css';
 @import './web/faqs.css';
 @import './web/pricing.css';
+@import './web/projects.css';
 
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
@@ -93,8 +94,6 @@
     --color-indigo-800: #344299;
     --color-indigo-900: #2e3a7a;
     --color-indigo-950: #232951;
-
-
 
     --color-primary: var(--color-primary-500);
 

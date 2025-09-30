@@ -1,7 +1,6 @@
 <?php
 
 use Livewire\Volt\Component;
-use Illuminate\Support\Collection;
 
 new class extends Component {
     public string $title = 'Frequently Asked Questions';
@@ -147,15 +146,16 @@ new class extends Component {
                     x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
                     class="absolute top-0 left-0 w-full space-y-4">
                     @foreach ($faqs as $index => $faq)
-                        <div x-data="{ id: '{{ $category }}-{{ $index }}' }" class="rounded-xl border transition-colors"
-                            :class="activeFaq === id ? 'bg-indigo-950/70 border-indigo-500/20' : 'bg-dark-blue border-white/10'">
+                        <div x-data="{ id: '{{ $category }}-{{ $index }}' }" class="rounded-xl transition-colors"
+                            :class="activeFaq === id ? 'bg-indigo-950/70' : 'bg-dark-blue'">
                             <button @click="activeFaq = (activeFaq === id ? null : id)"
                                 class="flex w-full items-center justify-between gap-4 p-4 text-left">
                                 <span class="text-lg font-medium transition-colors"
                                     :class="activeFaq === id ? 'text-white' : 'text-stone-400'">
                                     {{ $faq->question }}
                                 </span>
-                                <span class="transition-transform duration-200" :class="{ 'rotate-45': activeFaq === id }">
+                                <span class="transition-transform duration-200"
+                                    :class="{ 'rotate-45': activeFaq === id }">
                                     <flux:icon.plus class="text-stone-400" />
                                 </span>
                             </button>

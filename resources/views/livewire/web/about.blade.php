@@ -58,8 +58,7 @@ new class extends Component {
                         <flux:icon name="rocket" class="text-primary h-8 w-8" />
                     </div>
                     <div class="space-y-4">
-                        <h2
-                            class="mb-4 text-3xl font-bold text-white">
+                        <h2 class="mb-4 text-3xl font-bold text-white">
                             Our Mission
                         </h2>
                         <p class="text-lg leading-relaxed text-stone-400">
@@ -74,8 +73,7 @@ new class extends Component {
                         class="mb-6 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500/20 to-blue-500/5 backdrop-blur-sm">
                         <flux:icon name="target" class="h-8 w-8 text-blue-500" />
                     </div>
-                    <h2
-                        class="mb-4 text-white text-3xl font-bold">
+                    <h2 class="mb-4 text-white text-3xl font-bold">
                         Our Vision
                     </h2>
                     <p class="text-lg leading-relaxed text-stone-400">
@@ -124,8 +122,7 @@ new class extends Component {
                                     class="font-medium transition-colors duration-300 text-white/80 group-hover:text-[var(--card-color)] text-lg">
                                     {{ $value->title }}
                                 </h3>
-                                <p
-                                    class="mt-1 transition-colors duration-300 text-stone-400 text-base">
+                                <p class="mt-1 transition-colors duration-300 text-stone-400 text-base">
                                     {{ $value->description }}
                                 </p>
                             </div>
