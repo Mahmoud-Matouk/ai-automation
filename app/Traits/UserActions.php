@@ -49,10 +49,10 @@ trait UserActions
         return $data;
     }
 
-    public static function mutateEditFormData(array $data, User $user): array
+    public static function mutateEditFormData(array $data, User $record): array
     {
         $data['gender'] = Gender::from($data['gender']);
-        $role = $user->roles->first()->name ?? null;
+        $role = $record->roles->first()->name ?? null;
         $data['avatar'] = self::setAvatar($data['gender'], $role);
 
         return $data;

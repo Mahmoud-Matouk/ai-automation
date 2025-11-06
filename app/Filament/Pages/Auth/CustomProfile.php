@@ -10,6 +10,8 @@ class CustomProfile extends BaseEditProfile
 {
     public ?string $localeRedirectUrl = null;
 
+    protected ?string $maxWidth = '5xl';
+
     public function form(Form $form): Form
     {
         return $form

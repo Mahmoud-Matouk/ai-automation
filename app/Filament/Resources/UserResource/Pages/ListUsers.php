@@ -97,7 +97,7 @@ class ListUsers extends ListRecords
                 $this->tableEditAction()
                     ->modalWidth('lg')
                     ->form(User::getEditUserForm())
-                    ->mutateFormDataUsing(fn (array $data, $user) => User::mutateEditFormData($data, $user))
+                    ->mutateFormDataUsing(fn (array $data, $record) => User::mutateEditFormData($data, $record))
                     ->hidden(fn ($record) => ($record->isFirstUser() && ! auth()->user()->isFirstUser()) || ($record->isSuper() && ! auth()->user()->isSuper()) || $record->trashed()),
 
                 $this->tableDeleteAction()->hidden(fn ($record) => $record->isFirstUser() || ($record->isSuper() && ! auth()->user()->isSuper()) || $record->trashed()),
