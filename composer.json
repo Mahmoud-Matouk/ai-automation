@@ -38,6 +38,7 @@
         "pxlrbt/filament-excel": "^2.4",
         "rappasoft/laravel-authentication-log": "^5.0",
         "saade/blade-iconsax": "^1.2",
+        "silviolleite/laravelpwa": "^2.0",
         "spatie/laravel-sluggable": "^3.7",
         "stechstudio/filament-impersonate": "^3.16",
         "tapp/filament-authentication-log": "^4.0",
