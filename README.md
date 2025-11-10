@@ -44,8 +44,8 @@ To get this project up and running, follow these steps:
 
 1.  **Clone the repository:**
     ```bash
-    git clone https://github.com/AIconic-Company/my-app.git
-    cd my-app
+    git clone https://github.com/Mahmoud-Matouk/ai-automation
+    cd ai-automation
     ```
 
 2.  **Install PHP Dependencies:**
@@ -55,7 +55,10 @@ To get this project up and running, follow these steps:
 
 3.  **Install JavaScript Dependencies:**
     ```bash
-    npm install
+    npm install -g yarn
+    npm install --save-dev vite
+    npm audit fix --force
+    npm run build
     ```
 
 4.  **Environment Configuration:**
@@ -69,12 +72,12 @@ To get this project up and running, follow these steps:
 5.  **Database Migration and Seeding:**
     Run the database migrations and seeders to set up your database:
     ```bash
-    php artisan migrate --seed
+    php artisan migrate:fresh --seed
     ```
 
 ## Usage
 
-The application is served by Laravel Herd and will be available at `https://my-app.test` (or similar, depending on your Herd configuration). You must not run any commands to make the site available via HTTP(s); it is *always* available through Laravel Herd.
+The application is served by Laravel Herd and will be available at `https://ai-automation.test` (or similar, depending on your Herd configuration). You must not run any commands to make the site available via HTTP(s); it is *always* available through Laravel Herd.
 
 To start the development server for frontend assets:
 ```bash
