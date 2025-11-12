@@ -44,8 +44,8 @@ To get this project up and running, follow these steps:
 
 1.  **Clone the repository:**
     ```bash
-    git clone https://github.com/Mahmoud-Matouk/ai-automation
-    cd ai-automation
+    git clone https://github.com/AIconic-Company/my-app
+    cd my-app
     ```
 
 2.  **Install PHP Dependencies:**
